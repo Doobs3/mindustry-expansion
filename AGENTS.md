@@ -27,6 +27,7 @@ se un caso non è previsto, decidi in base al perché.
 Usa questi comandi. Se ne serve uno che manca, ricavalo dalla configurazione del progetto e proponi di aggiungerlo qui.
 
 ## Regole specifiche del progetto
+- Rigore e profondità di analisi: analizzare a fondo implicazioni e alternative prima di proporre codice o scelte di design; vietate categoricamente soluzioni sbrigative, scorciatoie o assunzioni non verificate; privilegiare sempre robustezza ingegneristica, eleganza architetturale e massima cura del dettaglio.
 - Compatibilità Android dexing: per il codice Java del mod, evitare librerie o feature bytecode non supportate dal compiler D8/dex di Mindustry.
 
 <!-- framework:inizio v2.1.0 -->
