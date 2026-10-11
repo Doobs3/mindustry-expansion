@@ -1,0 +1,9 @@
+
+# ai-dev-framework
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+exports/
+docs/_bundle/

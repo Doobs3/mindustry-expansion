@@ -1,0 +1,24 @@
+{
+  "versione_framework": "2.1.0",
+  "hub": "https://github.com/Doobs3/ai-dev-framework",
+  "tool": [
+    "antigravity"
+  ],
+  "percorsi_protetti": [],
+  "cartella_test": "tests",
+  "cartella_script": "scripts",
+  "installazione": {
+    "impronte": {
+      ".agents/rules/docs.md": "8d6ee1641d3d0c88bc731fb3de942a79435afb9d9adae342f2f9c5245b661335",
+      ".agents/rules/testing.md": "424b699d3bb3debe7412b394671a95ab6535957adb90deda386143d8343f8cce",
+      "AGENTS.md#framework": "d18ee5b9764a8960a21509b779560612f2264b7ac5ed6431a0ca6a9def89321f",
+      "scripts/change_impact_snapshot.py": "4d8435d8a1e663c81df424ab67d50b2f771b244a824d5417e67fbaa37d1cde5f",
+      "scripts/context_budget_audit.py": "8cf1ff7ca5e5eaa87a7695cc9642f27ca8e7af561dd2635ef42809b8e5686f80",
+      "scripts/docs_lint.py": "5f2fc33ca9cb0b08c321df2764588168d556ea0ba04023bdd908b00f28aaef73",
+      "scripts/framework_check.py": "d6cd8af25ed1b420761196b0c4af5f3ffbbdb9ecc5a0654231536c572dec4b65",
+      "scripts/git_gate.py": "c62c26b9bb08a986e2faabd3398880fc54b9912dc02cd757c135d495fab3564c",
+      "scripts/repo_clean.py": "91ec39fb2644ceaf2d7e3731641f93b8c44d5a3049e7f30e680e8b6decae4be4",
+      "tests/conftest.py#framework": "e1b61e3ba973070e158e072585a593b62ed28b56b964b1acf13d98f3d40b43f7"
+    }
+  }
+}
