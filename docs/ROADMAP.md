@@ -8,7 +8,7 @@ Dettaglia solo ciò su cui si lavora adesso: quello che viene dopo resta a grand
 - [ ] Fase 1: Brainstorming & Ricerca. Fatto quando: mappatura dei pianeti esistenti e registro idee in [brainstorming_expansion.md](brainstorming_expansion.md) consolidato.
   - [x] Mappatura filiere di Serpulo ([serpulo_mechanics.md](reference/serpulo_mechanics.md))
   - [x] Mappatura logiche di Erekir ([erekir_mechanics.md](reference/erekir_mechanics.md))
-  - [ ] Discussione e selezione delle meccaniche candidate in [brainstorming_expansion.md](brainstorming_expansion.md)
+  - [ ] Brainstorming strutturato e catalogazione idee per categoria (minerali grezzi, intermedi, prodotti finali, fluidi/gas, nuove meccaniche di rete) in [brainstorming_expansion.md](brainstorming_expansion.md)
 
 ## Prossimi passi
 In ordine di priorità. Indica le dipendenze.
