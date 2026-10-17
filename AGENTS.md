@@ -14,6 +14,7 @@ se un caso non è previsto, decidi in base al perché.
   - [Mappatura Serpulo](docs/reference/serpulo_mechanics.md): consultazione delle filiere e logiche di Serpulo.
   - [Mappatura Erekir](docs/reference/erekir_mechanics.md): consultazione di rete calore, gas e logiche di Erekir.
   - [Brainstorming espansione](docs/brainstorming_expansion.md): registro idee aperte e meccaniche candidate per il nuovo pianeta.
+  - [Filiere e meccaniche Terzo Pianeta](docs/filiere_e_meccaniche_terzo_pianeta.md): specifiche su risorse grezze, filiere a 5 tier e meccaniche industriali.
 
 ## Comandi verificati
 | Scopo | Comando |
