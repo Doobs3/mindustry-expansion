@@ -28,6 +28,9 @@ Usa questi comandi. Se ne serve uno che manca, ricavalo dalla configurazione del
 
 ## Regole specifiche del progetto
 - Rigore e profondità di analisi: analizzare a fondo implicazioni e alternative prima di proporre codice o scelte di design; vietate categoricamente soluzioni sbrigative, scorciatoie o assunzioni non verificate; privilegiare sempre robustezza ingegneristica, eleganza architetturale e massima cura del dettaglio.
+- Modalità di brainstorming e design: procedere a piccoli passi (1-2 elementi per volta) con risposte brevi, dense e senza fuffa né piani pre-confezionati; stimolare il dialogo con domande mirate e posizioni sfidanti (challenging); mantenere un tono sobrio, critico e privo di entusiasmo acritico.
+- Aggiornamenti documentali mirati: inserire nei documenti di design solo ed esclusivamente le scelte confermate esplicitamente dall'utente di volta in volta.
+- Niente diagrammi Mermaid nel testo della chat: inserire i diagrammi solo nei file `.md` o negli artifact.
 - Compatibilità Android dexing: per il codice Java del mod, evitare librerie o feature bytecode non supportate dal compiler D8/dex di Mindustry.
 
 <!-- framework:inizio v2.1.0 -->
