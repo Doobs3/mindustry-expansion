@@ -1,0 +1,8 @@
+displayName: "Quintessence"
+name: "quintessence"
+author: "Albi"
+main: "quintessence.QuintessenceMod"
+description: "Industrial expansion mod focusing on pure automation and logistics."
+version: 0.1.0
+minGameVersion: 160
+java: true

@@ -1,3 +1,6 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 xfail_strict = true
+markers = [
+    "mod_smoke: smoke test di integrazione headless con server Mindustry",
+]

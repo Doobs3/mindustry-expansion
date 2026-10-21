@@ -1,4 +1,3 @@
-
 # ai-dev-framework
 .env
 .env.*
@@ -7,3 +6,15 @@ __pycache__/
 .pytest_cache/
 exports/
 docs/_bundle/
+
+# Gradle & Java Build
+.gradle/
+build/
+bin/
+*.class
+.project
+.classpath
+.settings/
+
+# Preserva il wrapper jar per la portabilità
+!gradle/wrapper/gradle-wrapper.jar

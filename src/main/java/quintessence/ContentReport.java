@@ -1,0 +1,60 @@
+package quintessence;
+
+import arc.files.*;
+import arc.util.*;
+import arc.util.serialization.*;
+import mindustry.*;
+import mindustry.ctype.*;
+
+public final class ContentReport {
+    private ContentReport() {
+    }
+
+    public static void writeReport(String path) {
+        try {
+            Jval root = Jval.newObject();
+            root.put("mod", "quintessence");
+            root.put("version", "0.1.0");
+
+            Jval items = Jval.newArray();
+            Vars.content.items().each(item -> {
+                if(isModContent(item)) {
+                    Jval obj = Jval.newObject();
+                    obj.put("name", item.name);
+                    items.add(obj);
+                }
+            });
+            root.put("items", items);
+
+            Jval blocks = Jval.newArray();
+            Vars.content.blocks().each(block -> {
+                if(isModContent(block)) {
+                    Jval obj = Jval.newObject();
+                    obj.put("name", block.name);
+                    blocks.add(obj);
+                }
+            });
+            root.put("blocks", blocks);
+
+            Jval liquids = Jval.newArray();
+            Vars.content.liquids().each(liquid -> {
+                if(isModContent(liquid)) {
+                    Jval obj = Jval.newObject();
+                    obj.put("name", liquid.name);
+                    liquids.add(obj);
+                }
+            });
+            root.put("liquids", liquids);
+
+            Fi.get(path).writeString(root.toString(Jval.Jformat.formatted));
+            Log.info("Content report successfully written to @", path);
+        } catch(Throwable t) {
+            Log.err("Failed to write content report to " + path, t);
+        }
+    }
+
+    public static boolean isModContent(UnlockableContent content) {
+        return (content.minfo != null && content.minfo.mod != null && "quintessence".equals(content.minfo.mod.name))
+            || (content.name != null && content.name.startsWith("quintessence-"));
+    }
+}
