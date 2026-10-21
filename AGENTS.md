@@ -15,12 +15,16 @@ se un caso non è previsto, decidi in base al perché.
   - [Mappatura Erekir](docs/reference/erekir_mechanics.md): consultazione di rete calore, gas e logiche di Erekir.
   - [Brainstorming espansione](docs/brainstorming_expansion.md): registro idee aperte e meccaniche candidate per il nuovo pianeta.
   - [Filiere e meccaniche Terzo Pianeta](docs/filiere_e_meccaniche_terzo_pianeta.md): specifiche su risorse grezze, filiere a 5 tier e meccaniche industriali.
+  - [Piani di Implementazione](docs/plans/): specifiche operative per le milestone di sviluppo (M0, M1-1..M1-5).
 
 ## Comandi verificati
 | Scopo | Comando |
 |---|---|
 | Test, suite completa | `python -m pytest` |
 | Test di un file | `python -m pytest tests/test_fumo.py -q` |
+| Test Java (JUnit) | `.\gradlew.bat test` |
+| Build e dex Mod | `.\gradlew.bat deploy` |
+| Smoke test server Mindustry | `python -m pytest tests/test_mod_smoke.py -m mod_smoke` |
 | Controlli del framework | `python scripts/framework_check.py` |
 | Link e diagrammi nei documenti | `python scripts/docs_lint.py .` |
 | Controllo budget di contesto | `python scripts/context_budget_audit.py --scan-docs` |

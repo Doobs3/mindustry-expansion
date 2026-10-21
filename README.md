@@ -8,6 +8,7 @@ Espansione / mod per il gioco open-source [Mindustry](https://github.com/anuken/
 - [Brainstorming Espansione](docs/brainstorming_expansion.md): registro aperto delle idee e delle nuove meccaniche.
 - [Mappatura Serpulo](docs/reference/serpulo_mechanics.md): analisi tecnica delle filiere e logiche di Serpulo.
 - [Mappatura Erekir](docs/reference/erekir_mechanics.md): analisi tecnica di calore, fluidi e logiche di Erekir.
+- [Piani di Implementazione](docs/plans/): specifiche operative ed eseguibili per le milestone di sviluppo.
 
 ## Sviluppo
 Il progetto adotta `ai-dev-framework` per il ciclo di sviluppo assistito da agenti AI. Le linee guida e i comandi di verifica sono definiti in [AGENTS.md](AGENTS.md).

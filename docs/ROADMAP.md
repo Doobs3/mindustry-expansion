@@ -5,17 +5,26 @@ Unico posto per stato e attività del progetto. Aggiornalo quando un'attività i
 Dettaglia solo ciò su cui si lavora adesso: quello che viene dopo resta a grandi linee finché non tocca a lui.
 
 ## In corso
-- [ ] Fase 2: Valutazione & Selezione (filtro meccaniche per fattibilità e divertimento, selezione tema/bioma pianeta, ciclo economico base). Dipende da: Fase 1.
+- [ ] Milestone M0: Toolchain & Scaffolding del Mod (piano: [M0_toolchain_e_scaffolding.md](plans/M0_toolchain_e_scaffolding.md)). Dipende da: Spike tecnico v160.
 
 ## Prossimi passi
 In ordine di priorità. Indica le dipendenze.
-- [ ] Fase 3: Progettazione Dettagliata (Game Design Document: matrici I/O fabbriche, tech tree, progressione settori). Dipende da: Fase 2.
-- [ ] Fase 4: Setup Tecnico & Implementazione (scaffolding Gradle per mod Java con supporto Android dexing, sprite in pixel art, classi Java, playtesting). Dipende da: Fase 3.
+- [ ] Milestone M1: Tier 1 & Pianeta Athanor giocabile. Dipende da: M0.
+  - [ ] M1-1: Contenuti Base T1 (piano: [M1-1_contenuti_base_t1.md](plans/M1-1_contenuti_base_t1.md))
+  - [ ] M1-2: Ambiente e Giacimenti a Purezza (piano: [M1-2_ambiente_e_giacimenti.md](plans/M1-2_ambiente_e_giacimenti.md))
+  - [ ] M1-3: Pianeta Athanor e Generatore Procedurale (piano: [M1-3_pianeta_e_generatore.md](plans/M1-3_pianeta_e_generatore.md))
+  - [ ] M1-4: Blocchi T1 di Logistica, Energia ed Estrazione (piano: [M1-4_blocchi_t1.md](plans/M1-4_blocchi_t1.md))
+  - [ ] M1-5: Tech Tree T1 e Playtest (piano: [M1-5_tech_tree_e_playtest.md](plans/M1-5_tech_tree_e_playtest.md))
+- [ ] Milestone M2: Tier 2, Dissalatore, Silicio, Rete dinamica e Pressione a stadi (Sezionatori, Volani, Condensatori). Dipende da: M1.
+- [ ] Milestone M3: Tier 3, Frazionamento Petrolio, Alluminio Bauxite T3, Celle Bio-reattore e Cloro-Soda. Dipende da: M2.
+- [ ] Milestone M4: Tier 4, Macromoduli 2x2, Baie 4x4, Droni Cargo T4, Nucleare, Criogenia e Offshore. Dipende da: M3.
+- [ ] Milestone M5: Tier 5, Lega di Sopratensione, Reattore a Fusione con priming/quench e Macromoduli Endgame. Dipende da: M4.
 
 ## Problemi noti
 - Nessuno al momento.
 
 ## Completato
 Tieni solo le voci recenti. La storia completa è in git.
+- [x] Spike tecnico: configurazione JDK 17, Android SDK (D8), compatibilità headless con Mindustry v160 e test a tre livelli ([Decisione 0008](DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor)).
 - [x] Fase 1: Brainstorming & Ricerca (filiere, risorse, macromoduli, estrazione ibrida e logica offshore consolidate in [filiere_e_meccaniche_terzo_pianeta.md](filiere_e_meccaniche_terzo_pianeta.md)).
 - [x] Installazione e configurazione iniziale di `ai-dev-framework` nel repository.

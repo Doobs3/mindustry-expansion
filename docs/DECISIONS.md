@@ -5,6 +5,7 @@ Da leggere prima di proporre un'alternativa a una scelta già fatta, o per saper
 Stati: `aperta`, `accettata`, `sostituita da NNNN`. Una decisione superata cambia stato e resta: il motivo per cui è stata presa spiega il codice che l'ha seguita.
 
 ## Indice
+- [0008 — Toolchain, Naming e Strategia di Test per Quintessence (Athanor)](#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor)
 - [0007 — Infrastruttura Navale Offshore e Bio-Coltura Marina Galleggiante](#0007--infrastruttura-navale-offshore-e-bio-coltura-marina-galleggiante)
 - [0006 — Sistema Estrattivo Ibrido Parete/Pavimento con Input Operativi Obbligatori](#0006--sistema-estrattivo-ibrido-paretepavimento-con-input-operativi-obbligatori)
 - [0005 — Standard Logistico Base da Serpulo e Rete Elettrica Ibrida Radiale/Ortogonale](#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale)
@@ -12,6 +13,20 @@ Stati: `aperta`, `accettata`, `sostituita da NNNN`. Una decisione superata cambi
 - [0003 — Tassonomia Macromoduli 2x2 a cascata (T4-T5) e Componibilità Unità a due fattori](#0003--tassonomia-macromoduli-2x2-a-cascata-t4-t5-e-componibilit%C3%A0-unit%C3%A0-a-due-fattori)
 - [0002 — Terzo Pianeta autonomo su mappa sferica 3D con focus automazione industriale](#0002--terzo-pianeta-autonomo-su-mappa-sferica-3d-con-focus-automazione-industriale)
 - [0001 — Architettura Mod Java per Mindustry v7+ con compatibilità Android dexing](#0001--architettura-mod-java-per-mindustry-v7-con-compatibilit%C3%A0-android-dexing)
+
+## 0008 — Toolchain, Naming e Strategia di Test per Quintessence (Athanor)
+Stato: accettata · Data: 2026-10-21
+
+- **Contesto**: Con l'approvazione delle filiere e delle meccaniche, occorre fissare l'identità del progetto (naming), la collocazione del toolchain Gradle, il supporto D8/dex e la strategia di verifica per consentire lo sviluppo modulare anche tramite modelli AI leggeri.
+- **Opzioni**:
+  1. *Sottocartella mod/ con build separata e test solo manuali*: isola il framework Python, ma rompe la compatibilità con il Mod Browser e impedisce verifiche automatizzate dei contenuti.
+  2. *Progetto Gradle alla radice con test a tre livelli e naming unificato*:
+     - Mod name: `quintessence` (display: *Quintessence*), Pianeta: `athanor` (display: *Athanor*), Package Java: `quintessence`.
+     - Toolchain: Gradle alla radice con Java 17, dipendenza `compileOnly` su Mindustry v160, task `deploy` con Android SDK locale (D8 / API 34).
+     - Parametri di bilanciamento centralizzati in `Balance.java`.
+     - Verifica a 3 livelli: (a) test unitari JUnit 6 su logica pura, (b) smoke test headless del server Mindustry con dump `ContentReport` in JSON verificato via pytest, (c) checklist manuale su client desktop per grafica e interazione.
+- **Decisione**: Opzione 2. Adottato naming Quintessence / Athanor, Gradle alla radice con test a tre livelli e classe `Balance` per i parametri di gioco.
+- **Conseguenze**: Richiede JDK 17 e Android SDK installati in ambiente locale; ogni piano di milestone include la tabella dei parametri provvisori e i casi di test per la pipeline automatizzata.
 
 ## 0007 — Infrastruttura Navale Offshore e Bio-Coltura Marina Galleggiante
 Stato: accettata · Data: 2026-10-17
