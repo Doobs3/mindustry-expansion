@@ -26,6 +26,7 @@ public class QuintessenceMod extends Mod {
         QuintessenceItems.load();
         QuintessenceLiquids.load();
         quintessence.world.QuintessenceEnvironment.load();
+        quintessence.world.QuintessenceBlocks.load();
         quintessence.content.QuintessencePlanets.load();
     }
 }

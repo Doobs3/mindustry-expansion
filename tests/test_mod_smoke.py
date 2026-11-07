@@ -130,3 +130,41 @@ def test_athanor_planet_registered(tmp_path: Path):
     )
 
 
+@pytest.mark.mod_smoke
+def test_t1_blocks_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    expected_t1_blocks = {
+        # Logistica Solidi
+        "quintessence-iron-conveyor",
+        "quintessence-iron-router",
+        "quintessence-iron-junction",
+        "quintessence-iron-distributor",
+        "quintessence-iron-sorter",
+        # Logistica Fluidi
+        "quintessence-iron-conduit",
+        "quintessence-iron-liquid-router",
+        "quintessence-iron-liquid-junction",
+        # Energia
+        "quintessence-copper-power-node",
+        "quintessence-solar-panel-base",
+        "quintessence-coal-generator",
+        # Estrazione Mineraria e Pompe
+        "quintessence-mechanical-drill",
+        "quintessence-plasma-bore",
+        "quintessence-mechanical-pump",
+        # Fabbriche e Trasformazione
+        "quintessence-iron-smelter",
+        "quintessence-copper-smelter",
+        "quintessence-scrap-separator",
+        # Core Iniziale
+        "quintessence-core-hearth",
+    }
+
+    for expected in expected_t1_blocks:
+        assert expected in block_names, f"Blocco T1 operativo mancante nei contenuti caricati: {expected}"
+
+
+

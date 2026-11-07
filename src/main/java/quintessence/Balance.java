@@ -23,6 +23,14 @@ public final class Balance {
     public static final float BRINE_SHALLOW_SPEED_MULT = 0.8f;
     public static final float BRINE_DEEP_DROWN_TIME = 120.0f;
 
+    // Parametri Energetici ed Estrazione Tier 1 (§5.1, §9.2.E)
+    public static final float SOLAR_PANEL_KW = 20.0f;
+    public static final float COAL_GENERATOR_KW = 150.0f;
+    public static final float COAL_GEN_BRINE_EFFICIENCY = 0.55f;
+    public static final float DRILL_POWER_KW = 15.0f;
+    public static final float PLASMA_BORE_POWER_KW = 35.0f;
+    public static final float SMELTER_SMOKE_TIME = 60.0f;
+
     // Parametri Pianeta Athanor (§1, M1-3)
     public static final float ATHANOR_ORBIT_RADIUS = 4.2f;
     public static final float ATHANOR_ORBIT_TIME = 180.0f;
