@@ -14,6 +14,26 @@ public final class Balance {
     public static final float BRINE_VISCOSITY = 0.55f;
     public static final float BRINE_TEMPERATURE = 0.5f;
 
+    // Costanti Tier 2 (§3.1, §4.1, M2-1)
+    public static final float MINERAL_SALT_COST = 0.8f;
+    public static final int MINERAL_SALT_HARDNESS = 1;
+    public static final float PURIFIED_WATER_VISCOSITY = 0.5f;
+    public static final float PURIFIED_WATER_TEMPERATURE = 0.5f;
+    public static final float PURIFIED_WATER_HEAT_CAPACITY = 0.5f;
+
+    public static final float DESALINATOR_POWER_KW = 90.0f;
+    public static final float DESALINATOR_CRAFT_TIME = 80.0f;
+    public static final float DESALINATOR_BRINE_USAGE = 0.2f;
+    public static final float DESALINATOR_PURIFIED_WATER_OUTPUT = 0.15f;
+
+    public static final float SILICON_ARC_FURNACE_POWER_KW = 120.0f;
+    public static final float SILICON_ARC_FURNACE_CRAFT_TIME = 40.0f;
+
+    public static final int TECH_COST_DESALINATOR_IRON = 80;
+    public static final int TECH_COST_DESALINATOR_COPPER = 60;
+    public static final int TECH_COST_SILICON_FURNACE_IRON = 90;
+    public static final int TECH_COST_SILICON_FURNACE_COPPER = 70;
+
     // Purezza e Resa Giacimenti (§2.1)
     public static final float PURITY_POOR_MULTIPLIER = 0.5f;
     public static final float PURITY_NORMAL_MULTIPLIER = 1.0f;
@@ -30,6 +50,13 @@ public final class Balance {
     public static final float DRILL_POWER_KW = 15.0f;
     public static final float PLASMA_BORE_POWER_KW = 35.0f;
     public static final float SMELTER_SMOKE_TIME = 60.0f;
+
+    // Costi di Ricerca Albero Tecnologico Tier 1 (§4, M1-5)
+    public static final int TECH_COST_CONVEYOR_IRON = 20;
+    public static final int TECH_COST_DRILL_IRON = 50;
+    public static final int TECH_COST_SMELTER_IRON = 80;
+    public static final int TECH_COST_POWER_NODE_COPPER = 30;
+    public static final int TECH_COST_COAL_GEN_IRON = 100;
 
     // Parametri Pianeta Athanor (§1, M1-3)
     public static final float ATHANOR_ORBIT_RADIUS = 4.2f;

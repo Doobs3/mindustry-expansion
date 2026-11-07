@@ -167,4 +167,76 @@ def test_t1_blocks_present(tmp_path: Path):
         assert expected in block_names, f"Blocco T1 operativo mancante nei contenuti caricati: {expected}"
 
 
+@pytest.mark.mod_smoke
+def test_tech_tree_coverage(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    planets = data.get("planets", [])
+    planet_map = {p["name"]: p for p in planets}
+
+    assert "quintessence-athanor" in planet_map, "Pianeta quintessence-athanor mancante"
+    athanor = planet_map["quintessence-athanor"]
+
+    assert athanor.get("hasTechTree") is True, "Tech tree non configurato su Athanor"
+    tech_nodes = set(athanor.get("techNodes", []))
+
+    expected_tree_nodes = {
+        # Core radice
+        "quintessence-core-hearth",
+        # Logistica
+        "quintessence-iron-conveyor",
+        "quintessence-iron-router",
+        "quintessence-iron-junction",
+        "quintessence-iron-distributor",
+        "quintessence-iron-sorter",
+        # Fluidi
+        "quintessence-iron-conduit",
+        "quintessence-iron-liquid-router",
+        "quintessence-iron-liquid-junction",
+        "quintessence-mechanical-pump",
+        # Energia
+        "quintessence-solar-panel-base",
+        "quintessence-copper-power-node",
+        "quintessence-coal-generator",
+        # Estrazione
+        "quintessence-mechanical-drill",
+        "quintessence-plasma-bore",
+        # Fabbriche
+        "quintessence-iron-smelter",
+        "quintessence-copper-smelter",
+        "quintessence-scrap-separator",
+        # Risorse di ricerca
+        "quintessence-iron-ore",
+        "quintessence-iron",
+        "quintessence-copper-ore",
+        "copper",
+        "coal",
+        "quintessence-brine",
+        # Tier 2 Fase 1
+        "quintessence-desalinator",
+        "quintessence-silicon-arc-furnace",
+        "quintessence-mineral-salt",
+        "quintessence-purified-water",
+        "silicon",
+    }
+
+    for expected in expected_tree_nodes:
+        assert expected in tech_nodes, f"Nodo mancante nel tech tree di Athanor: {expected}"
+
+
+@pytest.mark.mod_smoke
+def test_t2_phase1_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    liquid_names = {liquid["name"] for liquid in data.get("liquids", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    assert "quintessence-mineral-salt" in item_names, "Sale minerale mancante nei contenuti caricati"
+    assert "quintessence-purified-water" in liquid_names, "Acqua purificata mancante nei liquidi caricati"
+    assert "quintessence-desalinator" in block_names, "Dissalatore mancante nei blocchi caricati"
+    assert "quintessence-silicon-arc-furnace" in block_names, "Fornace ad arco silicio mancante nei blocchi caricati"
+
+
+
 

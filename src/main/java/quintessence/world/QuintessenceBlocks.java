@@ -4,6 +4,7 @@ import mindustry.content.Items;
 import mindustry.content.UnitTypes;
 import mindustry.type.Category;
 import mindustry.type.ItemStack;
+import mindustry.type.LiquidStack;
 import mindustry.world.Block;
 import mindustry.world.blocks.distribution.Conveyor;
 import mindustry.world.blocks.distribution.Junction;
@@ -59,6 +60,8 @@ public final class QuintessenceBlocks {
     public static Block ironSmelter;
     public static Block copperSmelter;
     public static Block scrapSeparator;
+    public static Block desalinator;
+    public static Block siliconArcFurnace;
 
     // Core Iniziale
     public static Block coreHearth;
@@ -201,6 +204,35 @@ public final class QuintessenceBlocks {
             consumeItem(Items.scrap, 1);
             consumePower(Balance.kWToPower(Balance.DRILL_POWER_KW));
             results = ItemStack.with(QuintessenceItems.iron, 3, Items.copper, 2, Items.sand, 2);
+        }};
+
+        desalinator = new GenericCrafter("desalinator") {{
+            requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 40, Items.copper, 30));
+            size = 2;
+            health = 260;
+            hasPower = true;
+            hasLiquids = true;
+            hasItems = true;
+            liquidCapacity = 40.0f;
+            itemCapacity = 20;
+            craftTime = Balance.DESALINATOR_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.DESALINATOR_POWER_KW));
+            consumeLiquid(QuintessenceLiquids.brine, Balance.DESALINATOR_BRINE_USAGE);
+            outputLiquid = new LiquidStack(QuintessenceLiquids.purifiedWater, Balance.DESALINATOR_PURIFIED_WATER_OUTPUT);
+            outputItem = new ItemStack(QuintessenceItems.mineralSalt, 1);
+        }};
+
+        siliconArcFurnace = new GenericCrafter("silicon-arc-furnace") {{
+            requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 45, Items.copper, 35));
+            size = 2;
+            health = 280;
+            hasPower = true;
+            hasItems = true;
+            itemCapacity = 30;
+            craftTime = Balance.SILICON_ARC_FURNACE_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.SILICON_ARC_FURNACE_POWER_KW));
+            consumeItems(new ItemStack(Items.sand, 2), new ItemStack(Items.coal, 1));
+            outputItem = new ItemStack(Items.silicon, 1);
         }};
 
         // --- CORE INIZIALE ---

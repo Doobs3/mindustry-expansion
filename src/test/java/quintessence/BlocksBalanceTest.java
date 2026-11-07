@@ -48,5 +48,26 @@ class BlocksBalanceTest {
 
         assertEquals(Balance.kWToPower(expectedKw), actualPower, 1e-5f);
     }
+
+    @Test
+    @DisplayName("Verifica parametri e resa del Dissalatore T2 (§3.1)")
+    void testDesalinatorBalance() {
+        assertEquals(90.0f, Balance.DESALINATOR_POWER_KW, 1e-6f, "Consumo elettrico dissalatore 90 kW");
+        assertEquals(80.0f, Balance.DESALINATOR_CRAFT_TIME, 1e-6f, "Tempo ciclo dissalatore 80 tick");
+        assertEquals(0.2f, Balance.DESALINATOR_BRINE_USAGE, 1e-6f, "Consumo salamoia per tick");
+        assertEquals(0.15f, Balance.DESALINATOR_PURIFIED_WATER_OUTPUT, 1e-6f, "Output acqua purificata per tick");
+
+        float recoveryRatio = Balance.DESALINATOR_PURIFIED_WATER_OUTPUT / Balance.DESALINATOR_BRINE_USAGE;
+        assertEquals(0.75f, recoveryRatio, 1e-6f, "Rapporto di recupero idrico deve essere esattamente del 75%");
+    }
+
+    @Test
+    @DisplayName("Verifica parametri Fornace ad Arco Silicio T2 (§4.1)")
+    void testSiliconArcFurnaceBalance() {
+        assertEquals(120.0f, Balance.SILICON_ARC_FURNACE_POWER_KW, 1e-6f, "Consumo elettrico fornace ad arco 120 kW");
+        assertEquals(40.0f, Balance.SILICON_ARC_FURNACE_CRAFT_TIME, 1e-6f, "Tempo ciclo fornace ad arco 40 tick");
+        assertTrue(Balance.SILICON_ARC_FURNACE_POWER_KW > Balance.DESALINATOR_POWER_KW,
+            "La fornace ad arco assorbe più potenza del dissalatore");
+    }
 }
 

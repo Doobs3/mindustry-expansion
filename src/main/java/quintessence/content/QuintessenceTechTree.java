@@ -1,0 +1,115 @@
+package quintessence.content;
+
+import mindustry.content.Items;
+import mindustry.content.TechTree;
+import mindustry.ctype.UnlockableContent;
+import mindustry.type.ItemStack;
+import quintessence.Balance;
+import quintessence.QuintessenceItems;
+import quintessence.QuintessenceLiquids;
+import quintessence.world.QuintessenceBlocks;
+
+import static mindustry.content.TechTree.*;
+
+/**
+ * Configurazione dell'albero tecnologico per il pianeta Athanor.
+ * Riferimento: Piano M1-5, Decisioni 0005, 0006, 0008.
+ */
+public final class QuintessenceTechTree {
+    private QuintessenceTechTree() {
+    }
+
+    public static void load() {
+        setupShownPlanets();
+
+        QuintessencePlanets.athanor.techTree = nodeRoot("athanor", QuintessenceBlocks.coreHearth, () -> {
+            // Ramo Logistica Solidi
+            node(QuintessenceBlocks.ironConveyor, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_CONVEYOR_IRON), () -> {
+                node(QuintessenceBlocks.ironRouter, () -> {
+                    node(QuintessenceBlocks.ironDistributor);
+                });
+                node(QuintessenceBlocks.ironJunction);
+                node(QuintessenceBlocks.ironSorter);
+            });
+
+            // Ramo Logistica Fluidi
+            node(QuintessenceBlocks.ironConduit, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_CONVEYOR_IRON), () -> {
+                node(QuintessenceBlocks.ironLiquidRouter);
+                node(QuintessenceBlocks.ironLiquidJunction);
+                node(QuintessenceBlocks.mechanicalPump);
+                node(QuintessenceBlocks.desalinator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_DESALINATOR_IRON, Items.copper, Balance.TECH_COST_DESALINATOR_COPPER), () -> {});
+            });
+
+            // Ramo Energia
+            node(QuintessenceBlocks.solarPanelBase, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {
+                node(QuintessenceBlocks.copperPowerNode, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER, QuintessenceItems.iron, Balance.TECH_COST_CONVEYOR_IRON), () -> {
+                    node(QuintessenceBlocks.coalGenerator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_COAL_GEN_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+                });
+            });
+
+            // Ramo Estrazione Mineraria
+            node(QuintessenceBlocks.mechanicalDrill, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_DRILL_IRON), () -> {
+                node(QuintessenceBlocks.plasmaBore, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_DRILL_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+            });
+
+            // Ramo Fabbriche e Trasformazione
+            node(QuintessenceBlocks.ironSmelter, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON), () -> {
+                node(QuintessenceBlocks.copperSmelter, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+                node(QuintessenceBlocks.scrapSeparator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+                node(QuintessenceBlocks.siliconArcFurnace, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SILICON_FURNACE_IRON, Items.copper, Balance.TECH_COST_SILICON_FURNACE_COPPER), () -> {});
+            });
+
+            // Nodi Produzione Risorse Base
+            nodeProduce(QuintessenceItems.ironOre, () -> {
+                nodeProduce(QuintessenceItems.iron, () -> {});
+            });
+            nodeProduce(QuintessenceItems.copperOre, () -> {
+                nodeProduce(Items.copper, () -> {});
+            });
+            nodeProduce(Items.coal, () -> {});
+            nodeProduce(QuintessenceLiquids.brine, () -> {});
+            nodeProduce(QuintessenceLiquids.purifiedWater, () -> {});
+            nodeProduce(QuintessenceItems.mineralSalt, () -> {});
+            nodeProduce(Items.silicon, () -> {});
+        });
+    }
+
+    private static void setupShownPlanets() {
+        UnlockableContent[] athanorContent = {
+            QuintessenceItems.ironOre,
+            QuintessenceItems.copperOre,
+            QuintessenceItems.iron,
+            QuintessenceLiquids.brine,
+            QuintessenceBlocks.coreHearth,
+            QuintessenceBlocks.ironConveyor,
+            QuintessenceBlocks.ironRouter,
+            QuintessenceBlocks.ironJunction,
+            QuintessenceBlocks.ironDistributor,
+            QuintessenceBlocks.ironSorter,
+            QuintessenceBlocks.ironConduit,
+            QuintessenceBlocks.ironLiquidRouter,
+            QuintessenceBlocks.ironLiquidJunction,
+            QuintessenceBlocks.copperPowerNode,
+            QuintessenceBlocks.solarPanelBase,
+            QuintessenceBlocks.coalGenerator,
+            QuintessenceBlocks.mechanicalDrill,
+            QuintessenceBlocks.plasmaBore,
+            QuintessenceBlocks.mechanicalPump,
+            QuintessenceBlocks.ironSmelter,
+            QuintessenceBlocks.copperSmelter,
+            QuintessenceBlocks.scrapSeparator,
+            QuintessenceBlocks.desalinator,
+            QuintessenceBlocks.siliconArcFurnace,
+            QuintessenceItems.mineralSalt,
+            QuintessenceLiquids.purifiedWater
+        };
+
+        for (UnlockableContent c : athanorContent) {
+            if (c != null && c.shownPlanets != null) {
+                c.shownPlanets.add(QuintessencePlanets.athanor);
+            }
+        }
+        Items.silicon.shownPlanets.add(QuintessencePlanets.athanor);
+    }
+}
+

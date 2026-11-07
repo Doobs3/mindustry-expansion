@@ -55,6 +55,17 @@ public final class ContentReport {
                     obj.put("orbitRadius", planet.orbitRadius);
                     obj.put("orbitTime", planet.orbitTime);
                     obj.put("generator", planet.generator != null ? planet.generator.getClass().getSimpleName() : "none");
+                    obj.put("hasTechTree", planet.techTree != null);
+                    if(planet.techTree != null) {
+                        Jval techNodes = Jval.newArray();
+                        planet.techTree.each(node -> {
+                            if(node.content != null && node.content.name != null) {
+                                techNodes.add(node.content.name);
+                            }
+                        });
+                        obj.put("techNodes", techNodes);
+                        obj.put("techNodeCount", techNodes.asArray().size);
+                    }
                     planets.add(obj);
                 }
             });

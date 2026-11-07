@@ -31,5 +31,20 @@ class ItemsTest {
     void testBrineTemperature() {
         assertEquals(0.5f, Balance.BRINE_TEMPERATURE, 1e-6f, "Temperatura salamoia deve essere 0.5f (§3.1)");
     }
+
+    @Test
+    void testPurifiedWaterProperties() {
+        assertEquals(0.5f, Balance.PURIFIED_WATER_VISCOSITY, 1e-6f, "Viscosità acqua purificata deve essere 0.5f (§3.1)");
+        assertEquals(0.5f, Balance.PURIFIED_WATER_TEMPERATURE, 1e-6f, "Temperatura acqua purificata deve essere 0.5f (§3.1)");
+        assertEquals(0.5f, Balance.PURIFIED_WATER_HEAT_CAPACITY, 1e-6f, "Capacità refrigerante acqua purificata deve essere 0.5f (§3.1)");
+        assertTrue(Balance.PURIFIED_WATER_VISCOSITY < Balance.BRINE_VISCOSITY,
+            "L'acqua purificata deve avere viscosità inferiore alla salamoia non trattata");
+    }
+
+    @Test
+    void testMineralSaltProperties() {
+        assertEquals(0.8f, Balance.MINERAL_SALT_COST, 1e-6f, "Costo di costruzione sale minerale deve essere 0.8f (§4)");
+        assertEquals(1, Balance.MINERAL_SALT_HARDNESS, "Durezza sale minerale deve essere 1 (§4)");
+    }
 }
 
