@@ -25,5 +25,6 @@ public class QuintessenceMod extends Mod {
         Log.info("Quintessence: loading content.");
         QuintessenceItems.load();
         QuintessenceLiquids.load();
+        quintessence.world.QuintessenceEnvironment.load();
     }
 }

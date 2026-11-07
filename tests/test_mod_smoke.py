@@ -81,3 +81,31 @@ def test_t1_content_present(tmp_path: Path):
     assert "quintessence-copper-ore" in item_names, "Minerale di rame mancante nei contenuti caricati"
     assert "quintessence-iron" in item_names, "Ferro raffinato mancante nei contenuti caricati"
     assert "quintessence-brine" in liquid_names, "Salamoia mancante nei liquidi caricati"
+
+
+@pytest.mark.mod_smoke
+def test_environment_blocks_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    expected_blocks = {
+        "quintessence-athanor-rock",
+        "quintessence-salt-flat",
+        "quintessence-shallow-brine",
+        "quintessence-deep-brine",
+        "quintessence-athanor-cliff",
+        "quintessence-ore-iron-poor",
+        "quintessence-ore-iron",
+        "quintessence-ore-iron-rich",
+        "quintessence-ore-copper-poor",
+        "quintessence-ore-copper",
+        "quintessence-ore-copper-rich",
+        "quintessence-ore-coal-poor",
+        "quintessence-ore-coal",
+        "quintessence-ore-coal-rich",
+    }
+
+    for expected in expected_blocks:
+        assert expected in block_names, f"Blocco ambientale/minerario mancante: {expected}"
+
