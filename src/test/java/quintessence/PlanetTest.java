@@ -1,0 +1,69 @@
+package quintessence;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import quintessence.maps.planet.AthanorBiome;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PlanetTest {
+
+    @Test
+    void testAthanorOrbitalConstants() {
+        assertEquals(4.2f, Balance.ATHANOR_ORBIT_RADIUS, 1e-6f,
+                "Raggio orbita Athanor deve essere 4.2f (§1, M1-3)");
+        assertTrue(Balance.ATHANOR_ORBIT_RADIUS > 0.0f, "Raggio orbita deve essere positivo");
+
+        assertEquals(180.0f, Balance.ATHANOR_ORBIT_TIME, 1e-6f,
+                "Periodo orbitale Athanor deve essere 180.0f (§1, M1-3)");
+        assertTrue(Balance.ATHANOR_ORBIT_TIME > 0.0f, "Periodo orbitale deve essere positivo");
+
+        assertEquals(10, Balance.ATHANOR_START_SECTOR,
+                "Settore di atterraggio iniziale Athanor deve essere 10 (§1, M1-3)");
+        assertTrue(Balance.ATHANOR_START_SECTOR >= 0, "Indice settore deve essere non negativo");
+
+        assertEquals(0.22f, Balance.ATHANOR_ATMOSPHERE_RAD, 1e-6f,
+                "Spessore visivo atmosfera deve essere 0.22f (§1, M1-3)");
+        assertTrue(Balance.ATHANOR_ATMOSPHERE_RAD > 0.0f && Balance.ATHANOR_ATMOSPHERE_RAD < 1.0f,
+                "Spessore atmosfera deve essere compreso tra 0 e 1");
+    }
+
+    @ParameterizedTest(name = "Quota {0} -> Bioma {1}")
+    @CsvSource({
+        "-0.5, DEEP_BRINE",
+        "-0.21, DEEP_BRINE",
+        "-0.2, SHALLOW_BRINE",
+        "-0.1, SHALLOW_BRINE",
+        "-0.01, SHALLOW_BRINE",
+        "0.0, SALT_FLAT",
+        "0.05, SALT_FLAT",
+        "0.14, SALT_FLAT",
+        "0.15, ROCK",
+        "0.4, ROCK",
+        "0.69, ROCK",
+        "0.7, CLIFF",
+        "0.9, CLIFF"
+    })
+    void testBiomeHeightClassification(float height, AthanorBiome expectedBiome) {
+        assertEquals(expectedBiome, AthanorBiome.forHeight(height),
+                "Quota " + height + " deve corrispondere al bioma " + expectedBiome);
+    }
+
+    @ParameterizedTest(name = "Noise {0} -> Purezza {1}")
+    @CsvSource({
+        "0.0, 0",
+        "0.1, 0",
+        "0.24, 0",
+        "0.25, 1",
+        "0.5, 1",
+        "0.84, 1",
+        "0.85, 2",
+        "0.95, 2",
+        "1.0, 2"
+    })
+    void testPurityDistribution(float noise, int expectedPurity) {
+        assertEquals(expectedPurity, AthanorBiome.purityForNoise(noise),
+                "Noise " + noise + " deve restituire purezza " + expectedPurity);
+    }
+}

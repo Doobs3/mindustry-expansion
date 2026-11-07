@@ -46,6 +46,20 @@ public final class ContentReport {
             });
             root.put("liquids", liquids);
 
+            Jval planets = Jval.newArray();
+            Vars.content.planets().each(planet -> {
+                if(isModContent(planet)) {
+                    Jval obj = Jval.newObject();
+                    obj.put("name", planet.name);
+                    obj.put("startSector", planet.startSector);
+                    obj.put("orbitRadius", planet.orbitRadius);
+                    obj.put("orbitTime", planet.orbitTime);
+                    obj.put("generator", planet.generator != null ? planet.generator.getClass().getSimpleName() : "none");
+                    planets.add(obj);
+                }
+            });
+            root.put("planets", planets);
+
             Fi.get(path).writeString(root.toString(Jval.Jformat.formatted));
             Log.info("Content report successfully written to @", path);
         } catch(Throwable t) {

@@ -109,3 +109,24 @@ def test_environment_blocks_present(tmp_path: Path):
     for expected in expected_blocks:
         assert expected in block_names, f"Blocco ambientale/minerario mancante: {expected}"
 
+
+@pytest.mark.mod_smoke
+def test_athanor_planet_registered(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    planets = data.get("planets", [])
+    planet_map = {p["name"]: p for p in planets}
+
+    assert "quintessence-athanor" in planet_map, (
+        f"Pianeta quintessence-athanor mancante. Pianeti caricati: {list(planet_map.keys())}"
+    )
+
+    athanor = planet_map["quintessence-athanor"]
+    assert athanor["startSector"] == 10, f"startSector errato: {athanor['startSector']} != 10"
+    assert abs(athanor["orbitRadius"] - 4.2) < 1e-4, f"orbitRadius errato: {athanor['orbitRadius']} != 4.2"
+    assert abs(athanor["orbitTime"] - 180.0) < 1e-4, f"orbitTime errato: {athanor['orbitTime']} != 180.0"
+    assert athanor["generator"] == "AthanorPlanetGenerator", (
+        f"Generatore errato: {athanor['generator']} != AthanorPlanetGenerator"
+    )
+
+
