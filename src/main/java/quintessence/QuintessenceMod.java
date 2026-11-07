@@ -23,5 +23,7 @@ public class QuintessenceMod extends Mod {
     @Override
     public void loadContent() {
         Log.info("Quintessence: loading content.");
+        QuintessenceItems.load();
+        QuintessenceLiquids.load();
     }
 }

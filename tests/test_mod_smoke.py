@@ -10,8 +10,7 @@ from pathlib import Path
 import pytest
 
 
-@pytest.mark.mod_smoke
-def test_mod_loads_in_headless_mindustry_server(tmp_path: Path):
+def _run_headless_server(tmp_path: Path) -> tuple[dict, str]:
     repo_root = Path(__file__).resolve().parent.parent
     server_jar = repo_root / "exports" / "mindustry" / "v160" / "server-release.jar"
     assert server_jar.is_file(), f"Server release jar mancante: {server_jar}"
@@ -57,9 +56,28 @@ def test_mod_loads_in_headless_mindustry_server(tmp_path: Path):
     assert report_file.is_file(), f"Report non generato su disco. Output:\n{combined_output}"
 
     data = json.loads(report_file.read_text(encoding="utf-8"))
+    return data, combined_output
+
+
+@pytest.mark.mod_smoke
+def test_mod_loads_in_headless_mindustry_server(tmp_path: Path):
+    data, combined_output = _run_headless_server(tmp_path)
     assert data["mod"] == "quintessence"
     assert data["version"] == "0.1.0"
     assert isinstance(data["items"], list)
     assert isinstance(data["blocks"], list)
     assert isinstance(data["liquids"], list)
     assert "Quintessence: generating report" in combined_output or "Quintessence" in combined_output
+
+
+@pytest.mark.mod_smoke
+def test_t1_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    liquid_names = {liquid["name"] for liquid in data.get("liquids", [])}
+
+    assert "quintessence-iron-ore" in item_names, "Minerale di ferro mancante nei contenuti caricati"
+    assert "quintessence-copper-ore" in item_names, "Minerale di rame mancante nei contenuti caricati"
+    assert "quintessence-iron" in item_names, "Ferro raffinato mancante nei contenuti caricati"
+    assert "quintessence-brine" in liquid_names, "Salamoia mancante nei liquidi caricati"
