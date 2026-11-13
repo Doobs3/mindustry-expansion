@@ -46,5 +46,12 @@ class ItemsTest {
         assertEquals(0.8f, Balance.MINERAL_SALT_COST, 1e-6f, "Costo di costruzione sale minerale deve essere 0.8f (§4)");
         assertEquals(1, Balance.MINERAL_SALT_HARDNESS, "Durezza sale minerale deve essere 1 (§4)");
     }
+
+    @Test
+    void testSteelCost() {
+        assertEquals(1.2f, Balance.STEEL_COST, 1e-6f, "Costo di costruzione acciaio deve essere 1.2f (§4.2)");
+        assertTrue(Balance.STEEL_COST > Balance.IRON_COST,
+            "L'acciaio è una lega T2 e deve avere costo superiore al ferro T1");
+    }
 }
 

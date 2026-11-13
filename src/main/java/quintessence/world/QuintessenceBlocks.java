@@ -6,10 +6,12 @@ import mindustry.type.Category;
 import mindustry.type.ItemStack;
 import mindustry.type.LiquidStack;
 import mindustry.world.Block;
+import mindustry.world.blocks.distribution.ArmoredConveyor;
 import mindustry.world.blocks.distribution.Conveyor;
 import mindustry.world.blocks.distribution.Junction;
 import mindustry.world.blocks.distribution.Router;
 import mindustry.world.blocks.distribution.Sorter;
+import mindustry.world.blocks.liquid.ArmoredConduit;
 import mindustry.world.blocks.liquid.Conduit;
 import mindustry.world.blocks.liquid.LiquidJunction;
 import mindustry.world.blocks.liquid.LiquidRouter;
@@ -36,6 +38,7 @@ public final class QuintessenceBlocks {
 
     // Logistica Solidi 1x1
     public static Block ironConveyor;
+    public static Block steelConveyor;
     public static Block ironRouter;
     public static Block ironJunction;
     public static Block ironDistributor;
@@ -43,6 +46,7 @@ public final class QuintessenceBlocks {
 
     // Logistica Fluidi
     public static Block ironConduit;
+    public static Block steelConduit;
     public static Block ironLiquidRouter;
     public static Block ironLiquidJunction;
 
@@ -62,6 +66,9 @@ public final class QuintessenceBlocks {
     public static Block scrapSeparator;
     public static Block desalinator;
     public static Block siliconArcFurnace;
+    public static Block steelSmelter;
+    public static Block graphitePress;
+    public static Block glassKiln;
 
     // Core Iniziale
     public static Block coreHearth;
@@ -73,6 +80,13 @@ public final class QuintessenceBlocks {
             health = 45;
             speed = 0.03f;
             displayedSpeed = 4.2f;
+        }};
+
+        steelConveyor = new ArmoredConveyor("steel-conveyor") {{
+            requirements(Category.distribution, ItemStack.with(QuintessenceItems.steel, 1, Items.metaglass, 1));
+            health = Balance.STEEL_CONVEYOR_HEALTH;
+            speed = Balance.STEEL_CONVEYOR_SPEED;
+            displayedSpeed = Balance.STEEL_CONVEYOR_DISPLAYED_SPEED;
         }};
 
         ironRouter = new Router("iron-router") {{
@@ -106,6 +120,14 @@ public final class QuintessenceBlocks {
             requirements(Category.liquid, ItemStack.with(QuintessenceItems.iron, 1));
             health = 45;
             liquidCapacity = 10.0f;
+        }};
+
+        steelConduit = new ArmoredConduit("steel-conduit") {{
+            requirements(Category.liquid, ItemStack.with(QuintessenceItems.steel, 1, Items.metaglass, 1));
+            health = Balance.STEEL_CONDUIT_HEALTH;
+            liquidCapacity = Balance.STEEL_CONDUIT_CAPACITY;
+            liquidPressure = Balance.STEEL_CONDUIT_PRESSURE;
+            leaks = false;
         }};
 
         ironLiquidRouter = new LiquidRouter("iron-liquid-router") {{
@@ -233,6 +255,45 @@ public final class QuintessenceBlocks {
             consumePower(Balance.kWToPower(Balance.SILICON_ARC_FURNACE_POWER_KW));
             consumeItems(new ItemStack(Items.sand, 2), new ItemStack(Items.coal, 1));
             outputItem = new ItemStack(Items.silicon, 1);
+        }};
+
+        steelSmelter = new GenericCrafter("steel-smelter") {{
+            requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 50, Items.copper, 30, Items.silicon, 20));
+            size = 2;
+            health = 300;
+            hasPower = true;
+            hasItems = true;
+            itemCapacity = 30;
+            craftTime = Balance.STEEL_SMELTER_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.STEEL_SMELTER_POWER_KW));
+            consumeItems(new ItemStack(QuintessenceItems.iron, 2), new ItemStack(Items.coal, 1));
+            outputItem = new ItemStack(QuintessenceItems.steel, 1);
+        }};
+
+        graphitePress = new GenericCrafter("graphite-press") {{
+            requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 45, Items.copper, 30));
+            size = 2;
+            health = 240;
+            hasPower = true;
+            hasItems = true;
+            itemCapacity = 20;
+            craftTime = Balance.GRAPHITE_PRESS_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.GRAPHITE_PRESS_POWER_KW));
+            consumeItem(Items.coal, 2);
+            outputItem = new ItemStack(Items.graphite, 1);
+        }};
+
+        glassKiln = new GenericCrafter("glass-kiln") {{
+            requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 40, Items.copper, 30, Items.graphite, 20));
+            size = 2;
+            health = 260;
+            hasPower = true;
+            hasItems = true;
+            itemCapacity = 20;
+            craftTime = Balance.GLASS_KILN_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.GLASS_KILN_POWER_KW));
+            consumeItems(new ItemStack(Items.sand, 2), new ItemStack(QuintessenceItems.mineralSalt, 1));
+            outputItem = new ItemStack(Items.metaglass, 1);
         }};
 
         // --- CORE INIZIALE ---

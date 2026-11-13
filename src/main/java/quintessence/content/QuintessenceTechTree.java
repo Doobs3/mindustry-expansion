@@ -30,6 +30,7 @@ public final class QuintessenceTechTree {
                 });
                 node(QuintessenceBlocks.ironJunction);
                 node(QuintessenceBlocks.ironSorter);
+                node(QuintessenceBlocks.steelConveyor, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_STEEL_CONVEYOR_STEEL, Items.metaglass, Balance.TECH_COST_STEEL_CONVEYOR_METAGLASS), () -> {});
             });
 
             // Ramo Logistica Fluidi
@@ -38,6 +39,7 @@ public final class QuintessenceTechTree {
                 node(QuintessenceBlocks.ironLiquidJunction);
                 node(QuintessenceBlocks.mechanicalPump);
                 node(QuintessenceBlocks.desalinator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_DESALINATOR_IRON, Items.copper, Balance.TECH_COST_DESALINATOR_COPPER), () -> {});
+                node(QuintessenceBlocks.steelConduit, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_STEEL_CONDUIT_STEEL, Items.metaglass, Balance.TECH_COST_STEEL_CONDUIT_METAGLASS), () -> {});
             });
 
             // Ramo Energia
@@ -56,20 +58,30 @@ public final class QuintessenceTechTree {
             node(QuintessenceBlocks.ironSmelter, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON), () -> {
                 node(QuintessenceBlocks.copperSmelter, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
                 node(QuintessenceBlocks.scrapSeparator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SMELTER_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
-                node(QuintessenceBlocks.siliconArcFurnace, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SILICON_FURNACE_IRON, Items.copper, Balance.TECH_COST_SILICON_FURNACE_COPPER), () -> {});
+                node(QuintessenceBlocks.siliconArcFurnace, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SILICON_FURNACE_IRON, Items.copper, Balance.TECH_COST_SILICON_FURNACE_COPPER), () -> {
+                    node(QuintessenceBlocks.steelSmelter, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_STEEL_SMELTER_IRON, Items.silicon, Balance.TECH_COST_STEEL_SMELTER_SILICON), () -> {});
+                });
+                node(QuintessenceBlocks.graphitePress, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_GRAPHITE_PRESS_IRON, Items.copper, Balance.TECH_COST_GRAPHITE_PRESS_COPPER), () -> {});
+                node(QuintessenceBlocks.glassKiln, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_GLASS_KILN_IRON, QuintessenceItems.mineralSalt, Balance.TECH_COST_GLASS_KILN_SALT), () -> {});
             });
 
             // Nodi Produzione Risorse Base
             nodeProduce(QuintessenceItems.ironOre, () -> {
-                nodeProduce(QuintessenceItems.iron, () -> {});
+                nodeProduce(QuintessenceItems.iron, () -> {
+                    nodeProduce(QuintessenceItems.steel, () -> {});
+                });
             });
             nodeProduce(QuintessenceItems.copperOre, () -> {
                 nodeProduce(Items.copper, () -> {});
             });
-            nodeProduce(Items.coal, () -> {});
+            nodeProduce(Items.coal, () -> {
+                nodeProduce(Items.graphite, () -> {});
+            });
             nodeProduce(QuintessenceLiquids.brine, () -> {});
             nodeProduce(QuintessenceLiquids.purifiedWater, () -> {});
-            nodeProduce(QuintessenceItems.mineralSalt, () -> {});
+            nodeProduce(QuintessenceItems.mineralSalt, () -> {
+                nodeProduce(Items.metaglass, () -> {});
+            });
             nodeProduce(Items.silicon, () -> {});
         });
     }
@@ -100,7 +112,13 @@ public final class QuintessenceTechTree {
             QuintessenceBlocks.scrapSeparator,
             QuintessenceBlocks.desalinator,
             QuintessenceBlocks.siliconArcFurnace,
+            QuintessenceBlocks.steelSmelter,
+            QuintessenceBlocks.graphitePress,
+            QuintessenceBlocks.glassKiln,
+            QuintessenceBlocks.steelConveyor,
+            QuintessenceBlocks.steelConduit,
             QuintessenceItems.mineralSalt,
+            QuintessenceItems.steel,
             QuintessenceLiquids.purifiedWater
         };
 
@@ -110,6 +128,8 @@ public final class QuintessenceTechTree {
             }
         }
         Items.silicon.shownPlanets.add(QuintessencePlanets.athanor);
+        Items.graphite.shownPlanets.add(QuintessencePlanets.athanor);
+        Items.metaglass.shownPlanets.add(QuintessencePlanets.athanor);
     }
 }
 

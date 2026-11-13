@@ -218,6 +218,15 @@ def test_tech_tree_coverage(tmp_path: Path):
         "quintessence-mineral-salt",
         "quintessence-purified-water",
         "silicon",
+        # Tier 2 Fase 2
+        "quintessence-steel",
+        "graphite",
+        "metaglass",
+        "quintessence-steel-smelter",
+        "quintessence-graphite-press",
+        "quintessence-glass-kiln",
+        "quintessence-steel-conveyor",
+        "quintessence-steel-conduit",
     }
 
     for expected in expected_tree_nodes:
@@ -236,6 +245,25 @@ def test_t2_phase1_content_present(tmp_path: Path):
     assert "quintessence-purified-water" in liquid_names, "Acqua purificata mancante nei liquidi caricati"
     assert "quintessence-desalinator" in block_names, "Dissalatore mancante nei blocchi caricati"
     assert "quintessence-silicon-arc-furnace" in block_names, "Fornace ad arco silicio mancante nei blocchi caricati"
+
+
+@pytest.mark.mod_smoke
+def test_t2_phase2_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    assert "quintessence-steel" in item_names, "Acciaio mancante nei contenuti caricati"
+    expected_blocks = {
+        "quintessence-steel-smelter",
+        "quintessence-graphite-press",
+        "quintessence-glass-kiln",
+        "quintessence-steel-conveyor",
+        "quintessence-steel-conduit",
+    }
+    for block_name in expected_blocks:
+        assert block_name in block_names, f"Blocco M2-2 mancante nei contenuti caricati: {block_name}"
 
 
 

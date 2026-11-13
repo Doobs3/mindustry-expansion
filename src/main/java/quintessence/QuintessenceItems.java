@@ -7,7 +7,7 @@ public final class QuintessenceItems {
     private QuintessenceItems() {
     }
 
-    public static Item ironOre, copperOre, iron, mineralSalt;
+    public static Item ironOre, copperOre, iron, mineralSalt, steel;
 
     public static void load() {
         ironOre = new Item("iron-ore", Color.valueOf("989aa4")) {{
@@ -25,6 +25,10 @@ public final class QuintessenceItems {
         mineralSalt = new Item("mineral-salt", Color.valueOf("f2e9e4")) {{
             cost = Balance.MINERAL_SALT_COST;
             hardness = Balance.MINERAL_SALT_HARDNESS;
+        }};
+
+        steel = new Item("steel", Color.valueOf("6f7886")) {{
+            cost = Balance.STEEL_COST;
         }};
     }
 }

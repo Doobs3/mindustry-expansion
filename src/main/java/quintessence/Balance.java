@@ -34,6 +34,35 @@ public final class Balance {
     public static final int TECH_COST_SILICON_FURNACE_IRON = 90;
     public static final int TECH_COST_SILICON_FURNACE_COPPER = 70;
 
+    // Costanti Tier 2 (§4.2, M2-2)
+    public static final float STEEL_COST = 1.2f;
+
+    public static final float STEEL_SMELTER_POWER_KW = 100.0f;
+    public static final float STEEL_SMELTER_CRAFT_TIME = 60.0f;
+    public static final float GRAPHITE_PRESS_POWER_KW = 45.0f;
+    public static final float GRAPHITE_PRESS_CRAFT_TIME = 90.0f;
+    public static final float GLASS_KILN_POWER_KW = 60.0f;
+    public static final float GLASS_KILN_CRAFT_TIME = 45.0f;
+
+    public static final float STEEL_CONVEYOR_SPEED = 0.06f;
+    public static final float STEEL_CONVEYOR_DISPLAYED_SPEED = 8.4f;
+    public static final int STEEL_CONVEYOR_HEALTH = 180;
+
+    public static final float STEEL_CONDUIT_CAPACITY = 20.0f;
+    public static final float STEEL_CONDUIT_PRESSURE = 1.05f;
+    public static final int STEEL_CONDUIT_HEALTH = 200;
+
+    public static final int TECH_COST_STEEL_SMELTER_IRON = 100;
+    public static final int TECH_COST_STEEL_SMELTER_SILICON = 40;
+    public static final int TECH_COST_GRAPHITE_PRESS_IRON = 80;
+    public static final int TECH_COST_GRAPHITE_PRESS_COPPER = 50;
+    public static final int TECH_COST_GLASS_KILN_IRON = 90;
+    public static final int TECH_COST_GLASS_KILN_SALT = 40;
+    public static final int TECH_COST_STEEL_CONVEYOR_STEEL = 30;
+    public static final int TECH_COST_STEEL_CONVEYOR_METAGLASS = 20;
+    public static final int TECH_COST_STEEL_CONDUIT_STEEL = 30;
+    public static final int TECH_COST_STEEL_CONDUIT_METAGLASS = 30;
+
     // Purezza e Resa Giacimenti (§2.1)
     public static final float PURITY_POOR_MULTIPLIER = 0.5f;
     public static final float PURITY_NORMAL_MULTIPLIER = 1.0f;

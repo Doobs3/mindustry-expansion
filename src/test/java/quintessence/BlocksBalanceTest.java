@@ -69,5 +69,28 @@ class BlocksBalanceTest {
         assertTrue(Balance.SILICON_ARC_FURNACE_POWER_KW > Balance.DESALINATOR_POWER_KW,
             "La fornace ad arco assorbe più potenza del dissalatore");
     }
+
+    @Test
+    @DisplayName("Verifica parametri metallurgia Tier 2 (§4.2, M2-2)")
+    void testTier2MetallurgyBalance() {
+        assertEquals(100.0f, Balance.STEEL_SMELTER_POWER_KW, 1e-6f);
+        assertEquals(60.0f, Balance.STEEL_SMELTER_CRAFT_TIME, 1e-6f);
+        assertEquals(45.0f, Balance.GRAPHITE_PRESS_POWER_KW, 1e-6f);
+        assertEquals(90.0f, Balance.GRAPHITE_PRESS_CRAFT_TIME, 1e-6f);
+        assertEquals(60.0f, Balance.GLASS_KILN_POWER_KW, 1e-6f);
+        assertEquals(45.0f, Balance.GLASS_KILN_CRAFT_TIME, 1e-6f);
+    }
+
+    @Test
+    @DisplayName("Verifica parametri logistica corazzata Tier 2 (Decisione 0005, M2-2)")
+    void testTier2ArmoredLogisticsBalance() {
+        assertEquals(0.06f, Balance.STEEL_CONVEYOR_SPEED, 1e-6f);
+        assertEquals(8.4f, Balance.STEEL_CONVEYOR_DISPLAYED_SPEED, 1e-6f);
+        assertEquals(180, Balance.STEEL_CONVEYOR_HEALTH);
+
+        assertEquals(20.0f, Balance.STEEL_CONDUIT_CAPACITY, 1e-6f);
+        assertEquals(1.05f, Balance.STEEL_CONDUIT_PRESSURE, 1e-6f);
+        assertEquals(200, Balance.STEEL_CONDUIT_HEALTH);
+    }
 }
 

@@ -35,5 +35,20 @@ class TechTreeIntegrityTest {
         assertTrue(Balance.TECH_COST_SILICON_FURNACE_IRON >= Balance.TECH_COST_DESALINATOR_IRON,
             "La fornace silicio ha costo di ricerca uguale o superiore al dissalatore");
     }
+
+    @Test
+    @DisplayName("Verifica costanti costi di ricerca Tier 2 Fase 2 (M2-2)")
+    void testResearchCostConstantsTier2Phase2() {
+        assertEquals(100, Balance.TECH_COST_STEEL_SMELTER_IRON);
+        assertEquals(40, Balance.TECH_COST_STEEL_SMELTER_SILICON);
+        assertEquals(80, Balance.TECH_COST_GRAPHITE_PRESS_IRON);
+        assertEquals(50, Balance.TECH_COST_GRAPHITE_PRESS_COPPER);
+        assertEquals(90, Balance.TECH_COST_GLASS_KILN_IRON);
+        assertEquals(40, Balance.TECH_COST_GLASS_KILN_SALT);
+        assertEquals(30, Balance.TECH_COST_STEEL_CONVEYOR_STEEL);
+        assertEquals(20, Balance.TECH_COST_STEEL_CONVEYOR_METAGLASS);
+        assertEquals(30, Balance.TECH_COST_STEEL_CONDUIT_STEEL);
+        assertEquals(30, Balance.TECH_COST_STEEL_CONDUIT_METAGLASS);
+    }
 }
 
