@@ -63,6 +63,40 @@ public final class Balance {
     public static final int TECH_COST_STEEL_CONDUIT_STEEL = 30;
     public static final int TECH_COST_STEEL_CONDUIT_METAGLASS = 30;
 
+    // Costanti Tier 2 (§5.1, §5.4, M2-3: Rete Dinamica e Stabilità)
+    public static final float GRID_NOMINAL_FREQUENCY = 1.0f;
+    public static final float GRID_MIN_FREQUENCY = 0.0f;
+    public static final float GRID_MAX_FREQUENCY = 1.25f;
+    public static final float GRID_BROWNOUT_FREQUENCY = 0.80f;
+    public static final float GRID_BASE_INERTIA_SECONDS = 1.5f;
+
+    public static final float SODIUM_BATTERY_CAPACITY = 1500.0f;
+    public static final int SODIUM_BATTERY_HEALTH = 120;
+    public static final float SODIUM_BATTERY_RESERVE_THRESHOLD = 0.15f;
+
+    public static final float FLYWHEEL_INERTIA_SECONDS = 8.0f;
+    public static final float FLYWHEEL_KINETIC_CAPACITY = 300.0f;
+    public static final int FLYWHEEL_HEALTH = 260;
+
+    public static final int BREAKER_DEFAULT_TRIP_PERCENT = 85;
+    public static final float BREAKER_RECLOSE_FREQUENCY = 0.95f;
+    public static final float BREAKER_RECLOSE_DELAY_SECONDS = 3.0f;
+    public static final int BREAKER_HEALTH = 140;
+
+    public static final float DUMP_LOAD_MAX_KW = 500.0f;
+    public static final float DUMP_LOAD_START_FREQUENCY = 1.02f;
+    public static final float DUMP_LOAD_FULL_FREQUENCY = 1.15f;
+    public static final int DUMP_LOAD_HEALTH = 240;
+
+    public static final int TECH_COST_SODIUM_BATTERY_IRON = 70;
+    public static final int TECH_COST_SODIUM_BATTERY_SALT = 50;
+    public static final int TECH_COST_FLYWHEEL_STEEL = 50;
+    public static final int TECH_COST_FLYWHEEL_SILICON = 30;
+    public static final int TECH_COST_BREAKER_STEEL = 40;
+    public static final int TECH_COST_BREAKER_SILICON = 35;
+    public static final int TECH_COST_DUMP_LOAD_STEEL = 45;
+    public static final int TECH_COST_DUMP_LOAD_GRAPHITE = 40;
+
     // Purezza e Resa Giacimenti (§2.1)
     public static final float PURITY_POOR_MULTIPLIER = 0.5f;
     public static final float PURITY_NORMAL_MULTIPLIER = 1.0f;

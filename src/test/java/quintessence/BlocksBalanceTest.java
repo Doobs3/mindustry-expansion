@@ -92,5 +92,25 @@ class BlocksBalanceTest {
         assertEquals(1.05f, Balance.STEEL_CONDUIT_PRESSURE, 1e-6f);
         assertEquals(200, Balance.STEEL_CONDUIT_HEALTH);
     }
+
+    @Test
+    @DisplayName("Verifica parametri rete dinamica e stabilità Tier 2 (§5.1, §5.4, M2-3)")
+    void testTier2DynamicGridBalance() {
+        assertEquals(1.0f, Balance.GRID_NOMINAL_FREQUENCY, 1e-6f);
+        assertEquals(0.80f, Balance.GRID_BROWNOUT_FREQUENCY, 1e-6f);
+        assertEquals(1.5f, Balance.GRID_BASE_INERTIA_SECONDS, 1e-6f);
+
+        assertEquals(1500.0f, Balance.SODIUM_BATTERY_CAPACITY, 1e-6f);
+        assertEquals(0.15f, Balance.SODIUM_BATTERY_RESERVE_THRESHOLD, 1e-6f);
+
+        assertEquals(8.0f, Balance.FLYWHEEL_INERTIA_SECONDS, 1e-6f);
+        assertEquals(300.0f, Balance.FLYWHEEL_KINETIC_CAPACITY, 1e-6f);
+        assertTrue(Balance.SODIUM_BATTERY_CAPACITY > Balance.FLYWHEEL_KINETIC_CAPACITY,
+            "L'accumulatore chimico al sodio deve avere capacità nettamente superiore al volano");
+
+        assertEquals(85, Balance.BREAKER_DEFAULT_TRIP_PERCENT);
+        assertEquals(0.95f, Balance.BREAKER_RECLOSE_FREQUENCY, 1e-6f);
+        assertEquals(500.0f, Balance.DUMP_LOAD_MAX_KW, 1e-6f);
+    }
 }
 

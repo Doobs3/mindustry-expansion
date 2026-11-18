@@ -46,6 +46,11 @@ public final class QuintessenceTechTree {
             node(QuintessenceBlocks.solarPanelBase, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {
                 node(QuintessenceBlocks.copperPowerNode, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER, QuintessenceItems.iron, Balance.TECH_COST_CONVEYOR_IRON), () -> {
                     node(QuintessenceBlocks.coalGenerator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_COAL_GEN_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+                    node(QuintessenceBlocks.sodiumBattery, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SODIUM_BATTERY_IRON, QuintessenceItems.mineralSalt, Balance.TECH_COST_SODIUM_BATTERY_SALT), () -> {
+                        node(QuintessenceBlocks.flywheel, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_FLYWHEEL_STEEL, Items.silicon, Balance.TECH_COST_FLYWHEEL_SILICON), () -> {});
+                        node(QuintessenceBlocks.gridBreaker, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_BREAKER_STEEL, Items.silicon, Balance.TECH_COST_BREAKER_SILICON), () -> {});
+                        node(QuintessenceBlocks.dumpLoad, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_DUMP_LOAD_STEEL, Items.graphite, Balance.TECH_COST_DUMP_LOAD_GRAPHITE), () -> {});
+                    });
                 });
             });
 
@@ -117,6 +122,10 @@ public final class QuintessenceTechTree {
             QuintessenceBlocks.glassKiln,
             QuintessenceBlocks.steelConveyor,
             QuintessenceBlocks.steelConduit,
+            QuintessenceBlocks.sodiumBattery,
+            QuintessenceBlocks.flywheel,
+            QuintessenceBlocks.gridBreaker,
+            QuintessenceBlocks.dumpLoad,
             QuintessenceItems.mineralSalt,
             QuintessenceItems.steel,
             QuintessenceLiquids.purifiedWater

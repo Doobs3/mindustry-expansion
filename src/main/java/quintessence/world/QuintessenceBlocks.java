@@ -25,7 +25,11 @@ import mindustry.world.blocks.storage.CoreBlock;
 import quintessence.Balance;
 import quintessence.QuintessenceItems;
 import quintessence.QuintessenceLiquids;
+import quintessence.world.blocks.power.DumpLoadBlock;
 import quintessence.world.blocks.power.FlexibleThermalGenerator;
+import quintessence.world.blocks.power.FlywheelBlock;
+import quintessence.world.blocks.power.GridBreakerBlock;
+import quintessence.world.blocks.power.SodiumBattery;
 import quintessence.world.blocks.production.PurityDrill;
 
 /**
@@ -54,6 +58,10 @@ public final class QuintessenceBlocks {
     public static Block copperPowerNode;
     public static Block solarPanelBase;
     public static Block coalGenerator;
+    public static Block sodiumBattery;
+    public static Block flywheel;
+    public static Block gridBreaker;
+    public static Block dumpLoad;
 
     // Estrazione Mineraria e Pompe
     public static Block mechanicalDrill;
@@ -166,6 +174,35 @@ public final class QuintessenceBlocks {
             liquidCapacity = 30.0f;
             consumeItem(Items.coal);
             consumeLiquid(QuintessenceLiquids.brine, 0.1f).optional(true, false);
+        }};
+
+        sodiumBattery = new SodiumBattery("sodium-battery") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.iron, 15, QuintessenceItems.mineralSalt, 15, Items.copper, 10));
+            size = 1;
+            health = Balance.SODIUM_BATTERY_HEALTH;
+            baseExplosiveness = 1.0f;
+            consumePowerBuffered(Balance.SODIUM_BATTERY_CAPACITY);
+        }};
+
+        flywheel = new FlywheelBlock("flywheel") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 20, QuintessenceItems.iron, 25, Items.silicon, 15));
+            size = 2;
+            health = Balance.FLYWHEEL_HEALTH;
+            inertiaSeconds = Balance.FLYWHEEL_INERTIA_SECONDS;
+            consumePowerBuffered(Balance.FLYWHEEL_KINETIC_CAPACITY);
+        }};
+
+        gridBreaker = new GridBreakerBlock("grid-breaker") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 10, Items.copper, 15, Items.silicon, 10));
+            size = 1;
+            health = Balance.BREAKER_HEALTH;
+        }};
+
+        dumpLoad = new DumpLoadBlock("dump-load") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 20, Items.graphite, 15, Items.copper, 20));
+            size = 2;
+            health = Balance.DUMP_LOAD_HEALTH;
+            maxDumpKw = Balance.DUMP_LOAD_MAX_KW;
         }};
 
         // --- ESTRAZIONE MINERARIA E POMPE ---

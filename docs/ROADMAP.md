@@ -8,7 +8,8 @@ Dettaglia solo ciò su cui si lavora adesso: quello che viene dopo resta a grand
 - [ ] Milestone M2: Tier 2, Dissalatore, Silicio, Rete dinamica e Pressione a stadi (Sezionatori, Volani, Condensatori). Dipende da: M1.
   - [x] M2-1: Dissalatore, Acqua Purificata, Sale Minerale e Silicio Industriale ([M2-1_dissalatore_silicio.md](plans/M2-1_dissalatore_silicio.md)).
   - [x] M2-2: Metallurgia T2 (Acciaio, Grafite, Vetro Tecnico) e Logistica Corazzata ([M2-2_metallurgia_e_logistica_t2.md](plans/M2-2_metallurgia_e_logistica_t2.md)).
-  - [ ] M2-3: Rete Dinamica, Sezionatori, Volani e Accumulatori a Ioni di Sodio.
+  - [x] M2-3: Rete Dinamica, Sezionatori, Volani, Dissipatori di Carico e Accumulatori a Ioni di Sodio ([M2-3_rete_dinamica_e_stabilita.md](plans/M2-3_rete_dinamica_e_stabilita.md)).
+  - [ ] M2-4: Centrale ad Alta Pressione, Cogenerazione a Vapore, Torre di Raffreddamento (Condensatore) e Dorsali Beam Node.
 
 ## Prossimi passi
 In ordine di priorità. Indica le dipendenze.
