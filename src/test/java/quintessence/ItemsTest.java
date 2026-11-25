@@ -53,5 +53,15 @@ class ItemsTest {
         assertTrue(Balance.STEEL_COST > Balance.IRON_COST,
             "L'acciaio è una lega T2 e deve avere costo superiore al ferro T1");
     }
+
+    @Test
+    void testSteamGasProperties() {
+        assertEquals(0.85f, Balance.STEAM_TEMPERATURE, 1e-6f);
+        assertEquals(0.60f, Balance.STEAM_HEAT_CAPACITY, 1e-6f);
+        assertEquals(0.65f, Balance.EXHAUST_STEAM_TEMPERATURE, 1e-6f);
+        assertEquals(0.40f, Balance.EXHAUST_STEAM_HEAT_CAPACITY, 1e-6f);
+        assertTrue(Balance.STEAM_TEMPERATURE > Balance.EXHAUST_STEAM_TEMPERATURE,
+            "Il vapore di processo ad alta pressione deve essere più caldo del vapore esausto");
+    }
 }
 

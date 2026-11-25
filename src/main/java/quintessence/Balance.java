@@ -97,6 +97,51 @@ public final class Balance {
     public static final int TECH_COST_DUMP_LOAD_STEEL = 45;
     public static final int TECH_COST_DUMP_LOAD_GRAPHITE = 40;
 
+    // Costanti Tier 2 (§5.1, §5.2, §5.3, Decisione 0005, M2-4)
+    public static final float STEAM_TEMPERATURE = 0.85f;
+    public static final float STEAM_HEAT_CAPACITY = 0.60f;
+    public static final float EXHAUST_STEAM_TEMPERATURE = 0.65f;
+    public static final float EXHAUST_STEAM_HEAT_CAPACITY = 0.40f;
+
+    public static final float HIGH_PRESSURE_PLANT_KW = 800.0f;
+    public static final float HIGH_PRESSURE_PLANT_ITEM_DURATION = 45.0f;
+    public static final float HIGH_PRESSURE_PLANT_WATER_USAGE = 0.25f;
+    public static final int HIGH_PRESSURE_PLANT_HEALTH = 480;
+
+    public static final float SILICON_FURNACE_COOLING_WATER = 0.025f;
+    public static final float SILICON_FURNACE_STEAM_OUTPUT = 0.025f;
+    public static final float STEEL_SMELTER_COOLING_WATER = 0.020f;
+    public static final float STEEL_SMELTER_STEAM_OUTPUT = 0.020f;
+
+    public static final float STEAM_TURBINE_KW = 240.0f;
+    public static final float STEAM_TURBINE_STEAM_USAGE = 0.25f;
+    public static final float STEAM_TURBINE_EXHAUST_OUTPUT = 0.25f;
+    public static final int STEAM_TURBINE_HEALTH = 300;
+
+    public static final float COOLING_TOWER_POWER_KW = 30.0f;
+    public static final float COOLING_TOWER_CRAFT_TIME = 60.0f;
+    public static final float COOLING_TOWER_EXHAUST_USAGE = 0.25f;
+    public static final float COOLING_TOWER_WATER_OUTPUT = 0.175f;
+    public static final float COOLING_TOWER_RECOVERY_RATIO = 0.70f;
+    public static final int COOLING_TOWER_HEALTH = 280;
+
+    public static final int STEEL_BEAM_NODE_RANGE = 12;
+    public static final int STEEL_BEAM_NODE_HEALTH = 110;
+    public static final int STEEL_BEAM_TOWER_RANGE = 24;
+    public static final int STEEL_BEAM_TOWER_HEALTH = 360;
+
+    public static final int TECH_COST_HIGH_PRESSURE_PLANT_STEEL = 90;
+    public static final int TECH_COST_HIGH_PRESSURE_PLANT_METAGLASS = 60;
+    public static final int TECH_COST_HIGH_PRESSURE_PLANT_SILICON = 50;
+    public static final int TECH_COST_STEAM_TURBINE_STEEL = 60;
+    public static final int TECH_COST_STEAM_TURBINE_COPPER = 70;
+    public static final int TECH_COST_COOLING_TOWER_STEEL = 50;
+    public static final int TECH_COST_COOLING_TOWER_METAGLASS = 50;
+    public static final int TECH_COST_STEEL_BEAM_NODE_STEEL = 35;
+    public static final int TECH_COST_STEEL_BEAM_NODE_SILICON = 25;
+    public static final int TECH_COST_STEEL_BEAM_TOWER_STEEL = 80;
+    public static final int TECH_COST_STEEL_BEAM_TOWER_GRAPHITE = 50;
+
     // Purezza e Resa Giacimenti (§2.1)
     public static final float PURITY_POOR_MULTIPLIER = 0.5f;
     public static final float PURITY_NORMAL_MULTIPLIER = 1.0f;

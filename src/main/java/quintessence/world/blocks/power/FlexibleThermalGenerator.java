@@ -1,6 +1,5 @@
 package quintessence.world.blocks.power;
 
-import mindustry.type.Liquid;
 import mindustry.world.blocks.power.ConsumeGenerator;
 import quintessence.Balance;
 import quintessence.QuintessenceLiquids;

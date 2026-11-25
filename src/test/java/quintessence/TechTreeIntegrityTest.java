@@ -63,5 +63,21 @@ class TechTreeIntegrityTest {
         assertEquals(45, Balance.TECH_COST_DUMP_LOAD_STEEL);
         assertEquals(40, Balance.TECH_COST_DUMP_LOAD_GRAPHITE);
     }
+
+    @Test
+    @DisplayName("Verifica costanti costi di ricerca Tier 2 Fase 4 (M2-4)")
+    void testResearchCostConstantsTier2Phase4() {
+        assertEquals(90, Balance.TECH_COST_HIGH_PRESSURE_PLANT_STEEL);
+        assertEquals(60, Balance.TECH_COST_HIGH_PRESSURE_PLANT_METAGLASS);
+        assertEquals(50, Balance.TECH_COST_HIGH_PRESSURE_PLANT_SILICON);
+        assertEquals(60, Balance.TECH_COST_STEAM_TURBINE_STEEL);
+        assertEquals(70, Balance.TECH_COST_STEAM_TURBINE_COPPER);
+        assertEquals(50, Balance.TECH_COST_COOLING_TOWER_STEEL);
+        assertEquals(50, Balance.TECH_COST_COOLING_TOWER_METAGLASS);
+        assertEquals(35, Balance.TECH_COST_STEEL_BEAM_NODE_STEEL);
+        assertEquals(25, Balance.TECH_COST_STEEL_BEAM_NODE_SILICON);
+        assertEquals(80, Balance.TECH_COST_STEEL_BEAM_TOWER_STEEL);
+        assertEquals(50, Balance.TECH_COST_STEEL_BEAM_TOWER_GRAPHITE);
+    }
 }
 

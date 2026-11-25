@@ -1,6 +1,5 @@
 package quintessence.world.blocks.power;
 
-import arc.Core;
 import mindustry.graphics.Pal;
 import mindustry.ui.Bar;
 import mindustry.world.blocks.power.PowerBlock;

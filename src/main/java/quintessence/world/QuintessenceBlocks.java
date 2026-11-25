@@ -25,11 +25,15 @@ import mindustry.world.blocks.storage.CoreBlock;
 import quintessence.Balance;
 import quintessence.QuintessenceItems;
 import quintessence.QuintessenceLiquids;
+import quintessence.world.blocks.power.AthanorBeamNode;
 import quintessence.world.blocks.power.DumpLoadBlock;
 import quintessence.world.blocks.power.FlexibleThermalGenerator;
 import quintessence.world.blocks.power.FlywheelBlock;
 import quintessence.world.blocks.power.GridBreakerBlock;
+import quintessence.world.blocks.power.HighPressureGenerator;
 import quintessence.world.blocks.power.SodiumBattery;
+import quintessence.world.blocks.power.SteamCogenerationTurbine;
+import quintessence.world.blocks.production.CogenerationCrafter;
 import quintessence.world.blocks.production.PurityDrill;
 
 /**
@@ -56,8 +60,13 @@ public final class QuintessenceBlocks {
 
     // Energia
     public static Block copperPowerNode;
+    public static Block steelBeamNode;
+    public static Block steelBeamTower;
     public static Block solarPanelBase;
     public static Block coalGenerator;
+    public static Block highPressurePlant;
+    public static Block steamCogenerationTurbine;
+    public static Block coolingTower;
     public static Block sodiumBattery;
     public static Block flywheel;
     public static Block gridBreaker;
@@ -205,6 +214,57 @@ public final class QuintessenceBlocks {
             maxDumpKw = Balance.DUMP_LOAD_MAX_KW;
         }};
 
+        highPressurePlant = new HighPressureGenerator("high-pressure-plant") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 60, Items.metaglass, 40, Items.silicon, 30, Items.copper, 50));
+            size = 3;
+            health = Balance.HIGH_PRESSURE_PLANT_HEALTH;
+            powerProduction = Balance.kWToPower(Balance.HIGH_PRESSURE_PLANT_KW);
+            itemDuration = Balance.HIGH_PRESSURE_PLANT_ITEM_DURATION;
+            hasLiquids = true;
+            liquidCapacity = 40.0f;
+            consumeItem(Items.coal);
+            consumeLiquid(QuintessenceLiquids.purifiedWater, Balance.HIGH_PRESSURE_PLANT_WATER_USAGE);
+        }};
+
+        steamCogenerationTurbine = new SteamCogenerationTurbine("steam-cogeneration-turbine") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 35, Items.copper, 40, Items.metaglass, 20));
+            size = 2;
+            health = Balance.STEAM_TURBINE_HEALTH;
+            powerProduction = Balance.kWToPower(Balance.STEAM_TURBINE_KW);
+            hasItems = false;
+            hasLiquids = true;
+            liquidCapacity = 40.0f;
+            consumeLiquid(QuintessenceLiquids.steam, Balance.STEAM_TURBINE_STEAM_USAGE);
+            outputLiquid = new LiquidStack(QuintessenceLiquids.exhaustSteam, Balance.STEAM_TURBINE_EXHAUST_OUTPUT);
+        }};
+
+        coolingTower = new GenericCrafter("cooling-tower") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 25, Items.metaglass, 25, Items.copper, 20));
+            size = 2;
+            health = Balance.COOLING_TOWER_HEALTH;
+            hasPower = true;
+            hasLiquids = true;
+            liquidCapacity = 40.0f;
+            craftTime = Balance.COOLING_TOWER_CRAFT_TIME;
+            consumePower(Balance.kWToPower(Balance.COOLING_TOWER_POWER_KW));
+            consumeLiquid(QuintessenceLiquids.exhaustSteam, Balance.COOLING_TOWER_EXHAUST_USAGE);
+            outputLiquid = new LiquidStack(QuintessenceLiquids.purifiedWater, Balance.COOLING_TOWER_WATER_OUTPUT);
+        }};
+
+        steelBeamNode = new AthanorBeamNode("steel-beam-node") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 6, Items.copper, 6, Items.silicon, 4));
+            size = 1;
+            health = Balance.STEEL_BEAM_NODE_HEALTH;
+            range = Balance.STEEL_BEAM_NODE_RANGE;
+        }};
+
+        steelBeamTower = new AthanorBeamNode("steel-beam-tower") {{
+            requirements(Category.power, ItemStack.with(QuintessenceItems.steel, 30, Items.graphite, 20, Items.silicon, 15, Items.copper, 25));
+            size = 3;
+            health = Balance.STEEL_BEAM_TOWER_HEALTH;
+            range = Balance.STEEL_BEAM_TOWER_RANGE;
+        }};
+
         // --- ESTRAZIONE MINERARIA E POMPE ---
         mechanicalDrill = new PurityDrill("mechanical-drill") {{
             requirements(Category.production, ItemStack.with(QuintessenceItems.iron, 12));
@@ -281,30 +341,40 @@ public final class QuintessenceBlocks {
             outputItem = new ItemStack(QuintessenceItems.mineralSalt, 1);
         }};
 
-        siliconArcFurnace = new GenericCrafter("silicon-arc-furnace") {{
+        siliconArcFurnace = new CogenerationCrafter("silicon-arc-furnace") {{
             requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 45, Items.copper, 35));
             size = 2;
             health = 280;
             hasPower = true;
             hasItems = true;
             itemCapacity = 30;
+            liquidCapacity = 30.0f;
             craftTime = Balance.SILICON_ARC_FURNACE_CRAFT_TIME;
             consumePower(Balance.kWToPower(Balance.SILICON_ARC_FURNACE_POWER_KW));
             consumeItems(new ItemStack(Items.sand, 2), new ItemStack(Items.coal, 1));
             outputItem = new ItemStack(Items.silicon, 1);
+            coolingLiquid = QuintessenceLiquids.purifiedWater;
+            coolingLiquidUsage = Balance.SILICON_FURNACE_COOLING_WATER;
+            cogenerationLiquid = QuintessenceLiquids.steam;
+            cogenerationOutput = Balance.SILICON_FURNACE_STEAM_OUTPUT;
         }};
 
-        steelSmelter = new GenericCrafter("steel-smelter") {{
+        steelSmelter = new CogenerationCrafter("steel-smelter") {{
             requirements(Category.crafting, ItemStack.with(QuintessenceItems.iron, 50, Items.copper, 30, Items.silicon, 20));
             size = 2;
             health = 300;
             hasPower = true;
             hasItems = true;
             itemCapacity = 30;
+            liquidCapacity = 30.0f;
             craftTime = Balance.STEEL_SMELTER_CRAFT_TIME;
             consumePower(Balance.kWToPower(Balance.STEEL_SMELTER_POWER_KW));
             consumeItems(new ItemStack(QuintessenceItems.iron, 2), new ItemStack(Items.coal, 1));
             outputItem = new ItemStack(QuintessenceItems.steel, 1);
+            coolingLiquid = QuintessenceLiquids.purifiedWater;
+            coolingLiquidUsage = Balance.STEEL_SMELTER_COOLING_WATER;
+            cogenerationLiquid = QuintessenceLiquids.steam;
+            cogenerationOutput = Balance.STEEL_SMELTER_STEAM_OUTPUT;
         }};
 
         graphitePress = new GenericCrafter("graphite-press") {{

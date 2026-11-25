@@ -112,5 +112,35 @@ class BlocksBalanceTest {
         assertEquals(0.95f, Balance.BREAKER_RECLOSE_FREQUENCY, 1e-6f);
         assertEquals(500.0f, Balance.DUMP_LOAD_MAX_KW, 1e-6f);
     }
+
+    @Test
+    @DisplayName("Verifica parametri Alta Pressione, Cogenerazione, Condensatore e Beam Node M2-4 (§5.1-§5.3, Dec. 0005)")
+    void testTier2Phase4ThermalAndBeamBalance() {
+        assertEquals(800.0f, Balance.HIGH_PRESSURE_PLANT_KW, 1e-6f);
+        assertEquals(45.0f, Balance.HIGH_PRESSURE_PLANT_ITEM_DURATION, 1e-6f);
+        assertEquals(0.25f, Balance.HIGH_PRESSURE_PLANT_WATER_USAGE, 1e-6f);
+        assertEquals(480, Balance.HIGH_PRESSURE_PLANT_HEALTH);
+        assertTrue(Balance.HIGH_PRESSURE_PLANT_KW > Balance.COAL_GENERATOR_KW,
+            "La centrale ad alta pressione T2 deve erogare molto più del generatore termico T1");
+
+        assertEquals(240.0f, Balance.STEAM_TURBINE_KW, 1e-6f);
+        assertEquals(0.25f, Balance.STEAM_TURBINE_STEAM_USAGE, 1e-6f);
+        assertEquals(0.25f, Balance.STEAM_TURBINE_EXHAUST_OUTPUT, 1e-6f);
+        assertTrue(Balance.STEAM_TURBINE_KW >= 200.0f && Balance.STEAM_TURBINE_KW <= 350.0f,
+            "Potenza turbina cogenerativa deve rientrare nel range 200-350 kW (§5.1)");
+
+        assertEquals(30.0f, Balance.COOLING_TOWER_POWER_KW, 1e-6f);
+        assertEquals(0.25f, Balance.COOLING_TOWER_EXHAUST_USAGE, 1e-6f);
+        assertEquals(0.175f, Balance.COOLING_TOWER_WATER_OUTPUT, 1e-6f);
+        assertEquals(0.70f, Balance.COOLING_TOWER_RECOVERY_RATIO, 1e-6f);
+        assertEquals(Balance.COOLING_TOWER_RECOVERY_RATIO,
+            Balance.COOLING_TOWER_WATER_OUTPUT / Balance.COOLING_TOWER_EXHAUST_USAGE, 1e-6f);
+
+        assertEquals(12, Balance.STEEL_BEAM_NODE_RANGE);
+        assertEquals(24, Balance.STEEL_BEAM_TOWER_RANGE);
+        assertTrue(Balance.STEEL_BEAM_TOWER_RANGE > Balance.STEEL_BEAM_NODE_RANGE);
+        assertTrue(Balance.STEEL_BEAM_TOWER_RANGE <= 30,
+            "Il raggio di BeamNode deve rispettare il limite maxRange=30 di Mindustry");
+    }
 }
 

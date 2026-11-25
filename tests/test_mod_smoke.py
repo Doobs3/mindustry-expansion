@@ -232,6 +232,14 @@ def test_tech_tree_coverage(tmp_path: Path):
         "quintessence-flywheel",
         "quintessence-grid-breaker",
         "quintessence-dump-load",
+        # Tier 2 Fase 4
+        "quintessence-steam",
+        "quintessence-exhaust-steam",
+        "quintessence-high-pressure-plant",
+        "quintessence-steam-cogeneration-turbine",
+        "quintessence-cooling-tower",
+        "quintessence-steel-beam-node",
+        "quintessence-steel-beam-tower",
     }
 
     for expected in expected_tree_nodes:
@@ -285,6 +293,27 @@ def test_t2_phase3_content_present(tmp_path: Path):
     }
     for block_name in expected_blocks:
         assert block_name in block_names, f"Blocco M2-3 mancante nei contenuti caricati: {block_name}"
+
+
+@pytest.mark.mod_smoke
+def test_t2_phase4_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    liquid_names = {liquid["name"] for liquid in data.get("liquids", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    assert "quintessence-steam" in liquid_names, "Vapore di processo mancante nei liquidi caricati"
+    assert "quintessence-exhaust-steam" in liquid_names, "Vapore esausto mancante nei liquidi caricati"
+
+    expected_blocks = {
+        "quintessence-high-pressure-plant",
+        "quintessence-steam-cogeneration-turbine",
+        "quintessence-cooling-tower",
+        "quintessence-steel-beam-node",
+        "quintessence-steel-beam-tower",
+    }
+    for block_name in expected_blocks:
+        assert block_name in block_names, f"Blocco M2-4 mancante nei contenuti caricati: {block_name}"
 
 
 

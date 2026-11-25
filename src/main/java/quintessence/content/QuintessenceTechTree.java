@@ -1,7 +1,6 @@
 package quintessence.content;
 
 import mindustry.content.Items;
-import mindustry.content.TechTree;
 import mindustry.ctype.UnlockableContent;
 import mindustry.type.ItemStack;
 import quintessence.Balance;
@@ -45,7 +44,16 @@ public final class QuintessenceTechTree {
             // Ramo Energia
             node(QuintessenceBlocks.solarPanelBase, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {
                 node(QuintessenceBlocks.copperPowerNode, ItemStack.with(Items.copper, Balance.TECH_COST_POWER_NODE_COPPER, QuintessenceItems.iron, Balance.TECH_COST_CONVEYOR_IRON), () -> {
-                    node(QuintessenceBlocks.coalGenerator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_COAL_GEN_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {});
+                    node(QuintessenceBlocks.coalGenerator, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_COAL_GEN_IRON, Items.copper, Balance.TECH_COST_POWER_NODE_COPPER), () -> {
+                        node(QuintessenceBlocks.highPressurePlant, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_HIGH_PRESSURE_PLANT_STEEL, Items.metaglass, Balance.TECH_COST_HIGH_PRESSURE_PLANT_METAGLASS, Items.silicon, Balance.TECH_COST_HIGH_PRESSURE_PLANT_SILICON), () -> {
+                            node(QuintessenceBlocks.steamCogenerationTurbine, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_STEAM_TURBINE_STEEL, Items.copper, Balance.TECH_COST_STEAM_TURBINE_COPPER), () -> {
+                                node(QuintessenceBlocks.coolingTower, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_COOLING_TOWER_STEEL, Items.metaglass, Balance.TECH_COST_COOLING_TOWER_METAGLASS), () -> {});
+                            });
+                        });
+                    });
+                    node(QuintessenceBlocks.steelBeamNode, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_STEEL_BEAM_NODE_STEEL, Items.silicon, Balance.TECH_COST_STEEL_BEAM_NODE_SILICON), () -> {
+                        node(QuintessenceBlocks.steelBeamTower, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_STEEL_BEAM_TOWER_STEEL, Items.graphite, Balance.TECH_COST_STEEL_BEAM_TOWER_GRAPHITE), () -> {});
+                    });
                     node(QuintessenceBlocks.sodiumBattery, ItemStack.with(QuintessenceItems.iron, Balance.TECH_COST_SODIUM_BATTERY_IRON, QuintessenceItems.mineralSalt, Balance.TECH_COST_SODIUM_BATTERY_SALT), () -> {
                         node(QuintessenceBlocks.flywheel, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_FLYWHEEL_STEEL, Items.silicon, Balance.TECH_COST_FLYWHEEL_SILICON), () -> {});
                         node(QuintessenceBlocks.gridBreaker, ItemStack.with(QuintessenceItems.steel, Balance.TECH_COST_BREAKER_STEEL, Items.silicon, Balance.TECH_COST_BREAKER_SILICON), () -> {});
@@ -83,7 +91,11 @@ public final class QuintessenceTechTree {
                 nodeProduce(Items.graphite, () -> {});
             });
             nodeProduce(QuintessenceLiquids.brine, () -> {});
-            nodeProduce(QuintessenceLiquids.purifiedWater, () -> {});
+            nodeProduce(QuintessenceLiquids.purifiedWater, () -> {
+                nodeProduce(QuintessenceLiquids.steam, () -> {
+                    nodeProduce(QuintessenceLiquids.exhaustSteam, () -> {});
+                });
+            });
             nodeProduce(QuintessenceItems.mineralSalt, () -> {
                 nodeProduce(Items.metaglass, () -> {});
             });
@@ -126,9 +138,16 @@ public final class QuintessenceTechTree {
             QuintessenceBlocks.flywheel,
             QuintessenceBlocks.gridBreaker,
             QuintessenceBlocks.dumpLoad,
+            QuintessenceBlocks.highPressurePlant,
+            QuintessenceBlocks.steamCogenerationTurbine,
+            QuintessenceBlocks.coolingTower,
+            QuintessenceBlocks.steelBeamNode,
+            QuintessenceBlocks.steelBeamTower,
             QuintessenceItems.mineralSalt,
             QuintessenceItems.steel,
-            QuintessenceLiquids.purifiedWater
+            QuintessenceLiquids.purifiedWater,
+            QuintessenceLiquids.steam,
+            QuintessenceLiquids.exhaustSteam
         };
 
         for (UnlockableContent c : athanorContent) {

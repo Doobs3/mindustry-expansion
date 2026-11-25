@@ -26,19 +26,19 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
         };
     }
 
-    public float rawHeight(Vec3 position) {
+    private float sampleHeight(Vec3 position) {
         return Simplex.noise3d(seed, 4, 0.5, 1.2, position.x, position.y, position.z);
     }
 
     @Override
     public float getHeight(Vec3 position) {
-        float h = rawHeight(position);
+        float h = sampleHeight(position);
         return Math.max(h, 0f) * 0.8f;
     }
 
     @Override
     public void getColor(Vec3 position, Color toSet) {
-        float h = rawHeight(position);
+        float h = sampleHeight(position);
         AthanorBiome biome = AthanorBiome.forHeight(h);
         Block block = getBlockForBiome(biome);
         if(block != null && block.mapColor != null) {
@@ -50,7 +50,7 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
 
     @Override
     public void genTile(Vec3 position, TileGen tile) {
-        float h = rawHeight(position);
+        float h = sampleHeight(position);
         AthanorBiome biome = AthanorBiome.forHeight(h);
         if(biome == AthanorBiome.CLIFF) {
             tile.floor = QuintessenceEnvironment.athanorRock;
