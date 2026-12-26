@@ -1,6 +1,8 @@
 # Piano M2-2: Metallurgia Tier 2 e Logistica Corazzata
 
-Implementa la seconda fase del Tier 2 secondo le specifiche di [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#42-metalli-e-leghe-di-trasformazione) (§4.2) e la [Decisione 0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale).
+> Stato: completato (archivio storico)
+
+Implementa la seconda fase del Tier 2 secondo le specifiche di [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#42-metalli-e-leghe-di-trasformazione) (§4.2) e la [Decisione 0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale).
 
 ## 1. Obiettivo
 Introdurre la metallurgia solida intermedia e i vettori logistici rinforzati del Tier 2 su Athanor:

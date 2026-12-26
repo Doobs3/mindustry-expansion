@@ -171,38 +171,33 @@ Per garantire massima leggibilità tecnica ed evitare la sovrapposizione caotica
 
 ```mermaid
 flowchart LR
-    classDef t1 fill:#2b3a42,stroke:#4f6d7a,stroke-width:2px,color:#fff;
-    classDef t2 fill:#1f4068,stroke:#162447,stroke-width:2px,color:#fff;
-    classDef t3 fill:#303960,stroke:#512b58,stroke-width:2px,color:#fff;
-    classDef t4 fill:#43297a,stroke:#8658db,stroke-width:2px,color:#fff;
-
     subgraph T1["Tier 1: Materie Prime"]
         direction TB
-        R1[Rame & Piombo]:::t1
-        R2[Carbone & Sabbia]:::t1
-        R3[Acqua & Rottami]:::t1
+        R1["Rame & Piombo"]
+        R2["Carbone & Sabbia"]
+        R3["Acqua & Rottami"]
     end
 
     subgraph T2["Tier 2: Intermedi"]
         direction TB
-        I1[Grafite & Metavetro]:::t2
-        I2[Silicio]:::t2
-        I3[Titanio minerario]:::t2
+        I1["Grafite & Metavetro"]
+        I2["Silicio"]
+        I3["Titanio minerario"]
     end
 
     subgraph T3["Tier 3: Chimica & Polimeri"]
         direction TB
-        A1[Spore & Petrolio]:::t3
-        A2[Plastanio]:::t3
-        A3[Criogenico]:::t3
-        A4[Piratite & Esplosivi]:::t3
-        A5[Torio minerario]:::t3
+        A1["Spore & Petrolio"]
+        A2["Plastanio"]
+        A3["Criogenico"]
+        A4["Piratite & Esplosivi"]
+        A5["Torio minerario"]
     end
 
     subgraph T4["Tier 4: Materiali Avanzati"]
         direction TB
-        E1[Tessuto di Fase]:::t4
-        E2[Lega Surge]:::t4
+        E1["Tessuto di Fase"]
+        E2["Lega Surge"]
     end
 
     T1 --> T2 --> T3 --> T4
@@ -234,13 +229,6 @@ flowchart LR
 ### 8.3 Filiera Silicati e Fluidodinamica: Metavetro
 
 Il metavetro è il materiale cardine per tutte le condutture di liquidi, serbatoi e torrette a frammentazione.
-
-```mermaid
-flowchart LR
-    Lead[Piombo x1] --> Kiln[Fornace Kiln\nTempo: 0.5s\nPower: 0.6W]
-    Sand[Sabbia x1] --> Kiln
-    Kiln --> Metaglass[Metavetro x1]
-```
 
 ---
 

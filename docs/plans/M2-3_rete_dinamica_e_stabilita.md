@@ -1,6 +1,8 @@
 # Piano M2-3: Rete Elettrica Dinamica, Sezionatori, Volani e Accumulatori a Ioni di Sodio
 
-Specifica di implementazione per la terza fase del Tier 2 su Athanor, secondo [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#54-rete-elettrica-dinamica-stabilit%C3%A0-e-sezionamento-di-settore) (§5.1, §5.4) e la [Decisione 0008](../DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor).
+> Stato: completato (archivio storico)
+
+Specifica di implementazione per la terza fase del Tier 2 su Athanor, secondo [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#54-rete-elettrica-dinamica-stabilit%C3%A0-e-sezionamento-di-settore) (§5.1, §5.4) e la [Decisione 0008](../DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor).
 
 ## 1. Obiettivo
 Introdurre la simulazione di stabilità dinamica della rete elettrica su Athanor e i quattro blocchi T2 dedicati:

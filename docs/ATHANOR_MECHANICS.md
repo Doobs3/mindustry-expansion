@@ -1,6 +1,6 @@
-# Filiere Industriali e Meccaniche di Gioco (Terzo Pianeta)
+# Meccaniche e Filiere Industriali: Athanor (Quintessence)
 
-Da leggere per consultare le specifiche su risorse grezze, filiere di trasformazione a 5 tier e meccaniche industriali del terzo pianeta.
+Da leggere per consultare le specifiche su risorse grezze, filiere di trasformazione a 5 tier e meccaniche industriali del pianeta Athanor.
 
 ## Sommario
 - [1. Principi Architetturali e Filosofia di Design](#1-principi-architetturali-e-filosofia-di-design)
@@ -11,7 +11,7 @@ Da leggere per consultare le specifiche su risorse grezze, filiere di trasformaz
 - [4. Prodotti Intermedi e Finali (Solidi Lavorati)](#4-prodotti-intermedi-e-finali-solidi-lavorati)
   - [4.1 Silicio Industriale e Rame (Tier 1 / Tier 2)](#41-silicio-industriale-e-rame-tier-1--tier-2)
   - [4.2 Metalli e Leghe di Trasformazione](#42-metalli-e-leghe-di-trasformazione)
-  - [4.3 Macromoduli e Semilavorati Pesanti 2x2 (Tier 4)](#43-macromoduli-e-semilavorati-pesanti-2x2-tier-4)
+  - [4.3 Macromoduli e Semilavorati Pesanti 2x2 (Tier 4 – Tier 5)](#43-macromoduli-e-semilavorati-pesanti-2x2-tier-4--tier-5)
   - [4.4 Rete Logistica Droni da Carico (Tier 4)](#44-rete-logistica-droni-da-carico-tier-4)
 - [5. Meccaniche Energetiche e Generazione Elettrica](#5-meccaniche-energetiche-e-generazione-elettrica)
   - [5.1 Tabella di Sintesi delle Strutture Energetiche](#51-tabella-di-sintesi-delle-strutture-energetiche)
@@ -23,13 +23,13 @@ Da leggere per consultare le specifiche su risorse grezze, filiere di trasformaz
 - [8. Meccaniche di Rete, Sottoprodotti e Gestione Scarti](#8-meccaniche-di-rete-sottoprodotti-e-gestione-scarti)
 - [9. Registro delle Idee e Punti Aperti (Open Points)](#9-registro-delle-idee-e-punti-aperti-open-points)
   - [9.1 Punti Aperti di Design e Meccaniche](#91-punti-aperti-di-design-e-meccaniche)
-  - [9.2 Censimento Strutture Candidate da Serpulo ed Erekir](#92-censimento-strutture-candidate-da-serpulo-ed-erekir-valutazione-per-il-framework)
+  - [9.2 Selezione e Filtraggio Strutture dal Censimento](#92-selezione-e-filtraggio-strutture-dal-censimento)
 
 ---
 
 ## 1. Principi Architetturali e Filosofia di Design
 
-In conformità con la [Decisione 0002](DECISIONS.md#0002--terzo-pianeta-autonomo-su-mappa-sferica-3d-con-focus-automazione-industriale), il terzo pianeta adotta il focus sul "pure factory building" e sull'automazione avanzata, preservando e integrando le risorse storiche di [Serpulo](reference/serpulo_mechanics.md) ed [Erekir](reference/erekir_mechanics.md):
+In conformità con la [Decisione 0002](DECISIONS.md#0002--terzo-pianeta-autonomo-su-mappa-sferica-3d-con-focus-automazione-industriale), il pianeta Athanor (mod Quintessence) adotta il focus sul "pure factory building" e sull'automazione avanzata, preservando e integrando le risorse storiche di [Serpulo](reference/SERPULO_MECHANICS.md) ed [Erekir](reference/EREKIR_MECHANICS.md):
 1. **Accoppiamento Continuo Solidi + Fluidi/Gas**: Nessuna industria pesante opera a compartimenti stagni. I minerali grezzi richiedono solventi o calovettori; i processi termici rilasciano gas e vapori.
 2. **Conservazione di Massa e Gestione dei Sottoprodotti**: Ogni processo di trasformazione genera una resa principale e una frazione di scarto (ganga sterile, fanghi, gas di coda o calore residuo) da riciclare o smaltire.
 3. **Dualità nei Percorsi di Raffinazione (Dry vs Wet)**:
@@ -79,6 +79,8 @@ Questo valore agisce direttamente come moltiplicatore della velocità di estrazi
 |---|---|---|---|
 | **Acqua Salata / Salamoia (Brine)** | T1 | Liquido naturale | Risorsa idrica grezza; usata direttamente in caldaie base (bassa resa) e raffreddamento. |
 | **Acqua Purificata** | T2 | Liquido raffinato | Da Dissalatore T2; caldaie ad alta efficienza (vapore puro), chimica e wafer silicio. |
+| **Vapore di Processo (`steam`)** | T2 | Gas di cogenerazione | Generato dai forni T2 raffreddati ad Acqua Purificata; alimenta le Turbine Cogenerative. |
+| **Vapore Esausto (`exhaust-steam`)** | T2 | Gas esausto | Emesso dalla Turbina Cogenerativa verso la Torre di Raffreddamento (ricircolo 70% Acqua Purificata). |
 | **Petrolio Grezzo (Crude Oil)** | T3 | Liquido naturale | Idrocarburo base; la resa delle frazioni dipende dall'indice di pesantezza del giacimento. |
 | **Gas di Petrolio / GPL** | T3 | Gas raffinato | Frazione leggera; turbine a gas per picchi di potenza, solventi chimici. Alto rischio deflagrazione. |
 | **Combustibile Liquido / Nafta** | T3 | Liquido raffinato | Frazione media; generatori termici e base per sintesi di plastiche/resine. |
@@ -219,14 +221,14 @@ flowchart LR
     Bauxite[/"Bauxite (T3)"/] -->|Elettrolisi Diretta 1:1| DryAlCell[["Cella Elettrolitica (T3)"]] --> AlT3["Alluminio (T3)"]
     Bauxite & Acid[("Acido (T4)")] --> Leaching[["Vasca Lisciviazione (T4)"]] --> AlT4["Alluminio (T4)"]
     Leaching -.-> ChemSlag(["Scorie Chimiche (T4)"])
-    ChemSlag --> Soda["Soda Caustica (T3)"] --> NeutTank[["Neutralizzazione (T4)"]] --> Inerts(["Fanghi Neutralizzati (T4)"])
+    ChemSlag & Soda["Soda Caustica (T3)"] --> NeutTank[["Neutralizzazione (T4)"]] --> Inerts(["Fanghi Neutralizzati (T4)"])
     ChemSlag --> BioFilter[["Bio-Reattore Filtro (T4)"]] --> BioSludge(["Fanghi Digestati (T4)"])
 ```
 
 #### Filiera Titanio e Superlega Carburo (Tier 4)
 - **Titanio (Tier 4)**: Minerale di Titanio purificato mediante attacco con Acido/Cloro e riduzione a idrogeno in atmosfera protetta. Metallo chimicamente inattaccabile: unico materiale idoneo a condotte per acidi concentrati, circuiti criogenici ad altissima pressione e scocche avanzate T4.
 - **Carburo (Titanio + Grafite) (Tier 4)**: Superlega sinterizzata ad altissima temperatura. Materiale ultra-duro non impiegabile per condotte ma riservato a componenti soggetti ad abrasione o impatto estremo: teste di perforazione per trivelle T4 (perforazione di rocce dense), corazze balistiche rinforzate e penetratori cinetici.
-- **Vetro / Metavetro Tecnico (Tier 2)**: Fusione di Sabbia + Piombo (o Sabbia + Sale).
+- **Vetro / Metavetro Tecnico (Tier 2)**: Fusione di `2x Sabbia + 1x Sale Minerale` in Fornace da Vetro Tecnico (`glass-kiln`) per produrre `1x Metavetro` (ricetta implementata in M2-2, senza Piombo riservato a T3).
 
 ```mermaid
 flowchart LR
@@ -260,7 +262,7 @@ A partire dal Tier 4, l'industria adotta un terzo standard logistico indipendent
 | **Proiettore a Energia Diretta / Fascio** | **T5** | Fonderia Armamenti | **1x Bobina Superconduttrice (T5)** + Carburo + Idrogeno compresso | Difesa planetaria / Railgun a terra | Sottosistema arma: Raggio a particelle / Fascio plasma T5 |
 
 ```mermaid
-flowchart TD
+flowchart LR
     subgraph BaieT4["Baie di Fabbricazione 4x4 (Input 1x1 -> Output 2x2)"]
         MechShop[["Officina Meccanica (4x4)"]] --> Frame4{{"Telaio Pesante (T4)"}}
         MechShop --> Prop4{{"Modulo Propulsione (T4)"}}
@@ -268,19 +270,21 @@ flowchart TD
         Armory[["Fonderia Armamenti (4x4)"]] --> Gun4{{"Torretta Cinetica (T4)"}}
         Armory --> Miss4{{"Lanciatore Saturazione (T4)"}}
     end
+```
 
-    subgraph CascataT5["Cascata Macromoduli T5 (Consumo Moduli T4)"]
-        Av4 & Surge["Surge Alloy (T5)"] --> CleanRoom5[["Camera Bianca (T4/T5)"]] --> Coil5{{"Bobina Superconduttrice (T5)"}}
-        Frame4 & Surge --> MechShop5[["Officina Meccanica (T4/T5)"]] --> Colossus5{{"Chassis Colossale (T5)"}}
-        Coil5 & H2[("Idrogeno (T3)")] --> Armory5[["Fonderia Armamenti (T4/T5)"]] --> Beam5{{"Proiettore Fascio (T5)"}}
-    end
+```mermaid
+flowchart LR
+    Av4{{"Modulo Avionica (T4)"}} & Surge["Surge Alloy (T5)"] & Pb["Piombo (T3)"] & Cryo[("Criofluid (T4)")] --> CleanRoom5[["Camera Bianca (T4/T5)"]] --> Coil5{{"Bobina Superconduttrice (T5)"}}
+    Frame4{{"Telaio Pesante (T4)"}} & Surge & Carb["Carburo (T4)"] --> MechShop5[["Officina Meccanica (T4/T5)"]] --> Colossus5{{"Chassis Colossale (T5)"}}
+    Coil5 & Carb & H2[("Idrogeno (T3)")] --> Armory5[["Fonderia Armamenti (T4/T5)"]] --> Beam5{{"Proiettore Fascio (T5)"}}
+```
 
-    subgraph Destinazioni["Utilizzo Industriale & Componibilità Bellica"]
-        Frame4 & Gun4 ==> UnitAssT4[["Assemblatore Unità T4 (Blindato Balistico)"]]
-        Prop4 & Av4 ==> DroneAssT4[["Assemblatore Droni Cargo T4"]]
-        Colossus5 & Beam5 ==> UnitAssT5[["Assemblatore Unità T5 (Colosso Plasma)"]]
-        Coil5 ==> FusionPriming[["Innesco Reattore a Fusione (T5)"]]
-    end
+```mermaid
+flowchart LR
+    Frame4{{"Telaio Pesante (T4)"}} & Gun4{{"Torretta Cinetica (T4)"}} ==> UnitAssT4[["Assemblatore Unità T4 (Blindato Balistico)"]]
+    Prop4{{"Modulo Propulsione (T4)"}} & Av4{{"Modulo Avionica (T4)"}} ==> DroneAssT4[["Assemblatore Droni Cargo T4"]]
+    Colossus5{{"Chassis Colossale (T5)"}} & Beam5{{"Proiettore Fascio (T5)"}} ==> UnitAssT5[["Assemblatore Unità T5 (Colosso Plasma)"]]
+    Coil5{{"Bobina Superconduttrice (T5)"}} ==> FusionPriming[["Innesco Reattore a Fusione (T5)"]]
 ```
 
 
@@ -383,12 +387,23 @@ Al posto del puzzle rigido a blocchi adiacenti (stile Erekir), la termica è con
 
 ```mermaid
 flowchart LR
-    PurWater[("Acqua Purificata (T2)")] & Ti["Titanio (T4)"] --> CryoMixer[["Mixer Criogenico (T4)"]]
-    CryoMixer --> CryoCold[("Criofluid Freddo (T4)")]
-    CryoCold -->|Mandata a Circuito Chiuso| ThermalLoad[["Reattori / Forni Pesanti (T4)"]]
-    ThermalLoad -->|Ritorno Caldo| CryoHot[("Criofluid Esausto (T4)")]
-    CryoHot --> Chiller[["Radiatore / Chiller (T4)"]] --> CryoCold
-    CryoCold -->|A Perdere Difensivo| Turrets[["Torrette Difesa (T4)"]]
+    pur_water[("Acqua Purificata (T2)")] -->|Raffreddamento| furnaces[["Forni T2 (Silicio / Acciaio)"]]
+    furnaces --> steam[("Vapore di Processo (T2)")]
+    steam --> turbine[["Turbina Cogenerativa (~240 kW)"]]
+    turbine --> exhaust[("Vapore Esausto (T2)")]
+    exhaust --> cooling[["Torre di Raffreddamento (70%)"]]
+    cooling --> pur_water
+```
+
+*Produzione*: `Acqua Purificata (T2) + Titanio (T4)` → `Mixer Criogenico (T4)` → `Criofluid Freddo (T4)`.
+
+```mermaid
+flowchart LR
+    cryo_cold[("Criofluid Freddo (T4)")] -->|Circuito Chiuso| thermal_load[["Reattori / Forni Pesanti (T4)"]]
+    thermal_load --> cryo_hot[("Criofluid Esausto (T4)")]
+    cryo_hot --> chiller[["Radiatore / Chiller (T4)"]]
+    chiller --> cryo_cold
+    cryo_cold -->|A Perdere| turrets[["Torrette Difesa (T4)"]]
 ```
 
 ### 5.4 Rete Elettrica Dinamica, Stabilità e Sezionamento di Settore
@@ -399,6 +414,19 @@ flowchart LR
 - **Sistemi di Accumulo Dinamico**:
   - *Volano d'Inerzia (Flywheel 2x2)*: immagazzina energia cinetica pura con tempo di risposta istantaneo (5–10s); non sostituisce la batteria ma assorbe i gradini d'avvio e compra tempo per evitare lo scatto prematuro dei sezionatori.
   - *Accumulatore a Ioni di Sodio (1x1)*: buffer chimico modulare per compensare i deficit energetici di durata media.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Nominale
+    Nominale --> Sovrafrequenza: "Produzione > Carico (>102%)"
+    Sovrafrequenza --> Nominale: "Dump Load attivo (fino a 115%) / carico bilanciato"
+    Nominale --> SupportoRiserva: "Produzione < Carico"
+    SupportoRiserva --> Nominale: "Produzione >= Carico"
+    SupportoRiserva --> SgancioSezionatore: "Riserva <=15% e freq < 85%"
+    SgancioSezionatore --> Brownout: "Deficit persistente (freq < 80%)"
+    Brownout --> SgancioSezionatore: "Recupero generazione"
+    SgancioSezionatore --> Nominale: "freq >= 95% stabile per 3s (riarmo)"
+```
 
 ---
 
@@ -523,32 +551,35 @@ flowchart LR
 
 ### 9.1 Punti Aperti di Design e Meccaniche
 
-Tutti i punti aperti concettuali di Fase 1 (macromoduli T4-T5, quench, contaminazione/hazmat, logistica ibrida, estrazione mineraria e meccaniche navali/offshore) sono stati deliberati e consolidati nel documento.
-Eventuali ulteriori affinamenti su curve numeriche di bilanciamento, sprite grafiche e progressione dei settori saranno affrontati nella Fase 2 (Valutazione & Selezione) e Fase 3 (Game Design Document) della Roadmap.
+I seguenti nodi strutturali sono emersi dalla revisione documentale e restano aperti prima dell'avvio di M3 (non ancora deliberati):
+- **Censimento risorse e stato fisico scarti**: stato fisico della `Soda Caustica` (solido nei diagrammi §3.3/§4.2 vs liquido nei serbatoi Hazmat in §8 e [Decisione 0004](DECISIONS.md#0004--contaminazione-persistente-a-cratere-statico-e-bonifica-chimica-a-unit%C3%A0)); censimento in tabella di `Cloro`, `Soda Caustica`, `Scorie Chimiche`, `Criofluid Esausto`, `Biomassa Algale`, `Munizioni Uranio/Grafite`; definizione di `Acqua (T1)` (scarto Bio-Gassificazione); assenza di un produttore di `Acidi Esausti` prima di T4; destino finale di `Fanghi Neutralizzati / Digestati`.
+- **Pressione idraulica e pesantezza petrolio (M3)**: modello computazionale discreto per il decadimento di portata sui condotti 1x1 e gestione dell'indice di pesantezza del grezzo rispetto ai `Liquid` singleton di Mindustry.
+- **Bio-Celle 2x2 aggregate (M3)**: regole di confine tra specializzazioni diverse, eventuale bonus di aggregazione, durata prima del deperimento a secco e meccanica di riavvio a shock energetico.
+- **Macromoduli 2x2, Droni Cargo e Offshore (M3–M5)**: architettura Payload 2x2 (rispetto ai `PayloadConveyor` 3x3 vanilla), selezione ricette nelle Baie 4x4, protocollo di pairing/rotte dei Droni Cargo e Tier/cantiere delle Chiatte Cisterna.
+- **Progressione, unità e scala energetica**: definizione delle unità T1–T3 e del fabbricante delle unità Hazmat; condizione di conquista dei settori (Pure Factory vs ondate T3–T5); bilanciamento dei carichi elettrici T3–T5 (MW) rispetto a Fissione/Fusione.
+- **Allineamenti codice M1/M2 da valutare**: `coalGenerator` che oggi rende il 100% a secco e il 55% con salamoia; `QuintessencePlanets.defaultCore` impostato a `Blocks.coreShard`; assenza di filoni a parete e `Scrap` in `AthanorPlanetGenerator`; effetto effettivo in gioco di brownout e sovra-frequenza sui blocchi connessi al `PowerGraph`.
 
 ### 9.2 Selezione e Filtraggio Strutture dal Censimento
 
-Dalla revisione critica del censimento canonico di Serpulo ed Erekir, le strutture adottate e integrate nel framework del terzo pianeta sono così ripartite:
+Dalla revisione critica del censimento canonico di Serpulo ed Erekir, le strutture adottate e integrate nel framework del pianeta Athanor sono così ripartite:
 
 #### A. Logistica Solidi (1x1) — Standard Serpulo Integrale
-La movimentazione base per gli item 1x1 adotta in blocco l'infrastruttura collaudata di Serpulo, riadattando le ricette di costruzione ai nuovi materiali industriali (Ferro T1, Acciaio T2, Titanio T4):
-- *Nastri*: Conveyor (T1), Titanium Conveyor (T3), Plastanium Conveyor (lotti bundle T3/T4), Armored Conveyor (T3).
-- *Smistamento e Giunzioni*: Router, Distributor (2x2), Junction, Item Bridge, Phase Conveyor.
-- *Porte e Filtri*: Sorter, Inverted Sorter, Overflow Gate, Underflow Gate, Unloader.
-- *Buffer e Stoccaggio*: Container (2x2), Vault (3x3), Mass Driver (T4).
+La movimentazione base per gli item 1x1 adotta l'infrastruttura collaudata di Serpulo, riadattando le ricette di costruzione ai materiali industriali di Athanor (Ferro T1, Acciaio T2, Titanio T4):
+- *Già implementati (M1–M2)*: `iron-conveyor`, `iron-router`, `iron-junction`, `iron-distributor`, `iron-sorter` (T1); `steel-conveyor` corazzato (T2).
+- *Candidati M3–M4 da riadattare*: `Armored Conveyor`, `Overflow Gate`, `Underflow Gate`, `Item Bridge`, `Unloader`, `Container (2x2)`, `Vault (3x3)`, `Mass Driver (T4)`. Le varianti vanilla `Titanium Conveyor`, `Plastanium Conveyor` e `Phase Conveyor` richiedono rimappatura sui materiali di Athanor (`Plastanio` e `Tessuto di Fase` non esistono sul pianeta).
 
 #### B. Logistica Liquidi e Gas — Standard Serpulo + Pressione a Stadi
 L'impiantistica fluidica riutilizza il set funzionale di Serpulo con l'aggiunta delle grandezze fisiche native di pressione:
-- *Condotte e Routing*: Conduit (T1), Pulse Conduit (T3), Plated Conduit (T3), Liquid Router, Liquid Junction, Liquid Bridge, Phase Conduit.
-- *Stoccaggio & Sicurezza*: Liquid Container (2x2), Liquid Tank (3x3), entrambi dotati di **Valvola di Sfogo** automatica al 100% anti-clogging.
+- *Già implementati (M1–M2)*: `iron-conduit`, `iron-liquid-router`, `iron-liquid-junction` (T1); `steel-conduit` resistente senza perdite (T2).
+- *Candidati M3–M4 da riadattare*: `Pulse Conduit`, `Plated Conduit`, `Liquid Bridge`, `Liquid Container (2x2)` e `Liquid Tank (3x3)` con **Valvola di Sfogo** automatica al 100% anti-clogging. `Phase Conduit` richiede rimappatura senza `Tessuto di Fase`.
 - *Apparati di Pressurizzazione Nativi*: **Pompa di Rilancio Idraulica (1x1 o 2x1)** per azzerare il decadimento di pressione ogni 20–25 blocchi; **Compressore Gas (2x2)** per spinta pneumatica in condotta.
 
 #### C. Rete Elettrica e Distribuzione Energetica — Modello Ibrido (Serpulo + Erekir)
 Infrastruttura di rete duale progettata per ottimizzare ordine visivo e capillarità:
-- *Distribuzione Locale Capillare (da Serpulo)*: **Power Node piccoli (1x1)** a raggio d'azione radiale per coprire i cluster fitti di fabbriche.
-- *Dorsali a Lungo Raggio (da Erekir)*: **Beam Node** con raggio punto-punto esclusivamente **ortogonale/cardinale** per dorsali pulite e ad altissima efficienza tra distretti industriali distanti.
-- *Accumulo e Controllo*: Battery (1x1), Large Battery (2x2), Diode (1x1) di Serpulo + Accumulatori chimici a Ioni di Sodio (T2).
-- *Stabilizzazione Dinamica di Frequenza (Nativa)*: Sezionatori di Rete / Breaker (1x1), Volani d'Inerzia / Flywheel (2x2), Dissipatori di Carico / Dump Load (2x2).
+- *Distribuzione Locale Capillare (già implementata T1)*: `copper-power-node` (1x1) a raggio radiale.
+- *Dorsali a Lungo Raggio (già implementate T2)*: `steel-beam-node` (1x1, range 12) e `steel-beam-tower` (3x3, range 24) con raggio ortogonale/cardinale.
+- *Accumulo e Controllo (già implementati T2)*: `sodium-battery` (1x1, 1.5 MJ), `flywheel` (2x2), `grid-breaker` (1x1), `dump-load` (2x2).
+- *Candidati da valutare*: `Diode (1x1)` e compatibilità/ridondanza tra `Battery` / `Large Battery` di Serpulo e `sodium-battery` di Athanor.
 - *Generatori*: Esclusione dei generatori vanilla incompatibili; adozione rigorosa del parco centrali modulari e termiche definito in [Sezione 5.1](#51-tabella-di-sintesi-delle-strutture-energetiche).
 
 #### D. Fabbriche e Trasformazione Industriale
@@ -557,15 +588,15 @@ Confermata l'esclusione di puzzle termici adiacenti a favore delle linee di proc
 #### E. Estrazione Mineraria e Pompe — Standard Ibrido Riconfermato
 L'estrazione adotta un set rigoroso di strutture canoniche con input operativi obbligatori per ancorare la produzione alla morfologia di mappa (pareti rocciose vs pavimento sedimentario):
 - *Perforatori da Parete (da Erekir)*:
-  - **Plasma Bore (1x1)**: per filoni incassati di Ferro e Rame a parete; richiede alimentazione elettrica continua ($\sim$35 kW).
+  - **Plasma Bore (1x1)** (*implementato T1*): per filoni incassati di Ferro e Rame a parete; richiede alimentazione elettrica continua ($\sim$35 kW).
   - **Large Plasma Bore (2x2)**: per filoni profondi di Bauxite e Titanio a parete; richiede energia ($\sim$120 kW) + **Acqua Purificata (T2)** o **Idrogeno H2 (T3)** come fluido di taglio/lavaggio.
   - **Cliff Crusher (2x2)**: frantumazione di falesie per estrazione di Sabbia e Rottami; richiede energia ($\sim$80 kW) e acqua di abbattimento polveri.
 - *Trivelle di Superficie (da Serpulo ed Erekir)*:
-  - **Mechanical Drill (2x2, Serpulo)**: per giacimenti sedimentari aperti (Carbone, Sabbia, Rottami); richiede energia base ($\sim$15 kW).
-  - **Pneumatic Drill (2x2, Serpulo)**: per Sale Minerale, Bauxite e Carbone denso; richiede energia ($\sim$60 kW) + **Salamoia (T1)** (resa 65%) o **Acqua Purificata (T2)** (resa 100%).
+  - **Mechanical Drill (2x2, Serpulo)** (*implementata T1 come `PurityDrill`*): per giacimenti sedimentari aperti (Carbone, Sabbia, Rottami); richiede energia base ($\sim$15 kW) e accetta boost opzionale a Salamoia.
+  - **Pneumatic Drill (2x2, Serpulo)**: per Bauxite e Carbone denso (da verificare il riferimento precedente a *Sale Minerale*, oggi prodotto solo dal Dissalatore); richiede energia ($\sim$60 kW) + **Salamoia (T1)** (resa 65%) o **Acqua Purificata (T2)** (resa 100%).
   - **Impact Drill (3x3, Erekir)**: per giacimenti profondi ad alta intensità (Titanio, Carbone compatto); richiede energia elevata ($\sim$240 kW) + **Acqua Purificata (T2)** a flusso continuo.
   - **Blast Drill (4x4, Serpulo)**: per minerale di Titanio massivo e **Uranio (T4)**; richiede potenza industriale ($\sim$600 kW) + **Criofluid Freddo (T4)** continuo contro il surriscaldamento.
 - *Pompe e Idrocarburi (da Serpulo)*:
-  - **Mechanical Pump (1x1)**: pompaggio base di Salamoia e Acqua grezza.
+  - **Mechanical Pump (1x1)** (*implementata T1*): pompaggio base di Salamoia e Acqua grezza.
   - **Rotary Pump (2x2)**: portata elevata per bacini idrici e pozzi petroliferi terrestri.
   - **Oil Extractor (3x3)**: estrazione da falda profonda con iniezione di vapore di processo.

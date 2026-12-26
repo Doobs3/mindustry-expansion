@@ -1,6 +1,8 @@
 # Piano M1-1: Contenuti Base Tier 1 (Minerali, Metalli e Fluidi)
 
-Implementa le risorse base di Tier 1 descritte in [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#2-minerali-grezzi-estratti-dal-terreno) e [Sezione 3](../filiere_e_meccaniche_terzo_pianeta.md#3-fluidi-e-gas-naturali-e-di-raffinazione).
+> Stato: completato (archivio storico)
+
+Implementa le risorse base di Tier 1 descritte in [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#2-minerali-grezzi-estratti-dal-terreno) e [Sezione 3](../ATHANOR_MECHANICS.md#3-fluidi-e-gas-naturali-e-di-raffinazione).
 
 ## 1. Obiettivo
 Registrare gli elementi e fluidi fondanti di Tier 1 del pianeta Athanor: Minerale di Ferro, Minerale di Rame (vena pura), Ferro raffinato e il fluido Salamoia, associando loro localizzazione (bundle IT ed EN) e sprite placeholder.

@@ -1,24 +1,17 @@
 <!-- ai-dev-framework · Le sezioni prima del blocco "framework" sono del progetto: modificale liberamente. Il blocco framework si aggiorna dal kit. -->
-# Istruzioni per gli agenti — Mindustry Expansion
-
-Valgono per ogni agente AI che lavora in questo repository. Ogni regola dice cosa fare e perché:
-se un caso non è previsto, decidi in base al perché.
+# Istruzioni per gli agenti — Quintessence (Athanor)
+Valgono per ogni agente AI nel repository; se un caso non è previsto, decidi in base al perché.
 
 ## Il progetto
-- Scopo: Espansione mod per il gioco Mindustry (v7+) con un terzo pianeta a mappa sferica 3D, focalizzata su automazione industriale e gestione risorse.
-- Stack: Python 3.13 (scripting e framework di sviluppo), Java / Gradle (Mindustry mod, compatibilità Desktop e Android dexing).
-- Dati reali da proteggere: i percorsi in `percorsi_protetti` di `.ai-dev-framework.json`.
+- Scopo: Mod **Quintessence** per Mindustry (v7+/v160) con il pianeta sferico 3D **Athanor**, focalizzato su automazione industriale e gestione risorse.
+- Stack: Python 3.13 (scripting/framework), Java 17 / Gradle (compatibilità Desktop e Android dexing); dati protetti in `percorsi_protetti` di `.ai-dev-framework.json`.
 - Leggi quando serve:
-  - [Roadmap](docs/ROADMAP.md): stato del lavoro, attività correnti e prossimi passi.
-  - [Changelog](docs/CHANGELOG.md): registro delle modifiche visibili (`[Non rilasciato]` fino al completamento dell'MVP).
-  - [Struttura del progetto](docs/PROJECT_STRUCTURE.md): dove collocare file e moduli nuovi prima di crearli.
-  - [Registro librerie](docs/LIBRERIE.md): catalogo delle librerie Python approvate prima di aggiungere dipendenze.
-  - [Decisioni](docs/DECISIONS.md): scelte architetturali vincolanti prima di proporre alternative.
-  - [Mappatura Serpulo](docs/reference/serpulo_mechanics.md): consultazione delle filiere e logiche di Serpulo.
-  - [Mappatura Erekir](docs/reference/erekir_mechanics.md): consultazione di rete calore, gas e logiche di Erekir.
-  - [Brainstorming espansione](docs/brainstorming_expansion.md): registro idee aperte e meccaniche candidate per il nuovo pianeta.
-  - [Filiere e meccaniche Terzo Pianeta](docs/filiere_e_meccaniche_terzo_pianeta.md): specifiche su risorse grezze, filiere a 5 tier e meccaniche industriali.
-  - [Piani di Implementazione](docs/plans/): specifiche operative per le milestone di sviluppo (M0, M1-1..M1-5).
+  - [Roadmap](docs/ROADMAP.md) · [Changelog](docs/CHANGELOG.md) (`[Non rilasciato]` fino al completamento dell'MVP).
+  - [Struttura del progetto](docs/PROJECT_STRUCTURE.md) · [Registro librerie](docs/LIBRERIE.md) · [Decisioni](docs/DECISIONS.md).
+  - [Meccaniche Athanor](docs/ATHANOR_MECHANICS.md): risorse, filiere T1–T5, energia e meccaniche del pianeta Athanor.
+  - Riferimenti vanilla: [Serpulo](docs/reference/SERPULO_MECHANICS.md) ed [Erekir](docs/reference/EREKIR_MECHANICS.md).
+  - [Brainstorming espansione](docs/brainstorming_expansion.md): registro idee iniziali (in valutazione).
+  - [Piani di Implementazione](docs/plans/): specifiche operative delle milestone.
 
 ## Comandi verificati
 | Scopo | Comando |
@@ -38,8 +31,6 @@ se un caso non è previsto, decidi in base al perché.
 | Sincronizzazione struttura | `python scripts/structure_sync.py` |
 | Link e diagrammi nei documenti | `python scripts/docs_lint.py .` |
 | Controllo budget di contesto | `python scripts/context_budget_audit.py --scan-docs` |
-
-Usa questi comandi. Se ne serve uno che manca, ricavalo dalla configurazione del progetto e proponi di aggiungerlo qui.
 
 ## Regole specifiche del progetto
 - Rigore e profondità di analisi: analizzare a fondo implicazioni e alternative prima di proporre codice o scelte di design; vietate categoricamente soluzioni sbrigative, scorciatoie o assunzioni non verificate; privilegiare sempre robustezza ingegneristica, eleganza architetturale e massima cura del dettaglio.

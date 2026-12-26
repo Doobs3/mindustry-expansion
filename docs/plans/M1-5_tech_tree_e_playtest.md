@@ -1,5 +1,7 @@
 # Piano M1-5: Tech Tree Tier 1, Integrazione e Playtest
 
+> Stato: completato (archivio storico)
+
 Implementa l'albero di ricerca tecnologica per il pianeta Athanor e la procedura di validazione end-to-end del Tier 1.
 
 ## 1. Obiettivo

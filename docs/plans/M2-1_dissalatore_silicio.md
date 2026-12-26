@@ -1,6 +1,17 @@
 # Piano M2-1: Dissalatore, Acqua Purificata, Sale Minerale e Silicio Industriale
 
-Implementa la prima fase del Tier 2 secondo le specifiche di [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#31-ciclo-dellacqua-e-utilizzo-del-sale) (§3.1) e [Sezione 4.1](../filiere_e_meccaniche_terzo_pianeta.md#41-silicio-industriale-e-rame-tier-1--tier-2).
+> Stato: completato (archivio storico)
+
+Implementa la prima fase del Tier 2 secondo le specifiche di [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#31-ciclo-dellacqua-e-utilizzo-del-sale) (§3.1) e [Sezione 4.1](../ATHANOR_MECHANICS.md#41-silicio-industriale-e-rame-tier-1--tier-2).
+
+## Sommario
+- [1. Obiettivo](#1-obiettivo)
+- [2. Prerequisiti](#2-prerequisiti)
+- [3. Fuori perimetro](#3-fuori-perimetro)
+- [4. Valori provvisori](#4-valori-provvisori)
+- [5. Passi](#5-passi)
+- [6. Casi di Test](#6-casi-di-test)
+- [7. Verifica Finale](#7-verifica-finale)
 
 ## 1. Obiettivo
 Registrare le prime risorse e strutture di trasformazione del Tier 2 sul pianeta Athanor:

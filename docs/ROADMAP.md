@@ -7,6 +7,11 @@ Dettaglia solo ciò su cui si lavora adesso: quello che viene dopo resta a grand
 **Obiettivo:** completare l'MVP giocabile del terzo pianeta Athanor (filiere T1–T5, automazione industriale e logistica) prima del primo rilascio pubblico.
 **Fuori perimetro:** nessun rilascio ufficiale / tag Git / promozione di `[Non rilasciato]` in [CHANGELOG.md](CHANGELOG.md) fino al completamento dell'MVP.
 
+## Milestone
+- **MVP Quintessence / Athanor (M0–M5)** — attiva; nessuna versione SemVer viene chiusa in [CHANGELOG.md](CHANGELOG.md) prima del completamento dell'MVP (`[Non rilasciato]` fino alla chiusura di M5).
+  - M0–M2 completate (toolchain, Tier 1, Tier 2 e rete dinamica/cogenerazione).
+  - M3–M5 tracciate sotto come `T1`–`T3`.
+
 ## In corso
 - [ ] **T1** — Milestone M3: Tier 3, Frazionamento Petrolio, Alluminio Bauxite T3, Celle Bio-reattore e Cloro-Soda. Fatto quando: piani M3 completati, build/dex Gradle verde e smoke test server Mindustry verdi.
 

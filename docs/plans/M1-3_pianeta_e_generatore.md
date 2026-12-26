@@ -1,5 +1,7 @@
 # Piano M1-3: Pianeta Athanor e Generatore Procedurale
 
+> Stato: completato (archivio storico)
+
 Implementa la mappa sferica 3D e il generatore procedurale per il terzo pianeta Athanor, in conformità con la [Decisione 0002](../DECISIONS.md#0002--terzo-pianeta-autonomo-su-mappa-sferica-3d-con-focus-automazione-industriale).
 
 ## 1. Obiettivo

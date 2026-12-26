@@ -7,18 +7,18 @@ Elenca sia le cartelle principali sia i sottomoduli applicativi, così è chiaro
 
 | Cartella | Cosa ci va |
 |---|---|
-| `src/main/java/quintessence/` | Entrypoint del mod (`QuintessenceMod`) e coordinamento caricamento contenuti |
-| `src/main/java/quintessence/content/` | Definizioni e registrazioni di item, liquidi, blocchi, terreni e tech tree |
-| `src/main/java/quintessence/maps/planet/` | Pianeta Athanor, biomi e generatore procedurale settori |
-| `src/main/java/quintessence/world/` | Logiche di dominio condivise del mondo di gioco |
-| `src/main/java/quintessence/world/blocks/` | Classi custom per blocchi industriali ed estrattivi |
-| `src/main/java/quintessence/world/power/` | Logiche di rete elettrica dinamica, stabilità e accumulo |
+| `src/main/java/quintessence/` | Entrypoint (`QuintessenceMod`), bilanciamento (`Balance`), item (`QuintessenceItems`), liquidi (`QuintessenceLiquids`), report smoke (`ContentReport`) |
+| `src/main/java/quintessence/content/` | Registrazione pianeta Athanor (`QuintessencePlanets`) e albero tecnologico (`QuintessenceTechTree`) |
+| `src/main/java/quintessence/maps/planet/` | Biomi (`AthanorBiome`) e generatore procedurale settori (`AthanorPlanetGenerator`) |
+| `src/main/java/quintessence/world/` | Blocchi (`QuintessenceBlocks`), ambiente/giacimenti (`QuintessenceEnvironment`) e logica purezza (`Purity`) |
+| `src/main/java/quintessence/world/blocks/` | Blocchi custom (`environment/`, `power/`, `production/`) |
+| `src/main/java/quintessence/world/power/` | Modelli puri e controller di rete elettrica dinamica e cogenerazione a vapore |
 | `src/test/java/quintessence/` | Test unitari Java (JUnit) |
 | `assets/bundles/` | Localizzazioni IT/EN della mod |
 | `assets/sprites/` | Sprite della mod (blocchi, item, icone) |
 | `tools/` | Script Python di supporto al progetto (es. generazione sprite placeholder) |
 | `tests/` | Test Python di fumo e smoke test di integrazione server Mindustry |
-| `docs/` | Roadmap, changelog, decisioni, specifiche di design, riferimenti e piani milestone |
+| `docs/` | Roadmap, changelog, decisioni, specifica canonica `ATHANOR_MECHANICS.md`, piani milestone (`plans/`) e riferimenti vanilla (`reference/`) |
 | `scripts/` | Script del framework `ai-dev-framework`: non si modificano qui |
 | `gradle/` | Gradle Wrapper per build e test ripetibili |
 
@@ -53,10 +53,10 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 │   └── sprites/
 ├── build.gradle.kts
 ├── docs/
+│   ├── ATHANOR_MECHANICS.md
 │   ├── brainstorming_expansion.md
 │   ├── CHANGELOG.md
 │   ├── DECISIONS.md
-│   ├── filiere_e_meccaniche_terzo_pianeta.md
 │   ├── LIBRERIE.md
 │   ├── plans/
 │   ├── PROJECT_STRUCTURE.md

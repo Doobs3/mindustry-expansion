@@ -1,6 +1,8 @@
 # Piano M2-4: Centrale ad Alta Pressione, Cogenerazione a Vapore, Condensatore e Dorsali Beam Node
 
-Specifica di implementazione per la quarta e ultima fase del Tier 2 su Athanor, secondo [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#51-tabella-di-sintesi-delle-strutture-energetiche) (§5.1–§5.3) e le decisioni [0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale) e [0008](../DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor).
+> Stato: completato (archivio storico)
+
+Specifica di implementazione per la quarta e ultima fase del Tier 2 su Athanor, secondo [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#51-tabella-di-sintesi-delle-strutture-energetiche) (§5.1–§5.3) e le decisioni [0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale) e [0008](../DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor).
 
 ## 1. Obiettivo
 Completare l'infrastruttura termica, di recupero cogenerativo e di trasmissione dorsale di Tier 2 su Athanor:

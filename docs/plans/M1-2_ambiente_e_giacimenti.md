@@ -1,6 +1,8 @@
 # Piano M1-2: Ambiente, Pavimenti e Meccanica Purezza Giacimenti
 
-Implementa i terreni base, i bacini di salamoia e il sistema di resa dei giacimenti secondo le specifiche in [filiere_e_meccaniche_terzo_pianeta.md](../filiere_e_meccaniche_terzo_pianeta.md#21-purezza-e-resa-dei-giacimenti).
+> Stato: completato (archivio storico)
+
+Implementa i terreni base, i bacini di salamoia e il sistema di resa dei giacimenti secondo le specifiche in [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md#21-purezza-e-resa-dei-giacimenti).
 
 ## 1. Obiettivo
 Introdurre i blocchi d'ambiente del pianeta Athanor (terreni rocciosi, saline, salamoia costiera e profonda) e implementare il sistema di purezza dei giacimenti (50%, 100%, 150%) con la classe mineraria `PurityDrill`.

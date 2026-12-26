@@ -1,6 +1,8 @@
 # Piano M1-4: Blocchi di Logistica, Energia, Estrazione e Trasformazione Tier 1
 
-Implementa i blocchi operativi del Tier 1 per il pianeta Athanor secondo le [filiere e meccaniche industriali](../filiere_e_meccaniche_terzo_pianeta.md) e le [Decisioni 0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale) e [0006](../DECISIONS.md#0006--sistema-estrattivo-ibrido-paretepavimento-con-input-operativi-obbligatori).
+> Stato: completato (archivio storico)
+
+Implementa i blocchi operativi del Tier 1 per il pianeta Athanor secondo [ATHANOR_MECHANICS.md](../ATHANOR_MECHANICS.md) e le [Decisioni 0005](../DECISIONS.md#0005--standard-logistico-base-da-serpulo-e-rete-elettrica-ibrida-radialeortogonale) e [0006](../DECISIONS.md#0006--sistema-estrattivo-ibrido-paretepavimento-con-input-operativi-obbligatori).
 
 ## 1. Obiettivo
 Registrare il set completo di blocchi funzionali di Tier 1: logistica solidi (nastri, router, giunzioni), logistica fluidi (tubi e snodi), distribuzione elettrica (nodi e pannelli solari), generazione termica (generatore a carbone flessibile con salamoia), estrazione (trivella meccanica a purezza e plasma bore da parete), lavorazione (fornaci di fusione e separatore rottami) e il Nucleo (Core) iniziale.

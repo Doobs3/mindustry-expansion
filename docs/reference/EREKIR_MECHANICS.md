@@ -61,7 +61,7 @@ La più grande innovazione di Erekir rispetto a Serpulo è la gestione del **Cal
 3. **Instradatori di Calore**:
    - **Reindirizzatore di Calore (Heat Redirector)**: Trasmette calore in linea retta fino a una certa distanza o curva il flusso ad angolo retto.
    - **Router di Calore (Heat Router)**: Divide il flusso di calore su più lati.
-4. **Soglie di Funzionamento (Threshold)**: Le fabbriche avanzate non consumano calore come se fosse carburante, ma richiedono un **livello minimo di calore per operare** (es. 10 unità di calore per il crogiolo di Carburo). Più calore fornisci oltre la soglia, maggiore è l'efficienza/velocità della fabbrica (fino a un moltiplicatore massimo).
+4. **Soglie di Funzionamento (Threshold)**: Le fabbriche avanzate non consumano calore come se fosse carburante, ma richiedono un **livello minimo di calore per operare** (es. 40 unità di calore per il crogiolo di Carburo). Più calore fornisci oltre la soglia, maggiore è l'efficienza/velocità della fabbrica (fino a un moltiplicatore massimo).
 
 ### Fonti di Calore (Heat Producers)
 - **Riscaldatore Elettrico (Electric Heater)**: 2x2, consuma solo energia elettrica per generare un flusso base di calore.
@@ -124,11 +124,11 @@ Erekir abbandona le trivelle libere su terreno piatto in favore di estrazione su
 | **Fornace ad Arco per Silicio** | 3x3 | Sabbia (x4) + Grafite (x1) | Silicio (x4) | Fusione ad arco elettrico compatto |
 | **Elettrolizzatore (Electrolyzer)** | 3x3 | Acqua + Energia | **Idrogeno + Ozono** | Scissione molecolare: sdoppia il flusso in due gas diversi |
 | **Camera di Ossidazione** | 3x3 | Berillio (x1) + Ozono | **Ossido (x1) + Calore termico** | Fabbrica ibrida (materiale + produttore di calore) |
-| **Concentratore Atmosferico** | 3x3 | Energia | Azoto (gas) | Filtra azoto direttamente dall'atmosfera |
-| **Sintetizzatore di Cianogeno** | 3x3 | Archicite + Azoto | Cianogeno (gas) | Sintesi di gas ad alta tossicità ed energia |
-| **Crogiolo per Carburo** | 3x3 | Tungsteno (x2) + Grafite (x3) + **Calore (min. 10)** | Carburo (x1) | Esige fascio di calore continuo da un heater |
-| **Crogiolo Surge (Erekir)** | 3x3 | Silicio (x3) + Scoria + **Calore (min. 15)** | Lega Surge (x1) | Sintesi con metallo liquido e calore |
-| **Sintetizzatore di Fase (Erekir)** | 3x3 | Sabbia (x6) + Ozono + **Calore (min. 8)** | Tessuto di Fase (x1) | Filatura esotermica a base di ozono |
+| **Concentratore Atmosferico** | 3x3 | Energia + **Calore (min. 24)** | Azoto (gas) | Filtra azoto direttamente dall'atmosfera |
+| **Sintetizzatore di Cianogeno** | 3x3 | Archicite + Grafite + **Calore (min. 20)** | Cianogeno (gas) | Sintesi di gas ad alta tossicità ed energia |
+| **Crogiolo per Carburo** | 3x3 | Tungsteno (x2) + Grafite (x3) + **Calore (min. 40)** | Carburo (x1) | Esige fascio di calore continuo da un heater |
+| **Crogiolo Surge (Erekir)** | 3x3 | Silicio (x3) + Scoria + **Calore (min. 40)** | Lega Surge (x1) | Sintesi con metallo liquido e calore |
+| **Sintetizzatore di Fase (Erekir)** | 3x3 | Sabbia (x6) + Torio (x2) + Ozono + **Calore (min. 32)** | Tessuto di Fase (x1) | Filatura esotermica a base di ozono |
 
 ---
 
@@ -161,36 +161,31 @@ Su Erekir le catene industriali sono strettamente accoppiate ai requisiti di **C
 
 ```mermaid
 flowchart LR
-    classDef t1 fill:#363062,stroke:#4d4c7d,stroke-width:2px,color:#fff;
-    classDef t2 fill:#432C7A,stroke:#7858A6,stroke-width:2px,color:#fff;
-    classDef t3 fill:#890596,stroke:#e94560,stroke-width:2px,color:#fff;
-    classDef t4 fill:#e63946,stroke:#f1faee,stroke-width:2px,color:#fff;
-
     subgraph T1["Tier 1: Grezzi & Geotermia"]
         direction TB
-        E1[Berillio & Sabbia]:::t1
-        E2[Grafite & Tungsteno]:::t1
-        E3[Sfiati & Acqua]:::t1
+        E1["Berillio & Sabbia"]
+        E2["Grafite & Tungsteno"]
+        E3["Sfiati & Acqua"]
     end
 
     subgraph T2["Tier 2: Gas & Calore"]
         direction TB
-        G1[Idrogeno & Ozono]:::t2
-        G2[Silicio ad Arco]:::t2
-        G3[Ossido & Calore]:::t2
+        G1["Idrogeno & Ozono"]
+        G2["Silicio ad Arco"]
+        G3["Ossido & Calore"]
     end
 
     subgraph T3["Tier 3: Sinterizzazione"]
         direction TB
-        C1[Carburo Calore 40]:::t3
-        C2[Azoto Calore 24]:::t3
-        C3[Cianogeno da Archicite]:::t3
+        C1["Carburo (Calore 40)"]
+        C2["Azoto (Calore 24)"]
+        C3["Cianogeno da Archicite"]
     end
 
     subgraph T4["Tier 4: Compositi Endgame"]
         direction TB
-        S1[Lega Surge Erekir]:::t4
-        S2[Tessuto di Fase]:::t4
+        S1["Lega Surge Erekir"]
+        S2["Tessuto di Fase"]
     end
 
     T1 --> T2 --> T3 --> T4
@@ -240,21 +235,24 @@ Le super-leghe di Erekir richiedono la combinazione di metalli duri, fluidi reat
 
 ```mermaid
 flowchart LR
-    SandSil[Sabbia x4] --> ArcFurn[Fornace ad Arco\nTempo: 0.67s] --> Silicon[Silicio x4]
-    GraphSil[Grafite x1] --> ArcFurn
+    SandSil["Sabbia x4"] --> ArcFurn["Fornace ad Arco\nTempo: 0.67s"] --> Silicon["Silicio x4"]
+    GraphSil["Grafite x1"] --> ArcFurn
 
-    TungCarb[Tungsteno x2] --> CarbCruc[Crogiolo Carburo\nTempo: 2.25s] --> Carbide[Carburo x1]
-    GraphCarb[Grafite x3] --> CarbCruc
-    HeatReq1[Calore >= 40] --> CarbCruc
+    TungCarb["Tungsteno x2"] --> CarbCruc["Crogiolo Carburo\nTempo: 2.25s"] --> Carbide["Carburo x1"]
+    GraphCarb["Grafite x3"] --> CarbCruc
+    HeatReq1["Calore >= 40"] --> CarbCruc
+```
 
-    SilSurge[Silicio x3] --> SurgeCruc[Crogiolo Surge Erekir\nTempo: 2.25s] --> Surge[Lega Surge x1]
-    SlagSurge[Scoria x160/s] --> SurgeCruc
-    HeatReq2[Calore >= 40] --> SurgeCruc
+```mermaid
+flowchart LR
+    SilSurge["Silicio x3"] --> SurgeCruc["Crogiolo Surge Erekir\nTempo: 2.25s"] --> Surge["Lega Surge x1"]
+    SlagSurge["Scoria x160/s"] --> SurgeCruc
+    HeatReq2["Calore >= 40"] --> SurgeCruc
 
-    SandPhase[Sabbia x6] --> PhaseSynth[Sintetizzatore Fase\nTempo: 1.0s] --> Phase[Tessuto Fase x1]
-    ThorPhase[Torio x2] --> PhaseSynth
-    OzonePhase[Ozono x8/s] --> PhaseSynth
-    HeatReq3[Calore >= 32] --> PhaseSynth
+    SandPhase["Sabbia x6"] --> PhaseSynth["Sintetizzatore Fase\nTempo: 1.0s"] --> Phase["Tessuto Fase x1"]
+    ThorPhase["Torio x2"] --> PhaseSynth
+    OzonePhase["Ozono x8/s"] --> PhaseSynth
+    HeatReq3["Calore >= 32"] --> PhaseSynth
 ```
 
 ---

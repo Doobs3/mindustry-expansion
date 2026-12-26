@@ -1,5 +1,7 @@
 # Piano M0: Toolchain, Scaffolding e Harness di Test
 
+> Stato: completato (archivio storico)
+
 Implementa la base architetturale stabilita nella [Decisione 0008](../DECISIONS.md#0008--toolchain-naming-e-strategia-di-test-per-quintessence-athanor).
 
 ## Sommario
