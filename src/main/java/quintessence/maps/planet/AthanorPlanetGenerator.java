@@ -108,16 +108,38 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
             if(block == QuintessenceEnvironment.athanorCliff) {
                 float wallIronN = Simplex.noise2d(seed + 40, 3, 0.6, 1.0 / 24.0, x, y);
                 float wallCopperN = Simplex.noise2d(seed + 41, 3, 0.6, 1.0 / 24.0, x, y);
-                AthanorBiome.WallOreType wallOre = AthanorBiome.wallOreForNoise(wallIronN, wallCopperN);
+                float wallBauxiteN = Simplex.noise2d(seed + 42, 3, 0.6, 1.0 / 24.0, x, y);
+                AthanorBiome.WallOreType wallOre = AthanorBiome.wallOreForNoise(wallIronN, wallCopperN, wallBauxiteN);
                 if(wallOre == AthanorBiome.WallOreType.IRON) {
                     ore = QuintessenceEnvironment.wallOreIron;
                 } else if(wallOre == AthanorBiome.WallOreType.COPPER) {
                     ore = QuintessenceEnvironment.wallOreCopper;
+                } else if(wallOre == AthanorBiome.WallOreType.BAUXITE) {
+                    ore = QuintessenceEnvironment.wallOreBauxite;
+                }
+                return;
+            }
+
+            if(floor == QuintessenceEnvironment.saltFlat && block == Blocks.air) {
+                float saltOreN = Simplex.noise2d(seed + 60, 3, 0.6, 1.0 / 28.0, x, y);
+                if(AthanorBiome.isSaltFlatOreNoise(saltOreN)) {
+                    ore = QuintessenceEnvironment.oreMineralSalt;
                 }
                 return;
             }
 
             if(floor != QuintessenceEnvironment.athanorRock || block != Blocks.air) return;
+
+            // Bacini superficiali di petrolio grezzo e scisti oleosi T3
+            float oilN = Simplex.noise2d(seed + 70, 3, 0.55, 1.0 / 34.0, x, y);
+            if(AthanorBiome.isCrudeOilPoolNoise(oilN)) {
+                floor = QuintessenceEnvironment.athanorCrudeOil;
+                return;
+            }
+            if(AthanorBiome.isOilShaleNoise(oilN)) {
+                floor = QuintessenceEnvironment.athanorOilShale;
+                return;
+            }
 
             // Ferro
             float ironN = Simplex.noise2d(seed + 10, 3, 0.6, 1.0 / 22.0, x, y);
@@ -149,6 +171,28 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
                 ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreCoalRich :
                       (p == Purity.POOR) ? QuintessenceEnvironment.oreCoalPoor :
                       QuintessenceEnvironment.oreCoal;
+                return;
+            }
+
+            // Bauxite T3
+            float bauxiteN = Simplex.noise2d(seed + 80, 3, 0.6, 1.0 / 24.0, x, y);
+            if(AthanorBiome.isBauxiteOreNoise(bauxiteN)) {
+                float pN = (Simplex.noise2d(seed + 81, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
+                int p = AthanorBiome.purityForNoise(pN);
+                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreBauxiteRich :
+                      (p == Purity.POOR) ? QuintessenceEnvironment.oreBauxitePoor :
+                      QuintessenceEnvironment.oreBauxite;
+                return;
+            }
+
+            // Piombo T3
+            float leadN = Simplex.noise2d(seed + 90, 3, 0.6, 1.0 / 24.0, x, y);
+            if(AthanorBiome.isLeadOreNoise(leadN)) {
+                float pN = (Simplex.noise2d(seed + 91, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
+                int p = AthanorBiome.purityForNoise(pN);
+                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreLeadRich :
+                      (p == Purity.POOR) ? QuintessenceEnvironment.oreLeadPoor :
+                      QuintessenceEnvironment.oreLead;
                 return;
             }
 

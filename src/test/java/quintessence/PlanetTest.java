@@ -90,4 +90,35 @@ class PlanetTest {
     void testScrapOreDistribution(float scrapNoise, boolean expected) {
         assertEquals(expected, AthanorBiome.isScrapOreNoise(scrapNoise));
     }
+
+    @ParameterizedTest(name = "ironN={0}, copperN={1}, bauxiteN={2} -> wallOre={3}")
+    @CsvSource({
+        "0.10, 0.10, 0.10, NONE",
+        "0.10, 0.10, 0.60, NONE",
+        "0.10, 0.10, 0.61, BAUXITE",
+        "0.53, 0.10, 0.80, IRON",
+        "0.10, 0.57, 0.80, COPPER"
+    })
+    void testWallOreDistributionWithBauxite(
+        float ironNoise,
+        float copperNoise,
+        float bauxiteNoise,
+        AthanorBiome.WallOreType expected
+    ) {
+        assertEquals(expected, AthanorBiome.wallOreForNoise(ironNoise, copperNoise, bauxiteNoise));
+    }
+
+    @Test
+    void testTier3OreAndOilNoiseThresholds() {
+        assertFalse(AthanorBiome.isBauxiteOreNoise(0.68f));
+        assertTrue(AthanorBiome.isBauxiteOreNoise(0.69f));
+        assertFalse(AthanorBiome.isLeadOreNoise(0.67f));
+        assertTrue(AthanorBiome.isLeadOreNoise(0.68f));
+        assertFalse(AthanorBiome.isSaltFlatOreNoise(0.74f));
+        assertTrue(AthanorBiome.isSaltFlatOreNoise(0.75f));
+        assertFalse(AthanorBiome.isCrudeOilPoolNoise(0.72f));
+        assertTrue(AthanorBiome.isCrudeOilPoolNoise(0.73f));
+        assertFalse(AthanorBiome.isOilShaleNoise(0.64f));
+        assertTrue(AthanorBiome.isOilShaleNoise(0.65f));
+    }
 }

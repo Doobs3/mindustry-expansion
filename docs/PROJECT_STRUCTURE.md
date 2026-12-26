@@ -10,9 +10,11 @@ Elenca sia le cartelle principali sia i sottomoduli applicativi, così è chiaro
 | `src/main/java/quintessence/` | Entrypoint (`QuintessenceMod`), bilanciamento (`Balance`), item (`QuintessenceItems`), liquidi (`QuintessenceLiquids`), report smoke (`ContentReport`) |
 | `src/main/java/quintessence/content/` | Registrazione pianeta Athanor (`QuintessencePlanets`) e albero tecnologico (`QuintessenceTechTree`) |
 | `src/main/java/quintessence/maps/planet/` | Biomi (`AthanorBiome`) e generatore procedurale settori (`AthanorPlanetGenerator`) |
-| `src/main/java/quintessence/world/` | Blocchi (`QuintessenceBlocks`), ambiente/giacimenti (`QuintessenceEnvironment`) e logica purezza (`Purity`) |
-| `src/main/java/quintessence/world/blocks/` | Blocchi custom (`environment/`, `power/`, `production/`) |
+| `src/main/java/quintessence/world/` | Blocchi (`QuintessenceBlocks`, `QuintessenceTier3Blocks`), ambiente/giacimenti (`QuintessenceEnvironment`) e logica purezza (`Purity`) |
+| `src/main/java/quintessence/world/blocks/` | Blocchi custom (`environment/`, `liquid/`, `power/`, `production/`) |
+| `src/main/java/quintessence/world/liquid/` | Modelli puri di pressione idraulica discreta a hop e sfiato serbatoi |
 | `src/main/java/quintessence/world/power/` | Modelli puri e controller di rete elettrica dinamica e cogenerazione a vapore |
+| `src/main/java/quintessence/world/production/` | Modelli puri di frazionamento petrolio, bio-reattori modulari ed efficienza T3 |
 | `src/test/java/quintessence/` | Test unitari Java (JUnit) |
 | `assets/bundles/` | Localizzazioni IT/EN della mod |
 | `assets/sprites/` | Sprite della mod (blocchi, item, icone) |

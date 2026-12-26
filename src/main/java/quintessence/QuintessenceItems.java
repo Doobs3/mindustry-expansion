@@ -7,7 +7,7 @@ public final class QuintessenceItems {
     private QuintessenceItems() {
     }
 
-    public static Item ironOre, copperOre, iron, mineralSalt, steel;
+    public static Item ironOre, copperOre, iron, mineralSalt, steel, bauxite, hardenedSteel, aluminium, bioplastic;
 
     public static void load() {
         ironOre = new Item("iron-ore", Color.valueOf("989aa4")) {{
@@ -29,6 +29,22 @@ public final class QuintessenceItems {
 
         steel = new Item("steel", Color.valueOf("6f7886")) {{
             cost = Balance.STEEL_COST;
+        }};
+
+        bauxite = new Item("bauxite", Color.valueOf("a66b4e")) {{
+            hardness = Balance.BAUXITE_HARDNESS;
+        }};
+
+        hardenedSteel = new Item("hardened-steel", Color.valueOf("4a5568")) {{
+            cost = Balance.HARDENED_STEEL_COST;
+        }};
+
+        aluminium = new Item("aluminium", Color.valueOf("d9e2ec")) {{
+            cost = Balance.ALUMINIUM_COST;
+        }};
+
+        bioplastic = new Item("bioplastic", Color.valueOf("7cb342")) {{
+            cost = Balance.BIOPLASTIC_COST;
         }};
     }
 }

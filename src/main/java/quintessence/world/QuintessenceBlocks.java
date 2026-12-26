@@ -417,6 +417,8 @@ public final class QuintessenceBlocks {
             alwaysUnlocked = true;
             isFirstTier = true;
         }};
+
+        QuintessenceTier3Blocks.load();
     }
 }
 

@@ -8,6 +8,8 @@ public final class QuintessenceLiquids {
     }
 
     public static Liquid brine, purifiedWater, steam, exhaustSteam;
+    public static Liquid bioNutrients, crudeOil, lpg, naphtha, bitumen;
+    public static Liquid hydrogen, ozone, chlorine, causticSoda;
 
     public static void load() {
         brine = new Liquid("brine", Color.valueOf("597194")) {{
@@ -34,6 +36,64 @@ public final class QuintessenceLiquids {
             gas = true;
             temperature = Balance.EXHAUST_STEAM_TEMPERATURE;
             heatCapacity = Balance.EXHAUST_STEAM_HEAT_CAPACITY;
+            coolant = false;
+        }};
+
+        bioNutrients = new Liquid("bio-nutrients", Color.valueOf("66bb6a")) {{
+            viscosity = Balance.BIO_NUTRIENTS_VISCOSITY;
+            coolant = false;
+        }};
+
+        crudeOil = new Liquid("crude-oil", Color.valueOf("2d2926")) {{
+            viscosity = Balance.CRUDE_OIL_VISCOSITY;
+            flammability = Balance.CRUDE_OIL_FLAMMABILITY;
+            explosiveness = Balance.CRUDE_OIL_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        lpg = new Liquid("lpg", Color.valueOf("ffb74d")) {{
+            gas = true;
+            flammability = Balance.LPG_FLAMMABILITY;
+            explosiveness = Balance.LPG_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        naphtha = new Liquid("naphtha", Color.valueOf("d4a017")) {{
+            viscosity = Balance.NAPHTHA_VISCOSITY;
+            flammability = Balance.NAPHTHA_FLAMMABILITY;
+            explosiveness = Balance.NAPHTHA_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        bitumen = new Liquid("bitumen", Color.valueOf("3e3636")) {{
+            viscosity = Balance.BITUMEN_VISCOSITY;
+            flammability = Balance.BITUMEN_FLAMMABILITY;
+            explosiveness = Balance.BITUMEN_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        hydrogen = new Liquid("hydrogen", Color.valueOf("9effff")) {{
+            gas = true;
+            flammability = Balance.HYDROGEN_FLAMMABILITY;
+            explosiveness = Balance.HYDROGEN_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        ozone = new Liquid("ozone", Color.valueOf("fc8181")) {{
+            gas = true;
+            flammability = Balance.OZONE_FLAMMABILITY;
+            explosiveness = Balance.OZONE_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        chlorine = new Liquid("chlorine", Color.valueOf("c0ca33")) {{
+            gas = true;
+            explosiveness = Balance.CHLORINE_EXPLOSIVENESS;
+            coolant = false;
+        }};
+
+        causticSoda = new Liquid("caustic-soda", Color.valueOf("e1f5fe")) {{
+            viscosity = Balance.CAUSTIC_SODA_VISCOSITY;
             coolant = false;
         }};
     }

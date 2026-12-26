@@ -7,6 +7,11 @@ Una voce dice cosa cambia per chi usa, non quali file sono stati toccati: quelli
 ## [Non rilasciato]
 
 ### Aggiunto
+- **Milestone M3 (Tier 3 — Petrolio, bauxite, cloro-soda e bio-reattore):**
+  - Giacimenti T3 (bauxite pavimento/parete, piombo, sale su saline, petrolio/scisti oleosi), trivelle con fluido obbligatorio, perforatore plasma pesante, pompa rotativa, estrattore petrolio, acciaio temprato, elettrolisi diretta bauxite e batteria grande al piombo ([M3-1](plans/M3-1_giacimenti_estrazione_metallurgia_t3.md)).
+  - Torre di distillazione frazionata (split per pesantezza del settore), turbina a gas GPL con booster ozono, generatore a nafta, condotte pressurizzate a hop, pompa di rilancio liquidi, compressore gas, torcia di sfiato e serbatoio con valvola di sfogo ([M3-2](plans/M3-2_petrolio_generazione_pressione_t3.md)).
+  - Cella elettrolitica acqua (`H2` + `O3`) e cella cloro-soda (`chlorine` + `caustic-soda`) ad uscite fisse separate ([M3-3](plans/M3-3_elettrolisi_cloro_soda_t3.md)).
+  - Miscelatore nutrienti biologici (T2), bioplastica e bio-celle modulari aggregate 2x2 (`bioplastic-cell`, `biogas-cell`) con bonus cluster fino a +25% e ciclo di coltura viva ([M3-4](plans/M3-4_biomeccanica_celle_bioreattore_t3.md)).
 - **Milestone M2 (Tier 2 — Rete dinamica, metallurgia e vapore):**
   - Dissalatore, Acqua Purificata, Sale Minerale e Silicio Industriale ([M2-1](plans/M2-1_dissalatore_silicio.md)).
   - Metallurgia T2 (Acciaio, Grafite, Vetro Tecnico) e logistica corazzata ([M2-2](plans/M2-2_metallurgia_e_logistica_t2.md)).

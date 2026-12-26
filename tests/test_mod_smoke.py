@@ -183,6 +183,104 @@ def test_t1_blocks_present(tmp_path: Path):
     )
 
 
+EXPECTED_TECH_TREE_NODES = {
+    # Core radice
+    "quintessence-core-hearth",
+    # Logistica
+    "quintessence-iron-conveyor",
+    "quintessence-iron-router",
+    "quintessence-iron-junction",
+    "quintessence-iron-distributor",
+    "quintessence-iron-sorter",
+    # Fluidi
+    "quintessence-iron-conduit",
+    "quintessence-iron-liquid-router",
+    "quintessence-iron-liquid-junction",
+    "quintessence-mechanical-pump",
+    # Energia
+    "quintessence-solar-panel-base",
+    "quintessence-copper-power-node",
+    "quintessence-coal-generator",
+    # Estrazione
+    "quintessence-mechanical-drill",
+    "quintessence-plasma-bore",
+    # Fabbriche
+    "quintessence-iron-smelter",
+    "quintessence-copper-smelter",
+    "quintessence-scrap-separator",
+    # Risorse di ricerca
+    "quintessence-iron-ore",
+    "quintessence-iron",
+    "quintessence-copper-ore",
+    "copper",
+    "coal",
+    "quintessence-brine",
+    # Tier 2 Fase 1
+    "quintessence-desalinator",
+    "quintessence-silicon-arc-furnace",
+    "quintessence-mineral-salt",
+    "quintessence-purified-water",
+    "silicon",
+    # Tier 2 Fase 2
+    "quintessence-steel",
+    "graphite",
+    "metaglass",
+    "quintessence-steel-smelter",
+    "quintessence-graphite-press",
+    "quintessence-glass-kiln",
+    "quintessence-steel-conveyor",
+    "quintessence-steel-conduit",
+    # Tier 2 Fase 3
+    "quintessence-sodium-battery",
+    "quintessence-flywheel",
+    "quintessence-grid-breaker",
+    "quintessence-dump-load",
+    # Tier 2 Fase 4
+    "quintessence-steam",
+    "quintessence-exhaust-steam",
+    "quintessence-high-pressure-plant",
+    "quintessence-steam-cogeneration-turbine",
+    "quintessence-cooling-tower",
+    "quintessence-steel-beam-node",
+    "quintessence-steel-beam-tower",
+    # Tier 3 (M3)
+    "quintessence-bauxite",
+    "lead",
+    "quintessence-hardened-steel",
+    "quintessence-aluminium",
+    "quintessence-bioplastic",
+    "quintessence-bio-nutrients",
+    "quintessence-crude-oil",
+    "quintessence-lpg",
+    "quintessence-naphtha",
+    "quintessence-bitumen",
+    "quintessence-hydrogen",
+    "quintessence-ozone",
+    "quintessence-chlorine",
+    "quintessence-caustic-soda",
+    "quintessence-nutrient-mixer",
+    "quintessence-pneumatic-drill",
+    "quintessence-large-plasma-bore",
+    "quintessence-rotary-pump",
+    "quintessence-oil-extractor",
+    "quintessence-hardened-steel-furnace",
+    "quintessence-bauxite-electrolyzer",
+    "quintessence-lead-battery",
+    "quintessence-distillation-tower",
+    "quintessence-gas-turbine",
+    "quintessence-naphtha-generator",
+    "quintessence-pressurized-conduit",
+    "quintessence-hydraulic-booster-pump",
+    "quintessence-gas-compressor",
+    "quintessence-flare-vent",
+    "quintessence-vented-liquid-tank",
+    "quintessence-electrolyzer-cell",
+    "quintessence-chlor-alkali-cell",
+    "quintessence-bioplastic-cell",
+    "quintessence-biogas-cell",
+}
+
+
 @pytest.mark.mod_smoke
 def test_tech_tree_coverage(tmp_path: Path):
     data, _ = _run_headless_server(tmp_path)
@@ -196,69 +294,7 @@ def test_tech_tree_coverage(tmp_path: Path):
     assert athanor.get("hasTechTree") is True, "Tech tree non configurato su Athanor"
     tech_nodes = set(athanor.get("techNodes", []))
 
-    expected_tree_nodes = {
-        # Core radice
-        "quintessence-core-hearth",
-        # Logistica
-        "quintessence-iron-conveyor",
-        "quintessence-iron-router",
-        "quintessence-iron-junction",
-        "quintessence-iron-distributor",
-        "quintessence-iron-sorter",
-        # Fluidi
-        "quintessence-iron-conduit",
-        "quintessence-iron-liquid-router",
-        "quintessence-iron-liquid-junction",
-        "quintessence-mechanical-pump",
-        # Energia
-        "quintessence-solar-panel-base",
-        "quintessence-copper-power-node",
-        "quintessence-coal-generator",
-        # Estrazione
-        "quintessence-mechanical-drill",
-        "quintessence-plasma-bore",
-        # Fabbriche
-        "quintessence-iron-smelter",
-        "quintessence-copper-smelter",
-        "quintessence-scrap-separator",
-        # Risorse di ricerca
-        "quintessence-iron-ore",
-        "quintessence-iron",
-        "quintessence-copper-ore",
-        "copper",
-        "coal",
-        "quintessence-brine",
-        # Tier 2 Fase 1
-        "quintessence-desalinator",
-        "quintessence-silicon-arc-furnace",
-        "quintessence-mineral-salt",
-        "quintessence-purified-water",
-        "silicon",
-        # Tier 2 Fase 2
-        "quintessence-steel",
-        "graphite",
-        "metaglass",
-        "quintessence-steel-smelter",
-        "quintessence-graphite-press",
-        "quintessence-glass-kiln",
-        "quintessence-steel-conveyor",
-        "quintessence-steel-conduit",
-        # Tier 2 Fase 3
-        "quintessence-sodium-battery",
-        "quintessence-flywheel",
-        "quintessence-grid-breaker",
-        "quintessence-dump-load",
-        # Tier 2 Fase 4
-        "quintessence-steam",
-        "quintessence-exhaust-steam",
-        "quintessence-high-pressure-plant",
-        "quintessence-steam-cogeneration-turbine",
-        "quintessence-cooling-tower",
-        "quintessence-steel-beam-node",
-        "quintessence-steel-beam-tower",
-    }
-
-    for expected in expected_tree_nodes:
+    for expected in EXPECTED_TECH_TREE_NODES:
         assert expected in tech_nodes, f"Nodo mancante nel tech tree di Athanor: {expected}"
 
 
@@ -330,6 +366,79 @@ def test_t2_phase4_content_present(tmp_path: Path):
     }
     for block_name in expected_blocks:
         assert block_name in block_names, f"Blocco M2-4 mancante nei contenuti caricati: {block_name}"
+
+
+@pytest.mark.mod_smoke
+def test_t3_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    liquid_names = {liquid["name"] for liquid in data.get("liquids", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+
+    expected_items = {
+        "quintessence-bauxite",
+        "quintessence-hardened-steel",
+        "quintessence-aluminium",
+        "quintessence-bioplastic",
+    }
+    for name in expected_items:
+        assert name in item_names, f"Item M3 mancante nei contenuti caricati: {name}"
+
+    expected_liquids = {
+        "quintessence-bio-nutrients",
+        "quintessence-crude-oil",
+        "quintessence-lpg",
+        "quintessence-naphtha",
+        "quintessence-bitumen",
+        "quintessence-hydrogen",
+        "quintessence-ozone",
+        "quintessence-chlorine",
+        "quintessence-caustic-soda",
+    }
+    for name in expected_liquids:
+        assert name in liquid_names, f"Liquido/gas M3 mancante nei contenuti caricati: {name}"
+
+    expected_env = {
+        "quintessence-athanor-crude-oil",
+        "quintessence-athanor-oil-shale",
+        "quintessence-ore-bauxite-poor",
+        "quintessence-ore-bauxite",
+        "quintessence-ore-bauxite-rich",
+        "quintessence-ore-lead-poor",
+        "quintessence-ore-lead",
+        "quintessence-ore-lead-rich",
+        "quintessence-ore-mineral-salt",
+        "quintessence-ore-wall-bauxite",
+    }
+    for name in expected_env:
+        assert name in block_names, f"Blocco ambientale M3 mancante nei contenuti caricati: {name}"
+
+    expected_blocks = {
+        "quintessence-nutrient-mixer",
+        "quintessence-pneumatic-drill",
+        "quintessence-large-plasma-bore",
+        "quintessence-rotary-pump",
+        "quintessence-oil-extractor",
+        "quintessence-hardened-steel-furnace",
+        "quintessence-bauxite-electrolyzer",
+        "quintessence-lead-battery",
+        "quintessence-distillation-tower",
+        "quintessence-gas-turbine",
+        "quintessence-naphtha-generator",
+        "quintessence-pressurized-conduit",
+        "quintessence-hydraulic-booster-pump",
+        "quintessence-gas-compressor",
+        "quintessence-flare-vent",
+        "quintessence-vented-liquid-tank",
+        "quintessence-electrolyzer-cell",
+        "quintessence-chlor-alkali-cell",
+        "quintessence-bioplastic-cell",
+        "quintessence-biogas-cell",
+    }
+    for name in expected_blocks:
+        assert name in block_names, f"Blocco M3 mancante nei contenuti caricati: {name}"
+
 
 
 

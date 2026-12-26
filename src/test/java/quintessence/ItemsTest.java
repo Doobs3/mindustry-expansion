@@ -63,5 +63,17 @@ class ItemsTest {
         assertTrue(Balance.STEAM_TEMPERATURE > Balance.EXHAUST_STEAM_TEMPERATURE,
             "Il vapore di processo ad alta pressione deve essere più caldo del vapore esausto");
     }
+
+    @Test
+    void testTier3ItemsAndFluidsProperties() {
+        assertEquals(3, Balance.BAUXITE_HARDNESS);
+        assertTrue(Balance.HARDENED_STEEL_COST > Balance.STEEL_COST);
+        assertTrue(Balance.ALUMINIUM_COST > Balance.IRON_COST);
+        assertTrue(Balance.BIOPLASTIC_COST > Balance.IRON_COST);
+        assertTrue(Balance.BITUMEN_VISCOSITY > Balance.CRUDE_OIL_VISCOSITY);
+        assertTrue(Balance.CRUDE_OIL_VISCOSITY > Balance.NAPHTHA_VISCOSITY);
+        assertTrue(Balance.LPG_FLAMMABILITY > Balance.NAPHTHA_FLAMMABILITY);
+        assertTrue(Balance.HYDROGEN_FLAMMABILITY > Balance.LPG_FLAMMABILITY);
+    }
 }
 

@@ -146,5 +146,34 @@ class BlocksBalanceTest {
         assertTrue(Balance.STEEL_BEAM_TOWER_RANGE <= 30,
             "Il raggio di BeamNode deve rispettare il limite maxRange=30 di Mindustry");
     }
+
+    @Test
+    @DisplayName("Verifica parametri Tier 3 (M3: estrazione, petrolio, pressione, elettrochimica, bio-celle)")
+    void testTier3Balance() {
+        assertEquals(60.0f, Balance.PNEUMATIC_DRILL_POWER_KW, 1e-6f);
+        assertEquals(0.65f, Balance.PNEUMATIC_DRILL_BRINE_EFFICIENCY, 1e-6f);
+        assertEquals(120.0f, Balance.LARGE_PLASMA_BORE_POWER_KW, 1e-6f);
+        assertEquals(180.0f, Balance.OIL_EXTRACTOR_POWER_KW, 1e-6f);
+        assertEquals(250.0f, Balance.HARDENED_STEEL_FURNACE_POWER_KW, 1e-6f);
+        assertEquals(600.0f, Balance.BAUXITE_ELECTROLYZER_POWER_KW, 1e-6f);
+        assertEquals(6000.0f, Balance.LEAD_BATTERY_CAPACITY, 1e-6f);
+        assertTrue(Balance.LEAD_BATTERY_CAPACITY > Balance.SODIUM_BATTERY_CAPACITY);
+
+        assertEquals(180.0f, Balance.DISTILLATION_TOWER_POWER_KW, 1e-6f);
+        assertEquals(1200.0f, Balance.GAS_TURBINE_KW, 1e-6f);
+        assertEquals(900.0f, Balance.NAPHTHA_GENERATOR_KW, 1e-6f);
+        assertEquals(48, Balance.PRESSURIZED_CONDUIT_MAX_HOPS);
+        assertEquals(1500.0f, Balance.VENTED_TANK_CAPACITY, 1e-6f);
+
+        assertEquals(450.0f, Balance.ELECTROLYZER_POWER_KW, 1e-6f);
+        assertEquals(350.0f, Balance.CHLOR_ALKALI_POWER_KW, 1e-6f);
+
+        assertEquals(80.0f, Balance.NUTRIENT_MIXER_POWER_KW, 1e-6f);
+        assertEquals(160.0f, Balance.BIOPLASTIC_CELL_POWER_KW, 1e-6f);
+        assertEquals(140.0f, Balance.BIOGAS_CELL_POWER_KW, 1e-6f);
+        assertEquals(0.25f, Balance.BIO_CLUSTER_MAX_BONUS, 1e-6f);
+        assertEquals(30.0f, Balance.BIO_DRY_COLLAPSE_SECONDS, 1e-6f);
+        assertEquals(5.0f, Balance.BIO_SHOCK_RESTART_SECONDS, 1e-6f);
+    }
 }
 

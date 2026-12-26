@@ -15,25 +15,25 @@
     { "id": "purified-water", "name": "Acqua Purificata", "tier": 2, "kind": "liquid", "origin": "processed", "status": "implemented", "vanilla": false },
     { "id": "steam", "name": "Vapore di Processo", "tier": 2, "kind": "gas", "origin": "processed", "status": "implemented", "vanilla": false },
     { "id": "exhaust-steam", "name": "Vapore Esausto", "tier": 2, "kind": "gas", "origin": "byproduct", "status": "implemented", "vanilla": false },
-    { "id": "bio-nutrients", "name": "Nutrienti Biologici", "tier": 2, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Da nutrient-mixer (Acqua Purificata + Carbone/Biomassa Algale + Sale Minerale)" },
+    { "id": "bio-nutrients", "name": "Nutrienti Biologici", "tier": 2, "kind": "liquid", "origin": "processed", "status": "implemented", "vanilla": false, "notes": "Da nutrient-mixer (Acqua Purificata + Carbone/Biomassa Algale + Sale Minerale)" },
     { "id": "silicon", "name": "Silicio Industriale", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
     { "id": "graphite", "name": "Grafite", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
     { "id": "metaglass", "name": "Vetro / Metavetro Tecnico", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
     { "id": "steel", "name": "Acciaio", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
 
-    { "id": "bauxite", "name": "Bauxite", "tier": 3, "kind": "item", "origin": "natural", "status": "planned", "vanilla": false },
-    { "id": "lead", "name": "Piombo", "tier": 3, "kind": "item", "origin": "natural", "status": "planned", "vanilla": true },
-    { "id": "crude-oil", "name": "Petrolio Grezzo", "tier": 3, "kind": "liquid", "origin": "natural", "status": "planned", "vanilla": false, "notes": "Unico liquido; rapporto frazioni GPL/Nafta/Bitume dipende dal bioma/settore della Torre di Distillazione (§3.2)" },
-    { "id": "lpg", "name": "Gas di Petrolio / GPL", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false },
-    { "id": "naphtha", "name": "Combustibile Liquido / Nafta", "tier": 3, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false },
-    { "id": "bitumen", "name": "Bitume / Catrame", "tier": 3, "kind": "liquid", "origin": "byproduct", "status": "planned", "vanilla": false, "sink": true, "notes": "Bruciatore anti-blocco / asfalti (§3.2)" },
-    { "id": "hydrogen", "name": "Idrogeno (H2)", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false },
-    { "id": "ozone", "name": "Ozono (O3)", "tier": 3, "kind": "gas", "origin": "byproduct", "status": "planned", "vanilla": false, "sink": true, "notes": "Torcia di sfiato obbligatoria (§3.3)" },
-    { "id": "chlorine", "name": "Gas Cloro", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Usato in Acido/Titanio T4; idea aperta: estensione opzionale a Bioplastica T3" },
-    { "id": "caustic-soda", "name": "Soda Caustica (NaOH aq.)", "tier": 3, "kind": "liquid", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Soluzione acquosa da Cella Cloro-Soda (mineral-salt + purified-water)" },
-    { "id": "hardened-steel", "name": "Acciaio Temprato", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
-    { "id": "aluminium", "name": "Alluminio", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
-    { "id": "bioplastic", "name": "Bioplastica", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "bauxite", "name": "Bauxite", "tier": 3, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": false },
+    { "id": "lead", "name": "Piombo", "tier": 3, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
+    { "id": "crude-oil", "name": "Petrolio Grezzo", "tier": 3, "kind": "liquid", "origin": "natural", "status": "implemented", "vanilla": false, "notes": "Unico liquido; rapporto frazioni GPL/Nafta/Bitume dipende dal bioma/settore della Torre di Distillazione (§3.2)" },
+    { "id": "lpg", "name": "Gas di Petrolio / GPL", "tier": 3, "kind": "gas", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "naphtha", "name": "Combustibile Liquido / Nafta", "tier": 3, "kind": "liquid", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "bitumen", "name": "Bitume / Catrame", "tier": 3, "kind": "liquid", "origin": "byproduct", "status": "implemented", "vanilla": false, "sink": true, "notes": "Bruciatore anti-blocco / asfalti (§3.2)" },
+    { "id": "hydrogen", "name": "Idrogeno (H2)", "tier": 3, "kind": "gas", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "ozone", "name": "Ozono (O3)", "tier": 3, "kind": "gas", "origin": "byproduct", "status": "implemented", "vanilla": false, "sink": true, "notes": "Torcia di sfiato obbligatoria (§3.3)" },
+    { "id": "chlorine", "name": "Gas Cloro", "tier": 3, "kind": "gas", "origin": "processed", "status": "implemented", "vanilla": false, "notes": "Usato in Acido/Titanio T4; idea aperta: estensione opzionale a Bioplastica T3" },
+    { "id": "caustic-soda", "name": "Soda Caustica (NaOH aq.)", "tier": 3, "kind": "liquid", "origin": "byproduct", "status": "implemented", "vanilla": false, "sink": true, "notes": "Soluzione acquosa da Cella Cloro-Soda (mineral-salt + purified-water); sfiato T3 disponibile, neutralizzazione in T4" },
+    { "id": "hardened-steel", "name": "Acciaio Temprato", "tier": 3, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "aluminium", "name": "Alluminio", "tier": 3, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "bioplastic", "name": "Bioplastica", "tier": 3, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
     { "id": "algal-biomass", "name": "Biomassa Algale Concentrata", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Sostituto del Carbone solo in generatori termici e Bio-Celle terrestri (§4, §6.3)" },
 
     { "id": "titanium-ore", "name": "Minerale di Titanio", "tier": 4, "kind": "item", "origin": "natural", "status": "planned", "vanilla": false },
@@ -98,18 +98,28 @@
     { "id": "graphite-press", "name": "Pressa per Grafite", "tier": 2, "size": 2, "category": "crafting", "power_kw": -45, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 45 }, { "resource": "copper", "amount": 30 }] },
     { "id": "glass-kiln", "name": "Fornace da Vetro Tecnico", "tier": 2, "size": 2, "category": "crafting", "power_kw": -60, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 40 }, { "resource": "copper", "amount": 30 }, { "resource": "graphite", "amount": 20 }] },
 
-    { "id": "nutrient-mixer", "name": "Miscelatore Nutrienti", "tier": 2, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
-    { "id": "distillation-tower", "name": "Torre Distillazione Frazionata", "tier": 3, "size": 3, "category": "crafting", "power_kw": -180, "status": "planned" },
+    { "id": "nutrient-mixer", "name": "Miscelatore Nutrienti", "tier": 2, "size": 2, "category": "crafting", "power_kw": -80, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 45 }, { "resource": "mineral-salt", "amount": 25 }, { "resource": "copper", "amount": 35 }, { "resource": "metaglass", "amount": 20 }] },
+    { "id": "pneumatic-drill", "name": "Trivella Pneumatica", "tier": 3, "size": 2, "category": "production", "power_kw": -60, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 20 }, { "resource": "copper", "amount": 15 }, { "resource": "metaglass", "amount": 10 }] },
+    { "id": "large-plasma-bore", "name": "Perforatore Plasma Pesante", "tier": 3, "size": 2, "category": "production", "power_kw": -120, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 30 }, { "resource": "aluminium", "amount": 25 }, { "resource": "silicon", "amount": 30 }] },
+    { "id": "rotary-pump", "name": "Pompa Rotativa", "tier": 3, "size": 2, "category": "liquid", "power_kw": -30, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 25 }, { "resource": "metaglass", "amount": 20 }, { "resource": "copper", "amount": 20 }] },
+    { "id": "oil-extractor", "name": "Estrattore di Petrolio", "tier": 3, "size": 3, "category": "production", "power_kw": -180, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 40 }, { "resource": "steel", "amount": 40 }, { "resource": "silicon", "amount": 30 }, { "resource": "metaglass", "amount": 30 }] },
+    { "id": "lead-battery", "name": "Batteria Grande al Piombo", "tier": 3, "size": 2, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "lead", "amount": 50 }, { "resource": "steel", "amount": 35 }, { "resource": "mineral-salt", "amount": 30 }, { "resource": "copper", "amount": 25 }] },
+    { "id": "pressurized-conduit", "name": "Condotta Pressurizzata", "tier": 3, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 1 }, { "resource": "metaglass", "amount": 1 }] },
+    { "id": "hydraulic-booster-pump", "name": "Pompa di Rilancio Idraulica", "tier": 3, "size": 1, "category": "liquid", "power_kw": -40, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 20 }, { "resource": "aluminium", "amount": 15 }, { "resource": "metaglass", "amount": 15 }] },
+    { "id": "gas-compressor", "name": "Compressore Gas", "tier": 3, "size": 2, "category": "liquid", "power_kw": -110, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 30 }, { "resource": "aluminium", "amount": 25 }, { "resource": "silicon", "amount": 25 }, { "resource": "metaglass", "amount": 20 }] },
+    { "id": "flare-vent", "name": "Torcia di Sfiato", "tier": 3, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 15 }, { "resource": "iron", "amount": 20 }] },
+    { "id": "vented-liquid-tank", "name": "Serbatoio con Valvola di Sfogo", "tier": 3, "size": 3, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 35 }, { "resource": "metaglass", "amount": 45 }, { "resource": "steel", "amount": 30 }] },
+    { "id": "distillation-tower", "name": "Torre Distillazione Frazionata", "tier": 3, "size": 3, "category": "crafting", "power_kw": -180, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 50 }, { "resource": "steel", "amount": 60 }, { "resource": "metaglass", "amount": 45 }, { "resource": "copper", "amount": 40 }] },
     { "id": "cracking-unit", "name": "Impianto Cracking Bitume", "tier": 4, "size": 3, "category": "crafting", "power_kw": -400, "status": "planned" },
-    { "id": "electrolyzer-cell", "name": "Cella Elettrolitica Acqua", "tier": 3, "size": 3, "category": "crafting", "power_kw": -450, "status": "planned" },
-    { "id": "chlor-alkali-cell", "name": "Cella Cloro-Soda", "tier": 3, "size": 3, "category": "crafting", "power_kw": -350, "status": "planned" },
-    { "id": "hardened-steel-furnace", "name": "Fornace Acciaio Temprato", "tier": 3, "size": 3, "category": "crafting", "power_kw": -250, "status": "planned" },
-    { "id": "bauxite-electrolyzer", "name": "Cella Elettrolitica Bauxite", "tier": 3, "size": 3, "category": "crafting", "power_kw": -600, "status": "planned" },
-    { "id": "gas-turbine", "name": "Turbina a Gas di Picco", "tier": 3, "size": 2, "category": "power", "power_kw": 1200, "status": "planned" },
-    { "id": "naphtha-generator", "name": "Generatore Termico a Nafta", "tier": 3, "size": 3, "category": "power", "power_kw": 900, "status": "planned" },
-    { "id": "bioplastic-cell", "name": "Macro-Cella Bioplastica", "tier": 3, "size": 2, "category": "crafting", "power_kw": -160, "status": "planned" },
+    { "id": "electrolyzer-cell", "name": "Cella Elettrolitica Acqua", "tier": 3, "size": 3, "category": "crafting", "power_kw": -450, "status": "implemented", "build_cost": [{ "resource": "aluminium", "amount": 45 }, { "resource": "hardened-steel", "amount": 40 }, { "resource": "silicon", "amount": 40 }, { "resource": "metaglass", "amount": 35 }] },
+    { "id": "chlor-alkali-cell", "name": "Cella Cloro-Soda", "tier": 3, "size": 3, "category": "crafting", "power_kw": -350, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 50 }, { "resource": "graphite", "amount": 40 }, { "resource": "lead", "amount": 30 }, { "resource": "metaglass", "amount": 30 }] },
+    { "id": "hardened-steel-furnace", "name": "Fornace Acciaio Temprato", "tier": 3, "size": 3, "category": "crafting", "power_kw": -250, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 60 }, { "resource": "graphite", "amount": 40 }, { "resource": "silicon", "amount": 35 }, { "resource": "copper", "amount": 40 }] },
+    { "id": "bauxite-electrolyzer", "name": "Cella Elettrolitica Bauxite", "tier": 3, "size": 3, "category": "crafting", "power_kw": -600, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 50 }, { "resource": "copper", "amount": 60 }, { "resource": "silicon", "amount": 45 }, { "resource": "graphite", "amount": 35 }] },
+    { "id": "gas-turbine", "name": "Turbina a Gas di Picco", "tier": 3, "size": 2, "category": "power", "power_kw": 1200, "status": "implemented", "build_cost": [{ "resource": "aluminium", "amount": 45 }, { "resource": "hardened-steel", "amount": 40 }, { "resource": "silicon", "amount": 35 }, { "resource": "copper", "amount": 40 }] },
+    { "id": "naphtha-generator", "name": "Generatore Termico a Nafta", "tier": 3, "size": 3, "category": "power", "power_kw": 900, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 55 }, { "resource": "steel", "amount": 50 }, { "resource": "metaglass", "amount": 35 }, { "resource": "copper", "amount": 45 }] },
+    { "id": "bioplastic-cell", "name": "Macro-Cella Bioplastica", "tier": 3, "size": 2, "category": "crafting", "power_kw": -160, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 30 }, { "resource": "metaglass", "amount": 35 }, { "resource": "steel", "amount": 30 }, { "resource": "silicon", "amount": 20 }] },
     { "id": "bio-filter-cell", "name": "Macro-Cella Bio-Filtrazione", "tier": 4, "size": 2, "category": "crafting", "power_kw": -180, "status": "planned" },
-    { "id": "biogas-cell", "name": "Macro-Cella Bio-Gassificazione", "tier": 3, "size": 2, "category": "crafting", "power_kw": -140, "status": "planned" },
+    { "id": "biogas-cell", "name": "Macro-Cella Bio-Gassificazione", "tier": 3, "size": 2, "category": "crafting", "power_kw": -140, "status": "implemented", "build_cost": [{ "resource": "hardened-steel", "amount": 30 }, { "resource": "metaglass", "amount": 30 }, { "resource": "steel", "amount": 30 }, { "resource": "copper", "amount": 25 }] },
     { "id": "offshore-bio-farm", "name": "Piattaforma Bio-Coltura Marina", "tier": 3, "size": 2, "category": "crafting", "power_kw": -20, "status": "planned" },
 
     { "id": "acid-synthesis-reactor", "name": "Reattore di Sintesi Acido", "tier": 4, "size": 3, "category": "crafting", "power_kw": -300, "status": "planned" },
@@ -284,17 +294,27 @@
     },
 
     {
+      "id": "deep-oil-extraction",
+      "block": "oil-extractor",
+      "tier": 3,
+      "status": "implemented",
+      "inputs": [{ "resource": "steam", "amount": 0.15, "unit": "per_tick" }],
+      "outputs": [{ "resource": "crude-oil", "amount": 0.25, "unit": "per_tick", "role": "primary" }],
+      "cycle_ticks": 60
+    },
+    {
       "id": "oil-distillation",
       "block": "distillation-tower",
       "tier": 3,
-      "status": "planned",
-      "inputs": [{ "resource": "crude-oil", "amount": null, "unit": "per_second" }],
+      "status": "implemented",
+      "inputs": [{ "resource": "crude-oil", "amount": 0.30, "unit": "per_tick" }],
       "outputs": [
-        { "resource": "lpg", "amount": null, "unit": "per_second", "role": "primary" },
-        { "resource": "naphtha", "amount": null, "unit": "per_second", "role": "primary" },
-        { "resource": "bitumen", "amount": null, "unit": "per_second", "role": "byproduct" }
+        { "resource": "lpg", "amount": 0.09, "unit": "per_tick", "role": "primary" },
+        { "resource": "naphtha", "amount": 0.12, "unit": "per_tick", "role": "primary" },
+        { "resource": "bitumen", "amount": 0.09, "unit": "per_tick", "role": "byproduct" }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 60,
+      "notes": "Frazioni nominali a pesantezza 0.5; lo split varia per settore via OilFractionModel (§3.2)"
     },
     {
       "id": "bitumen-cracking",
@@ -312,28 +332,28 @@
       "id": "water-electrolysis",
       "block": "electrolyzer-cell",
       "tier": 3,
-      "status": "planned",
-      "inputs": [{ "resource": "purified-water", "amount": null, "unit": "per_second" }],
+      "status": "implemented",
+      "inputs": [{ "resource": "purified-water", "amount": 0.25, "unit": "per_tick" }],
       "outputs": [
-        { "resource": "hydrogen", "amount": null, "unit": "per_second", "role": "primary" },
-        { "resource": "ozone", "amount": null, "unit": "per_second", "role": "byproduct" }
+        { "resource": "hydrogen", "amount": 0.20, "unit": "per_tick", "role": "primary" },
+        { "resource": "ozone", "amount": 0.10, "unit": "per_tick", "role": "byproduct" }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "chlor-alkali-electrolysis",
       "block": "chlor-alkali-cell",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "mineral-salt", "amount": null, "unit": "per_cycle" },
-        { "resource": "purified-water", "amount": null, "unit": "per_second" }
+        { "resource": "mineral-salt", "amount": 1, "unit": "per_cycle" },
+        { "resource": "purified-water", "amount": 0.20, "unit": "per_tick" }
       ],
       "outputs": [
-        { "resource": "chlorine", "amount": null, "unit": "per_second", "role": "primary" },
-        { "resource": "caustic-soda", "amount": null, "unit": "per_second", "role": "byproduct" }
+        { "resource": "chlorine", "amount": 0.15, "unit": "per_tick", "role": "primary" },
+        { "resource": "caustic-soda", "amount": 0.15, "unit": "per_tick", "role": "byproduct" }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "acid-synthesis",
@@ -351,22 +371,22 @@
       "id": "hardened-steel-smelting",
       "block": "hardened-steel-furnace",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "steel", "amount": null, "unit": "per_cycle" },
-        { "resource": "graphite", "amount": null, "unit": "per_cycle" }
+        { "resource": "steel", "amount": 2, "unit": "per_cycle" },
+        { "resource": "graphite", "amount": 1, "unit": "per_cycle" }
       ],
-      "outputs": [{ "resource": "hardened-steel", "amount": null, "unit": "per_cycle", "role": "primary" }],
-      "cycle_ticks": null
+      "outputs": [{ "resource": "hardened-steel", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 75
     },
     {
       "id": "bauxite-dry-electrolysis",
       "block": "bauxite-electrolyzer",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [{ "resource": "bauxite", "amount": 1, "unit": "per_cycle" }],
       "outputs": [{ "resource": "aluminium", "amount": 1, "unit": "per_cycle", "role": "primary" }],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "bauxite-wet-leaching",
@@ -411,26 +431,26 @@
       "id": "bio-nutrients-mixing",
       "block": "nutrient-mixer",
       "tier": 2,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "purified-water", "amount": null, "unit": "per_second" },
-        { "resource": "coal", "amount": null, "unit": "per_cycle" },
-        { "resource": "mineral-salt", "amount": null, "unit": "per_cycle" }
+        { "resource": "purified-water", "amount": 0.15, "unit": "per_tick" },
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" },
+        { "resource": "mineral-salt", "amount": 1, "unit": "per_cycle" }
       ],
-      "outputs": [{ "resource": "bio-nutrients", "amount": null, "unit": "per_second", "role": "primary" }],
-      "cycle_ticks": null
+      "outputs": [{ "resource": "bio-nutrients", "amount": 0.15, "unit": "per_tick", "role": "primary" }],
+      "cycle_ticks": 60
     },
     {
       "id": "bioplastic-synthesis",
       "block": "bioplastic-cell",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "bio-nutrients", "amount": null, "unit": "per_second" },
-        { "resource": "naphtha", "amount": null, "unit": "per_second" }
+        { "resource": "bio-nutrients", "amount": 0.10, "unit": "per_tick" },
+        { "resource": "naphtha", "amount": 0.15, "unit": "per_tick" }
       ],
-      "outputs": [{ "resource": "bioplastic", "amount": null, "unit": "per_cycle", "role": "primary" }],
-      "cycle_ticks": null
+      "outputs": [{ "resource": "bioplastic", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 60
     },
     {
       "id": "bio-filtration",
@@ -445,16 +465,16 @@
       "id": "bio-gasification",
       "block": "biogas-cell",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "bio-nutrients", "amount": null, "unit": "per_second" },
-        { "resource": "bitumen", "amount": null, "unit": "per_second" }
+        { "resource": "bio-nutrients", "amount": 0.10, "unit": "per_tick" },
+        { "resource": "bitumen", "amount": 0.20, "unit": "per_tick" }
       ],
       "outputs": [
-        { "resource": "lpg", "amount": null, "unit": "per_second", "role": "primary" },
-        { "resource": "brine", "amount": null, "unit": "per_second", "role": "byproduct" }
+        { "resource": "lpg", "amount": 0.15, "unit": "per_tick", "role": "primary" },
+        { "resource": "brine", "amount": 0.10, "unit": "per_tick", "role": "byproduct" }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "offshore-photolysis",
@@ -478,22 +498,22 @@
       "id": "lpg-peak-power",
       "block": "gas-turbine",
       "tier": 3,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
-        { "resource": "lpg", "amount": null, "unit": "per_second" },
-        { "resource": "ozone", "amount": null, "unit": "per_second", "optional": true }
+        { "resource": "lpg", "amount": 0.20, "unit": "per_tick" },
+        { "resource": "ozone", "amount": 0.08, "unit": "per_tick", "optional": true }
       ],
       "outputs": [],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "naphtha-power",
       "block": "naphtha-generator",
       "tier": 3,
-      "status": "planned",
-      "inputs": [{ "resource": "naphtha", "amount": null, "unit": "per_second" }],
+      "status": "implemented",
+      "inputs": [{ "resource": "naphtha", "amount": 0.25, "unit": "per_tick" }],
       "outputs": [],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "titanium-purification",

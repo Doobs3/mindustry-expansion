@@ -144,6 +144,213 @@ public final class Balance {
     public static final int TECH_COST_STEEL_BEAM_TOWER_STEEL = 80;
     public static final int TECH_COST_STEEL_BEAM_TOWER_GRAPHITE = 50;
 
+    // Costanti Tier 3 (M3: Petrolio, Bauxite, Cloro-Soda, Bio-Reattore)
+    public static final int BAUXITE_HARDNESS = 3;
+    public static final float HARDENED_STEEL_COST = 1.6f;
+    public static final float ALUMINIUM_COST = 1.4f;
+    public static final float BIOPLASTIC_COST = 1.5f;
+
+    public static final float BIO_NUTRIENTS_VISCOSITY = 0.55f;
+    public static final float CRUDE_OIL_VISCOSITY = 0.75f;
+    public static final float CRUDE_OIL_FLAMMABILITY = 1.2f;
+    public static final float CRUDE_OIL_EXPLOSIVENESS = 0.6f;
+    public static final float CRUDE_OIL_SPEED_MULT = 0.65f;
+    public static final float OIL_SHALE_ATTRIBUTE = 0.85f;
+    public static final float LPG_FLAMMABILITY = 1.6f;
+    public static final float LPG_EXPLOSIVENESS = 1.4f;
+    public static final float NAPHTHA_VISCOSITY = 0.55f;
+    public static final float NAPHTHA_FLAMMABILITY = 1.1f;
+    public static final float NAPHTHA_EXPLOSIVENESS = 0.45f;
+    public static final float BITUMEN_VISCOSITY = 0.90f;
+    public static final float BITUMEN_FLAMMABILITY = 0.7f;
+    public static final float BITUMEN_EXPLOSIVENESS = 0.1f;
+    public static final float HYDROGEN_FLAMMABILITY = 1.8f;
+    public static final float HYDROGEN_EXPLOSIVENESS = 1.6f;
+    public static final float OZONE_FLAMMABILITY = 0.6f;
+    public static final float OZONE_EXPLOSIVENESS = 0.9f;
+    public static final float CHLORINE_EXPLOSIVENESS = 0.1f;
+    public static final float CAUSTIC_SODA_VISCOSITY = 0.60f;
+
+    // Estrazione e Metallurgia T3 (M3-1)
+    public static final float PNEUMATIC_DRILL_POWER_KW = 60.0f;
+    public static final float PNEUMATIC_DRILL_TIME = 240.0f;
+    public static final float PNEUMATIC_DRILL_WATER_USAGE = 0.08f;
+    public static final float PNEUMATIC_DRILL_BRINE_EFFICIENCY = 0.65f;
+    public static final float PNEUMATIC_DRILL_PURIFIED_EFFICIENCY = 1.0f;
+    public static final int PNEUMATIC_DRILL_HEALTH = 260;
+
+    public static final float LARGE_PLASMA_BORE_POWER_KW = 120.0f;
+    public static final float LARGE_PLASMA_BORE_TIME = 160.0f;
+    public static final int LARGE_PLASMA_BORE_RANGE = 6;
+    public static final float LARGE_PLASMA_BORE_WATER_USAGE = 0.10f;
+    public static final float LARGE_PLASMA_BORE_HYDROGEN_USAGE = 0.05f;
+    public static final int LARGE_PLASMA_BORE_HEALTH = 300;
+
+    public static final float ROTARY_PUMP_POWER_KW = 30.0f;
+    public static final float ROTARY_PUMP_AMOUNT = 0.25f;
+    public static final int ROTARY_PUMP_HEALTH = 220;
+
+    public static final float OIL_EXTRACTOR_POWER_KW = 180.0f;
+    public static final float OIL_EXTRACTOR_STEAM_USAGE = 0.15f;
+    public static final float OIL_EXTRACTOR_AMOUNT = 0.25f;
+    public static final int OIL_EXTRACTOR_HEALTH = 380;
+
+    public static final float HARDENED_STEEL_FURNACE_POWER_KW = 250.0f;
+    public static final float HARDENED_STEEL_FURNACE_CRAFT_TIME = 75.0f;
+    public static final int HARDENED_STEEL_FURNACE_HEALTH = 420;
+
+    public static final float BAUXITE_ELECTROLYZER_POWER_KW = 600.0f;
+    public static final float BAUXITE_ELECTROLYZER_CRAFT_TIME = 60.0f;
+    public static final int BAUXITE_ELECTROLYZER_HEALTH = 440;
+
+    public static final float LEAD_BATTERY_CAPACITY = 6000.0f;
+    public static final int LEAD_BATTERY_HEALTH = 320;
+
+    // Petrolio, Energia e Pressione T3 (M3-2)
+    public static final float DISTILLATION_TOWER_POWER_KW = 180.0f;
+    public static final float DISTILLATION_TOWER_CRAFT_TIME = 60.0f;
+    public static final float DISTILLATION_CRUDE_USAGE = 0.30f;
+    public static final float DISTILLATION_TOTAL_OUTPUT = 0.30f;
+    public static final int DISTILLATION_TOWER_HEALTH = 460;
+
+    public static final float OIL_LIGHT_LPG_SHARE = 0.45f;
+    public static final float OIL_HEAVY_LPG_SHARE = 0.15f;
+    public static final float OIL_NAPHTHA_SHARE = 0.40f;
+    public static final float OIL_LIGHT_BITUMEN_SHARE = 0.15f;
+    public static final float OIL_HEAVY_BITUMEN_SHARE = 0.45f;
+
+    public static final float GAS_TURBINE_KW = 1200.0f;
+    public static final float GAS_TURBINE_LPG_USAGE = 0.20f;
+    public static final float GAS_TURBINE_OZONE_USAGE = 0.08f;
+    public static final float GAS_TURBINE_OZONE_BOOST = 1.25f;
+    public static final float GAS_TURBINE_WARMUP_SPEED = 0.08f;
+    public static final int GAS_TURBINE_HEALTH = 320;
+
+    public static final float NAPHTHA_GENERATOR_KW = 900.0f;
+    public static final float NAPHTHA_GENERATOR_USAGE = 0.25f;
+    public static final int NAPHTHA_GENERATOR_HEALTH = 440;
+
+    public static final float PRESSURIZED_CONDUIT_CAPACITY = 32.0f;
+    public static final float PRESSURIZED_CONDUIT_PRESSURE = 1.25f;
+    public static final int PRESSURIZED_CONDUIT_MAX_HOPS = 48;
+    public static final int PRESSURIZED_CONDUIT_HEALTH = 300;
+
+    public static final float HYDRAULIC_BOOSTER_POWER_KW = 40.0f;
+    public static final int HYDRAULIC_BOOSTER_RESET_HOPS = 48;
+    public static final int HYDRAULIC_BOOSTER_HEALTH = 180;
+
+    public static final float GAS_COMPRESSOR_POWER_KW = 110.0f;
+    public static final int GAS_COMPRESSOR_RESET_HOPS = 48;
+    public static final int GAS_COMPRESSOR_HEALTH = 280;
+
+    public static final float FLARE_VENT_RATE = 0.60f;
+    public static final int FLARE_VENT_HEALTH = 140;
+
+    public static final float VENTED_TANK_CAPACITY = 1500.0f;
+    public static final float VENTED_TANK_OVERFLOW_RATIO = 0.995f;
+    public static final float VENTED_TANK_VENT_RATE = 1.0f;
+    public static final int VENTED_TANK_HEALTH = 420;
+
+    // Elettrolisi e Cloro-Soda T3 (M3-3)
+    public static final float ELECTROLYZER_POWER_KW = 450.0f;
+    public static final float ELECTROLYZER_CRAFT_TIME = 60.0f;
+    public static final float ELECTROLYZER_WATER_USAGE = 0.25f;
+    public static final float ELECTROLYZER_H2_OUTPUT = 0.20f;
+    public static final float ELECTROLYZER_O3_OUTPUT = 0.10f;
+    public static final int ELECTROLYZER_HEALTH = 420;
+
+    public static final float CHLOR_ALKALI_POWER_KW = 350.0f;
+    public static final float CHLOR_ALKALI_CRAFT_TIME = 60.0f;
+    public static final float CHLOR_ALKALI_WATER_USAGE = 0.20f;
+    public static final float CHLOR_ALKALI_CL2_OUTPUT = 0.15f;
+    public static final float CHLOR_ALKALI_NAOH_OUTPUT = 0.15f;
+    public static final int CHLOR_ALKALI_HEALTH = 420;
+
+    // Biomeccanica T2/T3 (M3-4)
+    public static final float NUTRIENT_MIXER_POWER_KW = 80.0f;
+    public static final float NUTRIENT_MIXER_CRAFT_TIME = 60.0f;
+    public static final float NUTRIENT_MIXER_WATER_USAGE = 0.15f;
+    public static final float NUTRIENT_MIXER_OUTPUT = 0.15f;
+    public static final int NUTRIENT_MIXER_HEALTH = 260;
+
+    public static final float BIOPLASTIC_CELL_POWER_KW = 160.0f;
+    public static final float BIOPLASTIC_CELL_CRAFT_TIME = 60.0f;
+    public static final float BIOPLASTIC_CELL_NUTRIENTS_USAGE = 0.10f;
+    public static final float BIOPLASTIC_CELL_NAPHTHA_USAGE = 0.15f;
+    public static final int BIOPLASTIC_CELL_HEALTH = 280;
+
+    public static final float BIOGAS_CELL_POWER_KW = 140.0f;
+    public static final float BIOGAS_CELL_CRAFT_TIME = 60.0f;
+    public static final float BIOGAS_CELL_NUTRIENTS_USAGE = 0.10f;
+    public static final float BIOGAS_CELL_BITUMEN_USAGE = 0.20f;
+    public static final float BIOGAS_CELL_LPG_OUTPUT = 0.15f;
+    public static final float BIOGAS_CELL_BRINE_OUTPUT = 0.10f;
+    public static final int BIOGAS_CELL_HEALTH = 280;
+
+    public static final float BIO_CLUSTER_BONUS_PER_CELL = 0.05f;
+    public static final float BIO_CLUSTER_MAX_BONUS = 0.25f;
+    public static final float BIO_STASIS_NUTRIENT_FACTOR = 0.10f;
+    public static final float BIO_DRY_COLLAPSE_SECONDS = 30.0f;
+    public static final float BIO_SHOCK_RESTART_SECONDS = 5.0f;
+    public static final float BIO_SHOCK_POWER_MULTIPLIER = 2.0f;
+
+    // Costi di Ricerca Tech Tree T2/T3 (M3)
+    public static final int TECH_COST_NUTRIENT_MIXER_IRON = 80;
+    public static final int TECH_COST_NUTRIENT_MIXER_SALT = 40;
+    public static final int TECH_COST_NUTRIENT_MIXER_COPPER = 50;
+    public static final int TECH_COST_PNEUMATIC_DRILL_STEEL = 60;
+    public static final int TECH_COST_PNEUMATIC_DRILL_COPPER = 50;
+    public static final int TECH_COST_LARGE_PLASMA_BORE_HARDENED = 40;
+    public static final int TECH_COST_LARGE_PLASMA_BORE_ALUMINIUM = 30;
+    public static final int TECH_COST_LARGE_PLASMA_BORE_SILICON = 40;
+    public static final int TECH_COST_ROTARY_PUMP_STEEL = 50;
+    public static final int TECH_COST_ROTARY_PUMP_METAGLASS = 40;
+    public static final int TECH_COST_OIL_EXTRACTOR_HARDENED = 60;
+    public static final int TECH_COST_OIL_EXTRACTOR_STEEL = 60;
+    public static final int TECH_COST_OIL_EXTRACTOR_SILICON = 40;
+    public static final int TECH_COST_HARDENED_FURNACE_STEEL = 100;
+    public static final int TECH_COST_HARDENED_FURNACE_GRAPHITE = 80;
+    public static final int TECH_COST_HARDENED_FURNACE_SILICON = 50;
+    public static final int TECH_COST_BAUXITE_ELECTROLYZER_HARDENED = 60;
+    public static final int TECH_COST_BAUXITE_ELECTROLYZER_COPPER = 100;
+    public static final int TECH_COST_BAUXITE_ELECTROLYZER_SILICON = 60;
+    public static final int TECH_COST_LEAD_BATTERY_LEAD = 80;
+    public static final int TECH_COST_LEAD_BATTERY_STEEL = 60;
+    public static final int TECH_COST_LEAD_BATTERY_SALT = 50;
+    public static final int TECH_COST_DISTILLATION_HARDENED = 70;
+    public static final int TECH_COST_DISTILLATION_METAGLASS = 60;
+    public static final int TECH_COST_DISTILLATION_STEEL = 80;
+    public static final int TECH_COST_GAS_TURBINE_ALUMINIUM = 60;
+    public static final int TECH_COST_GAS_TURBINE_HARDENED = 50;
+    public static final int TECH_COST_GAS_TURBINE_SILICON = 50;
+    public static final int TECH_COST_NAPHTHA_GEN_HARDENED = 80;
+    public static final int TECH_COST_NAPHTHA_GEN_STEEL = 80;
+    public static final int TECH_COST_NAPHTHA_GEN_METAGLASS = 50;
+    public static final int TECH_COST_PRESSURIZED_CONDUIT_HARDENED = 30;
+    public static final int TECH_COST_PRESSURIZED_CONDUIT_METAGLASS = 30;
+    public static final int TECH_COST_HYDRAULIC_BOOSTER_STEEL = 40;
+    public static final int TECH_COST_HYDRAULIC_BOOSTER_ALUMINIUM = 25;
+    public static final int TECH_COST_HYDRAULIC_BOOSTER_METAGLASS = 25;
+    public static final int TECH_COST_GAS_COMPRESSOR_HARDENED = 50;
+    public static final int TECH_COST_GAS_COMPRESSOR_ALUMINIUM = 40;
+    public static final int TECH_COST_GAS_COMPRESSOR_SILICON = 40;
+    public static final int TECH_COST_FLARE_VENT_STEEL = 30;
+    public static final int TECH_COST_FLARE_VENT_IRON = 40;
+    public static final int TECH_COST_VENTED_TANK_HARDENED = 40;
+    public static final int TECH_COST_VENTED_TANK_METAGLASS = 60;
+    public static final int TECH_COST_ELECTROLYZER_ALUMINIUM = 70;
+    public static final int TECH_COST_ELECTROLYZER_HARDENED = 50;
+    public static final int TECH_COST_ELECTROLYZER_SILICON = 60;
+    public static final int TECH_COST_CHLOR_ALKALI_STEEL = 80;
+    public static final int TECH_COST_CHLOR_ALKALI_GRAPHITE = 60;
+    public static final int TECH_COST_CHLOR_ALKALI_LEAD = 40;
+    public static final int TECH_COST_BIOPLASTIC_CELL_HARDENED = 50;
+    public static final int TECH_COST_BIOPLASTIC_CELL_METAGLASS = 50;
+    public static final int TECH_COST_BIOPLASTIC_CELL_STEEL = 40;
+    public static final int TECH_COST_BIOGAS_CELL_HARDENED = 50;
+    public static final int TECH_COST_BIOGAS_CELL_METAGLASS = 40;
+    public static final int TECH_COST_BIOGAS_CELL_STEEL = 40;
+
     // Purezza e Resa Giacimenti (§2.1)
     public static final float PURITY_POOR_MULTIPLIER = 0.5f;
     public static final float PURITY_NORMAL_MULTIPLIER = 1.0f;
@@ -183,13 +390,19 @@ public final class Balance {
     public static final float BIOME_SALT_FLAT_MAX = 0.15f;
     public static final float BIOME_ROCK_MAX = 0.7f;
 
-    // Soglie di generazione filoni minerari Athanor (M1-3, §9.1)
+    // Soglie di generazione filoni minerari Athanor (M1-3, M3-1, §9.1)
     public static final float ATHANOR_ORE_IRON_THRESHOLD = 0.62f;
     public static final float ATHANOR_ORE_COPPER_THRESHOLD = 0.64f;
     public static final float ATHANOR_ORE_COAL_THRESHOLD = 0.65f;
     public static final float ATHANOR_ORE_SCRAP_THRESHOLD = 0.68f;
     public static final float ATHANOR_WALL_ORE_IRON_THRESHOLD = 0.52f;
     public static final float ATHANOR_WALL_ORE_COPPER_THRESHOLD = 0.56f;
+    public static final float ATHANOR_ORE_BAUXITE_THRESHOLD = 0.68f;
+    public static final float ATHANOR_ORE_LEAD_THRESHOLD = 0.67f;
+    public static final float ATHANOR_WALL_ORE_BAUXITE_THRESHOLD = 0.60f;
+    public static final float ATHANOR_SALT_FLAT_ORE_THRESHOLD = 0.74f;
+    public static final float ATHANOR_CRUDE_OIL_POOL_THRESHOLD = 0.72f;
+    public static final float ATHANOR_OIL_SHALE_THRESHOLD = 0.64f;
 
     public static float kWToPower(float kW) {
         return kW / POWER_UNIT_KW_RATIO;

@@ -27,7 +27,8 @@ public enum AthanorBiome {
     public enum WallOreType {
         NONE,
         IRON,
-        COPPER
+        COPPER,
+        BAUXITE
     }
 
     public static WallOreType wallOreForNoise(float ironNoise, float copperNoise) {
@@ -36,8 +37,35 @@ public enum AthanorBiome {
         return WallOreType.NONE;
     }
 
+    public static WallOreType wallOreForNoise(float ironNoise, float copperNoise, float bauxiteNoise) {
+        WallOreType base = wallOreForNoise(ironNoise, copperNoise);
+        if(base != WallOreType.NONE) return base;
+        if(bauxiteNoise > Balance.ATHANOR_WALL_ORE_BAUXITE_THRESHOLD) return WallOreType.BAUXITE;
+        return WallOreType.NONE;
+    }
+
     public static boolean isScrapOreNoise(float scrapNoise) {
         return scrapNoise > Balance.ATHANOR_ORE_SCRAP_THRESHOLD;
+    }
+
+    public static boolean isBauxiteOreNoise(float bauxiteNoise) {
+        return bauxiteNoise > Balance.ATHANOR_ORE_BAUXITE_THRESHOLD;
+    }
+
+    public static boolean isLeadOreNoise(float leadNoise) {
+        return leadNoise > Balance.ATHANOR_ORE_LEAD_THRESHOLD;
+    }
+
+    public static boolean isSaltFlatOreNoise(float saltOreNoise) {
+        return saltOreNoise > Balance.ATHANOR_SALT_FLAT_ORE_THRESHOLD;
+    }
+
+    public static boolean isCrudeOilPoolNoise(float oilNoise) {
+        return oilNoise > Balance.ATHANOR_CRUDE_OIL_POOL_THRESHOLD;
+    }
+
+    public static boolean isOilShaleNoise(float shaleNoise) {
+        return shaleNoise > Balance.ATHANOR_OIL_SHALE_THRESHOLD;
     }
 }
 

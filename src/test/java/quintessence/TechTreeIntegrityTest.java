@@ -79,5 +79,24 @@ class TechTreeIntegrityTest {
         assertEquals(80, Balance.TECH_COST_STEEL_BEAM_TOWER_STEEL);
         assertEquals(50, Balance.TECH_COST_STEEL_BEAM_TOWER_GRAPHITE);
     }
+
+    @Test
+    @DisplayName("Verifica costanti costi di ricerca Tier 3 (M3)")
+    void testResearchCostConstantsTier3() {
+        assertEquals(80, Balance.TECH_COST_NUTRIENT_MIXER_IRON);
+        assertEquals(60, Balance.TECH_COST_PNEUMATIC_DRILL_STEEL);
+        assertEquals(40, Balance.TECH_COST_LARGE_PLASMA_BORE_HARDENED);
+        assertEquals(100, Balance.TECH_COST_HARDENED_FURNACE_STEEL);
+        assertEquals(60, Balance.TECH_COST_BAUXITE_ELECTROLYZER_HARDENED);
+        assertEquals(80, Balance.TECH_COST_LEAD_BATTERY_LEAD);
+        assertEquals(70, Balance.TECH_COST_DISTILLATION_HARDENED);
+        assertEquals(60, Balance.TECH_COST_GAS_TURBINE_ALUMINIUM);
+        assertEquals(80, Balance.TECH_COST_NAPHTHA_GEN_HARDENED);
+        assertEquals(30, Balance.TECH_COST_PRESSURIZED_CONDUIT_HARDENED);
+        assertEquals(70, Balance.TECH_COST_ELECTROLYZER_ALUMINIUM);
+        assertEquals(80, Balance.TECH_COST_CHLOR_ALKALI_STEEL);
+        assertEquals(50, Balance.TECH_COST_BIOPLASTIC_CELL_HARDENED);
+        assertEquals(50, Balance.TECH_COST_BIOGAS_CELL_HARDENED);
+    }
 }
 
