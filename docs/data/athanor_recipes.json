@@ -8,7 +8,7 @@
     { "id": "copper", "name": "Rame", "tier": 1, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
     { "id": "coal", "name": "Carbone", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
     { "id": "sand", "name": "Sabbia", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
-    { "id": "scrap", "name": "Rottami (Scrap)", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true, "notes": "Non ancora generato in AthanorPlanetGenerator (punto aperto §9.1)" },
+    { "id": "scrap", "name": "Rottami (Scrap)", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
     { "id": "brine", "name": "Salamoia", "tier": 1, "kind": "liquid", "origin": "natural", "status": "implemented", "vanilla": false },
 
     { "id": "mineral-salt", "name": "Sale Minerale", "tier": 2, "kind": "item", "origin": "byproduct", "status": "implemented", "vanilla": false, "notes": "Prodotto da desalinator; pianificata anche estrazione rara da saline (salt-flat) con Pneumatic Drill" },
@@ -180,10 +180,12 @@
       "status": "implemented",
       "inputs": [
         { "resource": "coal", "amount": 1, "unit": "per_cycle" },
-        { "resource": "brine", "amount": 0.1, "unit": "per_tick", "optional": true }
+        { "resource": "brine", "amount": 0.1, "unit": "per_tick" },
+        { "resource": "purified-water", "amount": 0.1, "unit": "per_tick", "optional": true, "upgrade_optional": true }
       ],
       "outputs": [],
-      "cycle_ticks": 90
+      "cycle_ticks": 90,
+      "notes": "Acqua obbligatoria (0% a secco): brine resa 55%, purified-water resa 100%"
     },
     {
       "id": "desalination",

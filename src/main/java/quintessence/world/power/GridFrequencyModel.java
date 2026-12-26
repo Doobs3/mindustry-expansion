@@ -88,6 +88,30 @@ public final class GridFrequencyModel {
         return frequency < Balance.GRID_BROWNOUT_FREQUENCY;
     }
 
+    public static boolean isOverfrequency(float frequency) {
+        return Float.isFinite(frequency) && frequency > Balance.DUMP_LOAD_FULL_FREQUENCY;
+    }
+
+    public static float computeBrownoutTimeScale(float frequency) {
+        if (!Float.isFinite(frequency) || frequency >= Balance.GRID_BROWNOUT_FREQUENCY) {
+            return 1.0f;
+        }
+        float ratio = clamp(frequency, 0.0f, Balance.GRID_BROWNOUT_FREQUENCY) / Balance.GRID_BROWNOUT_FREQUENCY;
+        return Balance.GRID_BROWNOUT_MIN_TIME_SCALE + (1.0f - Balance.GRID_BROWNOUT_MIN_TIME_SCALE) * ratio;
+    }
+
+    public static float computeOverfrequencyDamagePerSec(float frequency) {
+        if (!Float.isFinite(frequency) || frequency <= Balance.DUMP_LOAD_FULL_FREQUENCY) {
+            return 0.0f;
+        }
+        float span = Balance.GRID_MAX_FREQUENCY - Balance.DUMP_LOAD_FULL_FREQUENCY;
+        if (span <= 1e-5f) {
+            return Balance.GRID_OVERFREQ_MAX_DPS;
+        }
+        float ratio = clamp((frequency - Balance.DUMP_LOAD_FULL_FREQUENCY) / span, 0.0f, 1.0f);
+        return ratio * Balance.GRID_OVERFREQ_MAX_DPS;
+    }
+
     public static int clampThresholdPercent(int percent) {
         return Math.max(70, Math.min(95, percent));
     }

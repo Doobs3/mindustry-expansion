@@ -66,4 +66,28 @@ class PlanetTest {
         assertEquals(expectedPurity, AthanorBiome.purityForNoise(noise),
                 "Noise " + noise + " deve restituire purezza " + expectedPurity);
     }
+
+    @ParameterizedTest(name = "ironN={0}, copperN={1} -> wallOre={2}")
+    @CsvSource({
+        "0.10, 0.10, NONE",
+        "0.52, 0.10, NONE",
+        "0.53, 0.10, IRON",
+        "0.10, 0.56, NONE",
+        "0.10, 0.57, COPPER",
+        "0.70, 0.70, IRON"
+    })
+    void testWallOreDistribution(float ironNoise, float copperNoise, AthanorBiome.WallOreType expected) {
+        assertEquals(expected, AthanorBiome.wallOreForNoise(ironNoise, copperNoise));
+    }
+
+    @ParameterizedTest(name = "scrapN={0} -> isScrap={1}")
+    @CsvSource({
+        "0.0,  false",
+        "0.68, false",
+        "0.69, true",
+        "0.95, true"
+    })
+    void testScrapOreDistribution(float scrapNoise, boolean expected) {
+        assertEquals(expected, AthanorBiome.isScrapOreNoise(scrapNoise));
+    }
 }

@@ -22,6 +22,18 @@ class SteamThermalModelTest {
         assertEquals(expectedEfficiency, SteamThermalModel.computeHighPressureEfficiency(hasPurifiedWater, hasBrine), 1e-6f);
     }
 
+    @ParameterizedTest(name = "hasPurifiedWater={0}, hasBrine={1} -> coalEfficiency={2}")
+    @CsvSource({
+        "false, false, 0.0",
+        "false, true,  0.55",
+        "true,  false, 1.0",
+        "true,  true,  0.55"
+    })
+    @DisplayName("Generatore a Carbone T1: 0% a secco, 55% salamoia, 100% acqua purificata (§5.1, §9.1)")
+    void testCoalGeneratorFluidEfficiency(boolean hasPurifiedWater, boolean hasBrine, float expectedEfficiency) {
+        assertEquals(expectedEfficiency, SteamThermalModel.computeCoalGeneratorEfficiency(hasPurifiedWater, hasBrine), 1e-6f);
+    }
+
     @Test
     @DisplayName("Cogenerazione forni: consumo acqua e uscita vapore nominali proporzionali a efficiency * deltaTicks")
     void testCogenerationNominalStep() {

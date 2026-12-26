@@ -14,7 +14,10 @@ class BlocksBalanceTest {
     void testPowerConstantsTier1() {
         assertEquals(20.0f, Balance.SOLAR_PANEL_KW, 1e-6f);
         assertEquals(150.0f, Balance.COAL_GENERATOR_KW, 1e-6f);
+        assertEquals(0.1f, Balance.COAL_GEN_WATER_USAGE, 1e-6f);
+        assertEquals(0.0f, Balance.COAL_GEN_DRY_EFFICIENCY, 1e-6f);
         assertEquals(0.55f, Balance.COAL_GEN_BRINE_EFFICIENCY, 1e-6f);
+        assertEquals(1.0f, Balance.COAL_GEN_PURIFIED_EFFICIENCY, 1e-6f);
         assertTrue(Balance.COAL_GENERATOR_KW > Balance.SOLAR_PANEL_KW,
             "Il generatore termico a carbone deve erogare più potenza del pannello solare");
     }
@@ -34,17 +37,18 @@ class BlocksBalanceTest {
         assertEquals(60.0f, Balance.SMELTER_SMOKE_TIME, 1e-6f);
     }
 
-    @ParameterizedTest(name = "Con salamoia={0}: potenza attesa {1} kW")
+    @ParameterizedTest(name = "purifiedWater={0}, brine={1}: potenza attesa {2} kW")
     @CsvSource({
-        "false, 150.0",
-        "true,  82.5"
+        "false, false, 0.0",
+        "false, true,  82.5",
+        "true,  false, 150.0",
+        "true,  true,  82.5"
     })
-    @DisplayName("Calcolo resa FlexibleThermalGenerator (con e senza salamoia)")
-    void testFlexibleThermalGeneratorOutput(boolean usingBrine, float expectedKw) {
+    @DisplayName("Calcolo resa FlexibleThermalGenerator (0% a secco / 55% salamoia / 100% acqua purificata)")
+    void testFlexibleThermalGeneratorOutput(boolean hasPurifiedWater, boolean hasBrine, float expectedKw) {
         float nominalPower = Balance.kWToPower(Balance.COAL_GENERATOR_KW);
-        float actualPower = usingBrine
-            ? nominalPower * Balance.COAL_GEN_BRINE_EFFICIENCY
-            : nominalPower;
+        float actualPower = nominalPower
+            * quintessence.world.power.SteamThermalModel.computeCoalGeneratorEfficiency(hasPurifiedWater, hasBrine);
 
         assertEquals(Balance.kWToPower(expectedKw), actualPower, 1e-5f);
     }

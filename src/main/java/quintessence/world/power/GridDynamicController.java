@@ -3,21 +3,28 @@ package quintessence.world.power;
 import arc.graphics.Color;
 import arc.struct.IntMap;
 import arc.struct.IntSeq;
+import arc.struct.IntSet;
+import arc.struct.Seq;
 import arc.util.Time;
 import mindustry.gen.Building;
 import mindustry.graphics.Pal;
 import mindustry.ui.Bar;
 import mindustry.world.blocks.power.PowerGraph;
 import quintessence.Balance;
+import quintessence.world.blocks.power.DumpLoadBlock;
 import quintessence.world.blocks.power.FlywheelBlock;
+import quintessence.world.blocks.power.GridBreakerBlock;
 
 /**
  * Coordinatore runtime della frequenza di rete per ciascun {@link PowerGraph}.
- * Aggiorna lo stato di frequenza al più una volta per tick di simulazione per grafo.
+ * Aggiorna lo stato di frequenza al più una volta per tick di simulazione per grafo
+ * e applica gli effetti reali di brownout (<80%) e sovrafrequenza (>115%).
  */
 public final class GridDynamicController {
     private static final IntMap<GridState> states = new IntMap<>();
     private static final IntSeq pruneKeys = new IntSeq();
+    private static final IntSet seenBuildings = new IntSet();
+    private static final Seq<Building> overfreqTargets = new Seq<>();
     private static float lastPruneTime = -1000.0f;
 
     private GridDynamicController() {
@@ -92,8 +99,55 @@ public final class GridDynamicController {
             dtSeconds
         );
 
+        applyGridEffects(graph, state.frequency, dtSeconds);
+
         pruneIfNeeded(now);
         return state;
+    }
+
+    private static boolean isGridProtectionBlock(Building b) {
+        return b instanceof GridBreakerBlock.GridBreakerBuild || b instanceof DumpLoadBlock.DumpLoadBuild;
+    }
+
+    private static void applyGridEffects(PowerGraph graph, float frequency, float dtSeconds) {
+        if (GridFrequencyModel.isBrownout(frequency)) {
+            float brownoutScale = GridFrequencyModel.computeBrownoutTimeScale(frequency);
+            for (int i = 0; i < graph.consumers.size; i++) {
+                Building b = graph.consumers.items[i];
+                if (b == null || b.dead() || isGridProtectionBlock(b)) {
+                    continue;
+                }
+                b.applySlowdown(brownoutScale, 2.0f);
+            }
+        } else if (GridFrequencyModel.isOverfrequency(frequency)) {
+            float damage = GridFrequencyModel.computeOverfrequencyDamagePerSec(frequency) * dtSeconds;
+            if (damage <= 0.0f) {
+                return;
+            }
+            seenBuildings.clear();
+            overfreqTargets.clear();
+            collectOverfreqTargets(graph.producers);
+            collectOverfreqTargets(graph.consumers);
+            for (int i = 0; i < overfreqTargets.size; i++) {
+                Building b = overfreqTargets.items[i];
+                if (b != null && !b.dead()) {
+                    b.damage(damage);
+                }
+            }
+            overfreqTargets.clear();
+        }
+    }
+
+    private static void collectOverfreqTargets(Seq<Building> buildings) {
+        for (int i = 0; i < buildings.size; i++) {
+            Building b = buildings.items[i];
+            if (b == null || b.dead() || isGridProtectionBlock(b)) {
+                continue;
+            }
+            if (seenBuildings.add(b.id)) {
+                overfreqTargets.add(b);
+            }
+        }
     }
 
     public static float getFrequency(PowerGraph graph) {
@@ -105,7 +159,7 @@ public final class GridDynamicController {
     }
 
     public static Color frequencyColor(float frequency) {
-        if (GridFrequencyModel.isBrownout(frequency)) {
+        if (GridFrequencyModel.isBrownout(frequency) || GridFrequencyModel.isOverfrequency(frequency)) {
             return Pal.remove;
         }
         if (frequency < 0.90f || frequency > 1.08f) {

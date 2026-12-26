@@ -68,6 +68,8 @@ public final class Balance {
     public static final float GRID_MIN_FREQUENCY = 0.0f;
     public static final float GRID_MAX_FREQUENCY = 1.25f;
     public static final float GRID_BROWNOUT_FREQUENCY = 0.80f;
+    public static final float GRID_BROWNOUT_MIN_TIME_SCALE = 0.15f;
+    public static final float GRID_OVERFREQ_MAX_DPS = 5.0f;
     public static final float GRID_BASE_INERTIA_SECONDS = 1.5f;
 
     public static final float SODIUM_BATTERY_CAPACITY = 1500.0f;
@@ -154,7 +156,10 @@ public final class Balance {
     // Parametri Energetici ed Estrazione Tier 1 (§5.1, §9.2.E)
     public static final float SOLAR_PANEL_KW = 20.0f;
     public static final float COAL_GENERATOR_KW = 150.0f;
+    public static final float COAL_GEN_WATER_USAGE = 0.1f;
+    public static final float COAL_GEN_DRY_EFFICIENCY = 0.0f;
     public static final float COAL_GEN_BRINE_EFFICIENCY = 0.55f;
+    public static final float COAL_GEN_PURIFIED_EFFICIENCY = 1.0f;
     public static final float DRILL_POWER_KW = 15.0f;
     public static final float PLASMA_BORE_POWER_KW = 35.0f;
     public static final float SMELTER_SMOKE_TIME = 60.0f;
@@ -177,6 +182,14 @@ public final class Balance {
     public static final float BIOME_SHALLOW_BRINE_MAX = 0.0f;
     public static final float BIOME_SALT_FLAT_MAX = 0.15f;
     public static final float BIOME_ROCK_MAX = 0.7f;
+
+    // Soglie di generazione filoni minerari Athanor (M1-3, §9.1)
+    public static final float ATHANOR_ORE_IRON_THRESHOLD = 0.62f;
+    public static final float ATHANOR_ORE_COPPER_THRESHOLD = 0.64f;
+    public static final float ATHANOR_ORE_COAL_THRESHOLD = 0.65f;
+    public static final float ATHANOR_ORE_SCRAP_THRESHOLD = 0.68f;
+    public static final float ATHANOR_WALL_ORE_IRON_THRESHOLD = 0.52f;
+    public static final float ATHANOR_WALL_ORE_COPPER_THRESHOLD = 0.56f;
 
     public static float kWToPower(float kW) {
         return kW / POWER_UNIT_KW_RATIO;

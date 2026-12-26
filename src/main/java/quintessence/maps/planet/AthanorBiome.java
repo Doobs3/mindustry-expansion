@@ -23,5 +23,21 @@ public enum AthanorBiome {
         if(noise >= 0.85f) return Purity.RICH;
         return Purity.NORMAL;
     }
+
+    public enum WallOreType {
+        NONE,
+        IRON,
+        COPPER
+    }
+
+    public static WallOreType wallOreForNoise(float ironNoise, float copperNoise) {
+        if(ironNoise > Balance.ATHANOR_WALL_ORE_IRON_THRESHOLD) return WallOreType.IRON;
+        if(copperNoise > Balance.ATHANOR_WALL_ORE_COPPER_THRESHOLD) return WallOreType.COPPER;
+        return WallOreType.NONE;
+    }
+
+    public static boolean isScrapOreNoise(float scrapNoise) {
+        return scrapNoise > Balance.ATHANOR_ORE_SCRAP_THRESHOLD;
+    }
 }
 

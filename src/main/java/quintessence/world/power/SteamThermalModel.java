@@ -22,6 +22,16 @@ public final class SteamThermalModel {
         return (!hasBrine && hasPurifiedWater) ? 1.0f : 0.0f;
     }
 
+    public static float computeCoalGeneratorEfficiency(boolean hasPurifiedWater, boolean hasBrine) {
+        if (hasBrine) {
+            return quintessence.Balance.COAL_GEN_BRINE_EFFICIENCY;
+        }
+        if (hasPurifiedWater) {
+            return quintessence.Balance.COAL_GEN_PURIFIED_EFFICIENCY;
+        }
+        return quintessence.Balance.COAL_GEN_DRY_EFFICIENCY;
+    }
+
     public static CogenerationStep computeCogenerationStep(
         float craftEfficiency,
         float availableWater,

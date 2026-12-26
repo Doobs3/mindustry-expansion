@@ -102,6 +102,50 @@ class GridFrequencyModelTest {
     }
 
     @Test
+    @DisplayName("Rilevamento sovrafrequenza critica sopra 115% (§5.4, §9.1)")
+    void testOverfrequencyDetection() {
+        assertFalse(GridFrequencyModel.isOverfrequency(1.0f));
+        assertFalse(GridFrequencyModel.isOverfrequency(1.15f));
+        assertTrue(GridFrequencyModel.isOverfrequency(1.151f));
+        assertTrue(GridFrequencyModel.isOverfrequency(1.25f));
+        assertFalse(GridFrequencyModel.isOverfrequency(Float.NaN));
+    }
+
+    @ParameterizedTest(name = "freq={0} -> timeScale={1}")
+    @CsvSource({
+        "1.00, 1.00",
+        "0.80, 1.00",
+        "0.40, 0.575",
+        "0.00, 0.15",
+        "-0.5, 0.15"
+    })
+    @DisplayName("Brownout (<80%) riduce la velocità operativa delle macchine fino al minimo di sicurezza")
+    void testBrownoutTimeScale(float freq, float expectedScale) {
+        assertEquals(expectedScale, GridFrequencyModel.computeBrownoutTimeScale(freq), 1e-3f);
+    }
+
+    @ParameterizedTest(name = "freq={0} -> overfreqDps={1}")
+    @CsvSource({
+        "1.00, 0.0",
+        "1.15, 0.0",
+        "1.20, 2.5",
+        "1.25, 5.0",
+        "2.00, 5.0"
+    })
+    @DisplayName("Sovrafrequenza (>115%) applica danno progressivo proporzionale all'eccesso")
+    void testOverfrequencyDamagePerSec(float freq, float expectedDps) {
+        assertEquals(expectedDps, GridFrequencyModel.computeOverfrequencyDamagePerSec(freq), 1e-3f);
+    }
+
+    @Test
+    @DisplayName("Effetti brownout e sovrafrequenza sicuri su NaN/Infinity")
+    void testGridEffectNonFiniteInputs() {
+        assertEquals(1.0f, GridFrequencyModel.computeBrownoutTimeScale(Float.NaN), 1e-6f);
+        assertEquals(0.0f, GridFrequencyModel.computeOverfrequencyDamagePerSec(Float.NaN), 1e-6f);
+        assertEquals(0.0f, GridFrequencyModel.computeOverfrequencyDamagePerSec(Float.NEGATIVE_INFINITY), 1e-6f);
+    }
+
+    @Test
     @DisplayName("Limiti temporali, input nulli e clamp frequenze")
     void testEdgeCasesAndClamping() {
         assertEquals(1.0f, GridFrequencyModel.step(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0.0f), 1e-6f);

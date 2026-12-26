@@ -22,6 +22,7 @@ import mindustry.world.blocks.production.GenericCrafter;
 import mindustry.world.blocks.production.Pump;
 import mindustry.world.blocks.production.Separator;
 import mindustry.world.blocks.storage.CoreBlock;
+import mindustry.world.consumers.ConsumeLiquidFilter;
 import quintessence.Balance;
 import quintessence.QuintessenceItems;
 import quintessence.QuintessenceLiquids;
@@ -182,7 +183,10 @@ public final class QuintessenceBlocks {
             hasLiquids = true;
             liquidCapacity = 30.0f;
             consumeItem(Items.coal);
-            consumeLiquid(QuintessenceLiquids.brine, 0.1f).optional(true, false);
+            consume(new ConsumeLiquidFilter(
+                l -> l == QuintessenceLiquids.brine || l == QuintessenceLiquids.purifiedWater,
+                Balance.COAL_GEN_WATER_USAGE
+            ));
         }};
 
         sodiumBattery = new SodiumBattery("sodium-battery") {{

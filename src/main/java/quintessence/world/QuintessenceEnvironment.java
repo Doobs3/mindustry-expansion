@@ -4,6 +4,7 @@ import mindustry.content.Items;
 import mindustry.content.StatusEffects;
 import mindustry.world.Block;
 import mindustry.world.blocks.environment.Floor;
+import mindustry.world.blocks.environment.OreBlock;
 import mindustry.world.blocks.environment.StaticWall;
 import quintessence.Balance;
 import quintessence.QuintessenceItems;
@@ -18,6 +19,7 @@ public final class QuintessenceEnvironment {
     public static Block oreIronPoor, oreIron, oreIronRich;
     public static Block oreCopperPoor, oreCopper, oreCopperRich;
     public static Block oreCoalPoor, oreCoal, oreCoalRich;
+    public static Block wallOreIron, wallOreCopper;
 
     public static void load() {
         athanorRock = new Floor("athanor-rock");
@@ -57,6 +59,14 @@ public final class QuintessenceEnvironment {
         oreCoalPoor = new PurityOreBlock("ore-coal-poor", Items.coal, Purity.POOR);
         oreCoal = new PurityOreBlock("ore-coal", Items.coal, Purity.NORMAL);
         oreCoalRich = new PurityOreBlock("ore-coal-rich", Items.coal, Purity.RICH);
+
+        // Filoni a parete per Plasma Bore (§9.1, §9.2.E)
+        wallOreIron = new OreBlock("ore-wall-iron", QuintessenceItems.ironOre) {{
+            wallOre = true;
+        }};
+        wallOreCopper = new OreBlock("ore-wall-copper", QuintessenceItems.copperOre) {{
+            wallOre = true;
+        }};
     }
 }
 

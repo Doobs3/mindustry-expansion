@@ -104,6 +104,8 @@ def test_environment_blocks_present(tmp_path: Path):
         "quintessence-ore-coal-poor",
         "quintessence-ore-coal",
         "quintessence-ore-coal-rich",
+        "quintessence-ore-wall-iron",
+        "quintessence-ore-wall-copper",
     }
 
     for expected in expected_blocks:
@@ -127,6 +129,9 @@ def test_athanor_planet_registered(tmp_path: Path):
     assert abs(athanor["orbitTime"] - 180.0) < 1e-4, f"orbitTime errato: {athanor['orbitTime']} != 180.0"
     assert athanor["generator"] == "AthanorPlanetGenerator", (
         f"Generatore errato: {athanor['generator']} != AthanorPlanetGenerator"
+    )
+    assert athanor.get("defaultCore") == "quintessence-core-hearth", (
+        f"defaultCore errato: {athanor.get('defaultCore')} != quintessence-core-hearth"
     )
 
 
@@ -165,6 +170,17 @@ def test_t1_blocks_present(tmp_path: Path):
 
     for expected in expected_t1_blocks:
         assert expected in block_names, f"Blocco T1 operativo mancante nei contenuti caricati: {expected}"
+
+    block_map = {block["name"]: block for block in data.get("blocks", [])}
+    assert block_map["quintessence-coal-generator"].get("hasRequiredLiquidConsumer") is True, (
+        "coal-generator deve avere un consumer liquido obbligatorio (brine o purified-water)"
+    )
+    assert block_map["quintessence-ore-wall-iron"].get("wallOre") is True, (
+        "ore-wall-iron deve essere marcato come wallOre=true per Plasma Bore"
+    )
+    assert block_map["quintessence-ore-wall-copper"].get("wallOre") is True, (
+        "ore-wall-copper deve essere marcato come wallOre=true per Plasma Bore"
+    )
 
 
 @pytest.mark.mod_smoke

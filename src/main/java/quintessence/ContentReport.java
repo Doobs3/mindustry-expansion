@@ -31,6 +31,15 @@ public final class ContentReport {
                 if(isModContent(block)) {
                     Jval obj = Jval.newObject();
                     obj.put("name", block.name);
+                    if(block.isFloor() && block.asFloor().wallOre) {
+                        obj.put("wallOre", true);
+                    }
+                    if("quintessence-coal-generator".equals(block.name)) {
+                        boolean hasRequiredLiquid = block.findConsumer(
+                            c -> c instanceof mindustry.world.consumers.ConsumeLiquidBase && !c.optional
+                        ) != null;
+                        obj.put("hasRequiredLiquidConsumer", hasRequiredLiquid);
+                    }
                     blocks.add(obj);
                 }
             });
@@ -55,6 +64,7 @@ public final class ContentReport {
                     obj.put("orbitRadius", planet.orbitRadius);
                     obj.put("orbitTime", planet.orbitTime);
                     obj.put("generator", planet.generator != null ? planet.generator.getClass().getSimpleName() : "none");
+                    obj.put("defaultCore", planet.defaultCore != null ? planet.defaultCore.name : "none");
                     obj.put("hasTechTree", planet.techTree != null);
                     if(planet.techTree != null) {
                         Jval techNodes = Jval.newArray();

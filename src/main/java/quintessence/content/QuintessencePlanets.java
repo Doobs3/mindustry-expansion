@@ -1,12 +1,12 @@
 package quintessence.content;
 
 import arc.graphics.Color;
-import mindustry.content.Blocks;
 import mindustry.content.Planets;
 import mindustry.graphics.g3d.HexMesh;
 import mindustry.type.Planet;
 import quintessence.Balance;
 import quintessence.maps.planet.AthanorPlanetGenerator;
+import quintessence.world.QuintessenceBlocks;
 
 public final class QuintessencePlanets {
     private QuintessencePlanets() {
@@ -27,7 +27,7 @@ public final class QuintessencePlanets {
             orbitTime = Balance.ATHANOR_ORBIT_TIME;
             alwaysUnlocked = true;
             accessible = true;
-            defaultCore = Blocks.coreShard;
+            defaultCore = QuintessenceBlocks.coreHearth;
             ruleSetter = r -> {
                 r.waves = false;
                 r.hideSpawns = true;

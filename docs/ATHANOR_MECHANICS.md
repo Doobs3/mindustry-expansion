@@ -591,7 +591,6 @@ I seguenti nodi strutturali sono emersi dalla revisione documentale e restano ap
 - **Idea da valutare (Droni Cargo avanzati)**: assegnazione manuale di un drone a stazioni `Load`/`Unload` specifiche e **priorità di trasporto** configurabili sulle stazioni.
 - **Idea da valutare (Cantiere navale e trasporti)**: blocco cantiere navale dedicato e unità navali da trasporto (anche per trasportare unità, analogamente al trasporto aereo).
 - **Unità T1–T3 e `Hazmat`**: definizione congiunta delle unità T1–T3 e del fabbricante delle unità Hazmat (tenuti in sospeso).
-- **Fix Java M1/M2 approvate (da applicare in commit `fix:` dedicato)**: `coalGenerator` con acqua obbligatoria (`0%` a secco, `55%` `brine`, `100%` `purifiedWater`); `QuintessencePlanets.defaultCore = QuintessenceBlocks.coreHearth`; filoni a parete (`plasmaBore`) e `Scrap` (`scrapSeparator`) in `AthanorPlanetGenerator`; effetto reale di brownout (`<80%`) e sovrafrequenza (`>115%`) in `GridDynamicController`.
 
 ### 9.2 Selezione e Filtraggio Strutture dal Censimento
 
