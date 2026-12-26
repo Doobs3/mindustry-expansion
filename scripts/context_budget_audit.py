@@ -174,6 +174,8 @@ def duplicazioni(misure: list[Misura]) -> list[dict[str, object]]:
         for b in misure[i + 1:]:
             if a.categoria == DOCUMENTO or b.categoria == DOCUMENTO:
                 continue
+            if a.categoria == SKILL and b.categoria == SKILL:
+                continue
             if not set(a.tool) & set(b.tool):
                 continue
             for regola_a in a.regole:

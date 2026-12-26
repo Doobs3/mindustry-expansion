@@ -2,7 +2,7 @@
 trigger: glob
 globs: "tests/**, **/test_*.py, **/*_test.py, **/conftest.py"
 ---
-<!-- ai-dev-framework v2.1.0: generato dal kit, non modificarlo. Regole del progetto in file separati. -->
+<!-- ai-dev-framework v3.5.0: generato dal kit, non modificarlo. Regole del progetto in file separati. -->
 # Come scrivere i test
 
 Il cosa e il perché sono nella sezione Test di `AGENTS.md`. Qui c'è il come, per pytest.
@@ -27,7 +27,7 @@ def test_applica_sconto(prezzo, sconto, atteso):
 
 ## Asserzioni
 - Verifica il valore esatto. Non bastano da sole `is not None`, `isinstance(...)`, `len(x) > 0`.
-- Eccezioni: tipo preciso e messaggio, `pytest.raises(ValueError, match="sconto")`. Mai `pytest.raises(Exception)`.
+- Eccezioni: tipo preciso e messaggio, `pytest.raises(ValueError, match="sconto")`. Evita `pytest.raises(Exception)` generico.
 - Numeri decimali: `pytest.approx` con la tolleranza dichiarata. Importi: `Decimal`, confronto esatto.
 - Strutture (dict, liste, dataframe): confronta con l'intero oggetto atteso, non un campo alla volta.
 
@@ -52,7 +52,7 @@ Calcoli, parsing, regole di business: valuta con l'utente
 - test basati su proprietà con `hypothesis`, per trovare casi che nessuno ha elencato;
 - mutation testing con `mutmut` (su Windows richiede WSL), per misurare quanti errori introdotti i test non notano.
 
-## Cosa NON fare
+## Cosa evitare
 - Non copiare la logica del codice nel test per calcolare il risultato atteso.
 - Non scrivere test che passano qualunque cosa faccia il codice: senza `assert`, o con un `assert` sempre vero.
 - Non modificare un test esistente perché il codice nuovo lo fa fallire, senza spiegarlo e chiedere.

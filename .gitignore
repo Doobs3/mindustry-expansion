@@ -18,3 +18,7 @@ bin/
 
 # Preserva il wrapper jar per la portabilità
 !gradle/wrapper/gradle-wrapper.jar
+
+# ai-dev-framework
+logs/
+.agents/teamwork/

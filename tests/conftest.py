@@ -1,4 +1,4 @@
-# framework:inizio v2.1.0
+# framework:inizio v3.5.0
 # ai-dev-framework — Guardia sui dati reali dei test.
 # Non modificare questo blocco: lo verifica scripts/framework_check.py e si aggiorna con il kit.
 # I percorsi protetti sono in `percorsi_protetti` di .ai-dev-framework.json.
@@ -9,6 +9,7 @@
 #    nei percorsi protetti; il test che ci prova fallisce anche se intercetta l'eccezione;
 # 2. a fine sessione confronta dimensione e data dei file protetti con quelle iniziali, per
 #    intercettare scritture fatte da sottoprocessi o da librerie in C.
+# fmt: off
 import json as _fw_json
 import os as _fw_os
 import sys as _fw_sys
@@ -143,4 +144,5 @@ def _fw_guard_session():
             "ai-dev-framework: file protetti modificati durante i test:\n" + "\n".join(changed[:20]),
             pytrace=False,
         )
+# fmt: on
 # framework:fine

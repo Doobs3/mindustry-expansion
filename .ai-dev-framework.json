@@ -1,24 +1,49 @@
 {
-  "versione_framework": "2.1.0",
+  "versione_framework": "3.5.0",
+  "flavor": "software",
+  "profilo": {
+    "operativita": "standard",
+    "verbosita": "standard",
+    "spiegazioni": "standard"
+  },
   "hub": "https://github.com/Doobs3/ai-dev-framework",
   "tool": [
     "antigravity"
   ],
   "percorsi_protetti": [],
+  "progetto_pubblico": true,
+  "logging": true,
+  "percorsi_logging": [
+    "tools/**/*.py"
+  ],
   "cartella_test": "tests",
   "cartella_script": "scripts",
   "installazione": {
     "impronte": {
-      ".agents/rules/docs.md": "8d6ee1641d3d0c88bc731fb3de942a79435afb9d9adae342f2f9c5245b661335",
-      ".agents/rules/testing.md": "424b699d3bb3debe7412b394671a95ab6535957adb90deda386143d8343f8cce",
-      "AGENTS.md#framework": "d18ee5b9764a8960a21509b779560612f2264b7ac5ed6431a0ca6a9def89321f",
-      "scripts/change_impact_snapshot.py": "4d8435d8a1e663c81df424ab67d50b2f771b244a824d5417e67fbaa37d1cde5f",
-      "scripts/context_budget_audit.py": "8cf1ff7ca5e5eaa87a7695cc9642f27ca8e7af561dd2635ef42809b8e5686f80",
-      "scripts/docs_lint.py": "5f2fc33ca9cb0b08c321df2764588168d556ea0ba04023bdd908b00f28aaef73",
-      "scripts/framework_check.py": "d6cd8af25ed1b420761196b0c4af5f3ffbbdb9ecc5a0654231536c572dec4b65",
-      "scripts/git_gate.py": "c62c26b9bb08a986e2faabd3398880fc54b9912dc02cd757c135d495fab3564c",
+      ".agents/rules/changelog.md": "41f2e6148f81592c56a26052e713032311c033e457f98afd04ad16973eeb2734",
+      ".agents/rules/docs.md": "118f7c5b8f1159ffbe769742b68f02c5b8e936d99eea6b0616e8d5c695c22329",
+      ".agents/rules/logging.md": "3cec8aaddc1ef3e44a26a8148abd4e243f4c4ae6df25e9a05e6ce7aa15723ba8",
+      ".agents/rules/roadmap.md": "6b539944350a5e7d19f14b6de542fecd1a349555200ec6e11e8ed6dd1e9e1c22",
+      ".agents/rules/testing.md": "e611a5c2b6e623f616a76ac5c94713501102fca74f9943d966536254d865e380",
+      ".agents/skills/pubblica-repo/SKILL.md": "a0c8e5d18620081224dee70cec3906a9f00987c19861cb31e2429f122c30df02",
+      ".agents/skills/review-codice/SKILL.md": "9f90bfd92768bdb06eabe5ef307187cf8e26fd46e2f5c8ccfd61fd48fab89a39",
+      ".agents/skills/review-docs/SKILL.md": "d1fa2832d3b8bcf7efc826cb000d73b28c2ebb4ea8b5cbdebbfad646ae9fa5d6",
+      ".agents/skills/review-test/SKILL.md": "f4f8cd17886b658aac77f0c5502750d278bcece1e67702ede0f7feab0e6e1a86",
+      "AGENTS.md#framework": "79ff1a33528062f7365517b8ecf6ec99d52d3679a46cec6be643e1672d9cd5ba",
+      "docs/LIBRERIE.md": "1a70fd30adb60f88549812c4231944cd1ad4d1d5062714850c812d3d54bb5739",
+      "scripts/bundle_docs.py": "27506600137197c2d93f57650d2dfa6da23c1913c106e7cbded7b8bb9520eb2c",
+      "scripts/change_impact_snapshot.py": "5b4133305145500cd8a017f4f3f99229f4f4852e4958961a32cf7dca3c3a9b73",
+      "scripts/codebase_size.py": "710f4cd3f4a30e9ffc3b4428e91a263fffa91c2a27a9ac11eb0c0543fc74ce4f",
+      "scripts/context_budget_audit.py": "27bc448e5815c692f2fbf064e20830ba0489cde9e3adb59881fdafbbc06b48e2",
+      "scripts/dev_orchestrator.py": "9c35eed909990c3597601aa9ef1f9e304616f8415cf2550f396c2ca18ce15845",
+      "scripts/docs_lint.py": "bf5b50ffa90194b497ffaabaf511e4c0eb21e319ec50ab634f19b0ff70f6983a",
+      "scripts/framework_check.py": "0403a64d06f222c2c25f397c8053b4abb89dcd6af23dc166026ea629a4e50240",
+      "scripts/git_gate.py": "ed4edd5f2e2a4257fce705f11e862905366fe51848ec7ed2465e59e32ab3c6d5",
+      "scripts/project_structure_snapshot.py": "e129a8c32e6a03445fb7f7271c06b8d282b221b91a8f8b0adbb186024318f51c",
       "scripts/repo_clean.py": "91ec39fb2644ceaf2d7e3731641f93b8c44d5a3049e7f30e680e8b6decae4be4",
-      "tests/conftest.py#framework": "e1b61e3ba973070e158e072585a593b62ed28b56b964b1acf13d98f3d40b43f7"
+      "scripts/secret_audit.py": "26a9cf97c8dad36743bdd3ab76350c4b6936ef68b3afe2a322b1826050ffaa51",
+      "scripts/structure_sync.py": "4ab88f2ff5a984513caafd85d4442ba08ccedd262ec3ca8f8ac65fd3755bd33d",
+      "tests/conftest.py#framework": "0d7e3d59d804b3e2f2eb37d28ad29b411d056e93733b04ca7c59579ee1da2a44"
     }
   }
 }
