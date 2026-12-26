@@ -10,7 +10,6 @@ Mod per [Mindustry](https://github.com/anuken/mindustry) (v7+/v160) che introduc
 - [Meccaniche Athanor](docs/ATHANOR_MECHANICS.md): specifica canonica di risorse, filiere T1–T5 e meccaniche industriali.
 - [Mappatura Serpulo](docs/reference/SERPULO_MECHANICS.md): analisi tecnica delle filiere e logiche di Serpulo.
 - [Mappatura Erekir](docs/reference/EREKIR_MECHANICS.md): analisi tecnica di calore, fluidi e logiche di Erekir.
-- [Brainstorming Espansione](docs/brainstorming_expansion.md): registro idee iniziali (in valutazione).
 - [Piani di Implementazione](docs/plans/): specifiche operative delle milestone di sviluppo.
 
 ## Build e Test

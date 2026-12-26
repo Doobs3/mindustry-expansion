@@ -10,6 +10,9 @@ Catalogo verificabile automaticamente: [data/athanor_recipes.json](data/athanor_
 - [2. Minerali Grezzi (Estratti dal Terreno)](#2-minerali-grezzi-estratti-dal-terreno)
   - [2.1 Purezza e Resa dei Giacimenti](#21-purezza-e-resa-dei-giacimenti)
 - [3. Fluidi e Gas (Naturali e di Raffinazione)](#3-fluidi-e-gas-naturali-e-di-raffinazione)
+  - [3.1 Ciclo dell'Acqua e Utilizzo del Sale](#31-ciclo-dellacqua-e-utilizzo-del-sale)
+  - [3.2 Raffinazione Frazionata del Petrolio (T3)](#32-raffinazione-frazionata-del-petrolio-t3)
+  - [3.3 Elettrolisi dell'Acqua Purificata e Gestione Asimmetrica (T3/T4)](#33-elettrolisi-dellacqua-purificata-e-gestione-asimmetrica-t3t4)
 - [4. Prodotti Intermedi e Finali (Solidi Lavorati)](#4-prodotti-intermedi-e-finali-solidi-lavorati)
   - [4.1 Silicio Industriale e Rame (Tier 1 / Tier 2)](#41-silicio-industriale-e-rame-tier-1--tier-2)
   - [4.2 Metalli e Leghe di Trasformazione](#42-metalli-e-leghe-di-trasformazione)
@@ -21,6 +24,9 @@ Catalogo verificabile automaticamente: [data/athanor_recipes.json](data/athanor_
   - [5.3 Meccanica Termica, Cogenerazione e Fluidi Termovettori](#53-meccanica-termica-cogenerazione-e-fluidi-termovettori)
   - [5.4 Rete Elettrica Dinamica, Stabilità e Sezionamento di Settore](#54-rete-elettrica-dinamica-stabilit%C3%A0-e-sezionamento-di-settore)
 - [6. Biomeccanica, Bio-Reattore e Nuove Filiere Biologiche](#6-biomeccanica-bio-reattore-e-nuove-filiere-biologiche)
+  - [6.1 Struttura e Meccanica Operativa (Celle Modulari Aggregate)](#61-struttura-e-meccanica-operativa-celle-modulari-aggregate)
+  - [6.2 Le Tre Specializzazioni Industriali](#62-le-tre-specializzazioni-industriali)
+  - [6.3 Piattaforma di Bio-Coltura Marina Galleggiante (Offshore Bio-Farm)](#63-piattaforma-di-bio-coltura-marina-galleggiante-offshore-bio-farm)
 - [7. Materiali Avanzati ed Endgame (Tier 5)](#7-materiali-avanzati-ed-endgame-tier-5)
 - [8. Meccaniche di Rete, Sottoprodotti e Gestione Scarti](#8-meccaniche-di-rete-sottoprodotti-e-gestione-scarti)
 - [9. Registro delle Idee e Punti Aperti (Open Points)](#9-registro-delle-idee-e-punti-aperti-open-points)
@@ -34,10 +40,10 @@ Catalogo verificabile automaticamente: [data/athanor_recipes.json](data/athanor_
 In conformità con la [Decisione 0002](DECISIONS.md#0002--terzo-pianeta-autonomo-su-mappa-sferica-3d-con-focus-automazione-industriale), il pianeta Athanor (mod Quintessence) adotta il focus sul "pure factory building" e sull'automazione avanzata, preservando e integrando le risorse storiche di [Serpulo](reference/SERPULO_MECHANICS.md) ed [Erekir](reference/EREKIR_MECHANICS.md):
 1. **Accoppiamento Continuo Solidi + Fluidi/Gas**: Nessuna industria pesante opera a compartimenti stagni. I minerali grezzi richiedono solventi o calovettori; i processi termici rilasciano gas e vapori.
 2. **Conservazione di Massa e Gestione dei Sottoprodotti**: Ogni processo di trasformazione genera una resa principale e una frazione di scarto (ganga sterile, fanghi, gas di coda o calore residuo) da riciclare o smaltire.
-3. **Dualità nei Percorsi di Raffinazione (Dry vs Wet)**:
+3. **Dualità Selettiva nei Percorsi di Raffinazione (Dry vs Wet)** *(applicata ai minerali strategici, oggi Bauxite/Alluminio)*:
    - *Percorso Meccanico/Termico a Secco*: Avvio rapido, ingombro ridotto, resa base (1:1).
-   - *Percorso Idrometallurgico / Lisciviazione a Umido*: Richiede reagenti chimici e gestione fanghi, ma raddoppia l'efficienza estrattiva (2x-3x).
-4. **Progressione Rigorosa a 5 Tier (T1–T5)**: Risorse, fluidi e intermedi sono distribuiti su 5 livelli di progressione. I materiali di ciascun Tier costituiscono direttamente i requisiti di costo e rifornimento per le fabbriche di unità del rispettivo livello (Unità T1 da materiali T1, fino alle Unità T5 da materiali T5).
+   - *Percorso Idrometallurgico / Lisciviazione a Umido*: Richiede reagenti chimici e gestione scarti, ma raddoppia l'efficienza estrattiva (2x-3x).
+4. **Progressione Rigorosa a 5 Tier (T1–T5)**: Risorse, fluidi e intermedi sono distribuiti su 5 livelli di progressione. I materiali di ciascun Tier costituiscono direttamente i requisiti di costo e rifornimento per le fabbriche di unità del rispettivo livello (Unità T1 da materiali T1, fino alle Unità T5 da materiali T5). *Stato MVP*: Athanor punta inizialmente a un **mondo sandbox** (`waves = false`) per testare l'intera tecnologia T1–T5; la campagna **mista** (settori industriali T1–T2, combattimento T3–T5) è rimandata alla fase finale (vedi [ROADMAP.md](ROADMAP.md)).
 
 ### 1.1 Convenzione Grafica dei Diagrammi di Filiera (Legenda)
 
@@ -63,6 +69,7 @@ Tutti i diagrammi Mermaid adottano una notazione semantica standardizzata per fo
 | **Minerale di Rame (Copper Ore)** | T1 | *Serpulo* | Vena pura; fuso produce unicamente Rame (resa 100%). |
 | **Sabbia (Sand)** | T1 | *Serpulo/Erekir* | Silicati granulari; base per Vetro T2 e Silicio Industriale T2. |
 | **Carbone (Coal)** | T1 | *Serpulo* | Combustibile per fornaci base T1 e caldaie; reagente carbonioso per leghe. |
+| **Sale Minerale (Salgemma)** | T2 | *Nuovo (saline)* | Estraibile con `Pneumatic Drill` da giacimenti rari su `salt-flat`, oppure prodotto dal `Dissalatore` (obbligatorio nei settori privi di saline e per l'`Acqua Purificata`). |
 | **Bauxite** | T3 | *Nuovo* | Minerale di alluminio; lavorabile a elettrolisi diretta T3 o con acido T4. |
 | **Piombo (Lead)** | T3 | *Serpulo* | Posticipato a T3: batterie/accumulatori avanzati, schermature, vetri tecnici. |
 | **Minerale di Titanio (Titanium Ore)** | T4 | *Serpulo* | Vena pura (richiede trivelle pesanti T4); raffinazione chimico-termica obbligatoria. |
@@ -83,14 +90,19 @@ Questo valore agisce direttamente come moltiplicatore della velocità di estrazi
 | **Acqua Purificata** | T2 | Liquido raffinato | Da Dissalatore T2; caldaie ad alta efficienza (vapore puro), chimica e wafer silicio. |
 | **Vapore di Processo (`steam`)** | T2 | Gas di cogenerazione | Generato dai forni T2 raffreddati ad Acqua Purificata; alimenta le Turbine Cogenerative. |
 | **Vapore Esausto (`exhaust-steam`)** | T2 | Gas esausto | Emesso dalla Turbina Cogenerativa verso la Torre di Raffreddamento (ricircolo 70% Acqua Purificata). |
+| **Nutrienti Biologici (`bio-nutrients`)** | T2 | Liquido biologico | Da `Miscelatore Nutrienti (T2)` (`Acqua Purificata + Carbone [o Biomassa Algale T3] + Sale Minerale`); alimenta le Bio-Celle terrestri (`Bioplastica`, `Bio-Gassificazione`). |
 | **Petrolio Grezzo (Crude Oil)** | T3 | Liquido naturale | Idrocarburo base; la resa delle frazioni dipende dall'indice di pesantezza del giacimento. |
 | **Gas di Petrolio / GPL** | T3 | Gas raffinato | Frazione leggera; turbine a gas per picchi di potenza, solventi chimici. Alto rischio deflagrazione. |
 | **Combustibile Liquido / Nafta** | T3 | Liquido raffinato | Frazione media; generatori termici e base per sintesi di plastiche/resine. |
 | **Bitume / Catrame** | T3 | Fluido viscoso | Frazione pesante; combustibile denso anti-blocco o asfalti ad alta velocità per unità. |
 | **Idrogeno (Hydrogen)** | T3/T4 | Gas puro | Elettrolisi Acqua Purificata; carburante pulito ad alta resa o riducente per metalli ultrapuri. |
 | **Ozono (Ozone)** | T3/T4 | Gas comburente | Elettrolisi Acqua Purificata; comburente/ossidante reattivo; sfiato con valvola di sicurezza. |
+| **Soda Caustica (NaOH aq.)** | T3 | Liquido chimico | Da Cella Cloro-Soda (`Sale Minerale + Acqua Purificata`); neutralizzazione scorie chimiche T4 e bonifica Hazmat ad alta efficienza (3–4x). |
+| **Gas Cloro (`chlorine`)** | T3 | Gas chimico | Da Cella Cloro-Soda (`Sale Minerale + Acqua Purificata`); reagente per sintesi `Acido (T4)` e purificazione `Titanio (T4)`. |
 | **Acido** | T4 | Liquido chimico | Da Cloro + Idrogeno; reagente per estrazione alluminio ad alta resa e purificazione titanio. |
-| **Criofluid (Cryofluid)** | T4 | Liquido refrigerante | Da Acqua Purificata T2 + Titanio T4; termovettore per calore estremo (fissione/carburo) e armamenti. |
+| **Acidi Esausti (`acid-waste`)** | T4 | Liquido di scarto | Refluo prodotto dai processi ad `Acido (T4)` (lisciviazione bauxite, purificazione titanio e wafer di silicio); rigenerabile in `Acqua Purificata (80%)` via `Cella a Bio-Filtrazione (T4)`. |
+| **Criofluid (Cryofluid)** | T4 | Liquido refrigerante | Da Acqua Purificata T2 + Titanio T4; termovettore per calore estremo (fissione/carburo/fusione) e armamenti. |
+| **Criofluid Esausto (`hot-cryofluid`)** | T4 | Liquido termico esausto | Ritorno caldo da reattori e forni pesanti a circuito chiuso; rigenerato in `Criofluid` tramite `Radiatore / Chiller (T4)`. |
 
 ### 3.1 Ciclo dell'Acqua e Utilizzo del Sale
 - **Acqua Salata / Salamoia (Brine) (T1)**: Estratta da falde o bacini superficiali; alimenta direttamente le caldaie primitive a vapore (con efficienza ridotta per incrostazioni saline) e i circuiti di raffreddamento base.
@@ -99,7 +111,7 @@ Questo valore agisce direttamente come moltiplicatore della velocità di estrazi
 - **Sale Minerale (T2)**:
   - Elettrolita per accumulatori a ioni di sodio (stoccaggio energetico T2).
   - Fondente metallurgico per abbassare la temperatura delle fornaci.
-  - Elettrolisi cloro-soda $\rightarrow$ Cloro per polimeri sintetici T3.
+  - Elettrolisi cloro-soda (`Sale Minerale + Acqua Purificata`) → `Gas Cloro (T3)` (sintesi `Acido T4` e purificazione `Titanio T4`) + `Soda Caustica (T3)` liquida (neutralizzazione scorie e bonifica Hazmat).
 
 ```mermaid
 flowchart LR
@@ -117,7 +129,7 @@ Torre di distillazione frazionata a stadi con 3 frazioni in uscita per densità:
 3. **Frazione Pesante — Bitume / Catrame (Viscoso)**:
    - Liquido ad alta densità; impiegabile come combustibile denso a bassa resa (bruciatore/scarico di sicurezza anti-blocco) o per pavimentazioni industriali ad alta velocità per unità terrestri.
    - *Raffinazione avanzata (Cracking)*: Sbloccabile a T4 per spezzare termicamente la frazione pesante in nafta e gas leggeri.
-- **Meccanica del Giacimento — Indice di Pesantezza**: Il rapporto percentuale di resa tra GPL, Nafta e Bitume non è fisso: dipende dalla profondità e dal bioma del giacimento di estrazione (petrolio leggero vs petrolio bituminoso).
+- **Meccanica del Giacimento — Indice di Pesantezza**: Il rapporto percentuale di resa tra GPL, Nafta e Bitume non è fisso: usa un unico liquido `crude-oil`, con resa determinata dal **settore/bioma** in cui è costruita la Torre di Distillazione (petrolio leggero vs petrolio bituminoso). *(Differenziazione per singolo terreno/profondità con grezzi distinti salvata come idea futura in [Sezione 9.1](#91-punti-aperti-di-design-e-meccaniche).)*
 
 ```mermaid
 flowchart LR
@@ -129,8 +141,8 @@ flowchart LR
 
 ### 3.3 Elettrolisi dell'Acqua Purificata e Gestione Asimmetrica (T3/T4)
 Separazione elettrochimica ad alta potenza: `Acqua Purificata + Alta Potenza Elettrica -> Idrogeno (H2) + Ozono (O3)`.
-- **Idrogeno ($H_2$)**: Gas leggero ad altissima resa energetica. Il giocatore sceglie liberamente la destinazione d'uso: carburante per turbine/generatori puliti ad alta efficienza oppure reagente di riduzione metallurgica per ottenere metalli ultrapuri (Titanio raffinato senza residui di carbonio, reattori endgame T5).
-- **Ozono ($O_3$)**: Gas ossidante/comburente ad alta aggressività, impiegato per intensificare la combustione nei forni ad alta temperatura o nella neutralizzazione di scarti industriali.
+- **Idrogeno (H₂)**: Gas leggero ad altissima resa energetica. Il giocatore sceglie liberamente la destinazione d'uso: carburante per turbine/generatori puliti ad alta efficienza oppure reagente di riduzione metallurgica per ottenere metalli ultrapuri (Titanio raffinato senza residui di carbonio, reattori endgame T5).
+- **Ozono (O₃)**: Gas ossidante/comburente ad alta aggressività, impiegato per intensificare la combustione nei forni ad alta temperatura o nella neutralizzazione di scarti industriali.
 - **Uscite Bifase Obbligatorie & Valvola di Sfogo**: L'elettrolizzatore ha due uscite fisse non commutabili. Per evitare il blocco simmetrico quando il consumo di un gas supera l'altro, il giocatore dispone della **Valvola di Sfiato / Torcia di Sfogo (Vent)** come blocco strutturale base per evacuare l'eccesso non accumulabile.
 
 ```mermaid
@@ -143,8 +155,8 @@ flowchart TD
     end
 
     subgraph Chimica["Sintesi Acido (T4)"]
-        Salt["Sale Minerale (T2)"] --> ClCell[["Cella Cloro-Soda (T3)"]]
-        ClCell --> Chlorine[("Gas Cloro (T3)")] & Soda["Soda Caustica (T3)"]
+        Salt["Sale Minerale (T2)"] & PurWater --> ClCell[["Cella Cloro-Soda (T3)"]]
+        ClCell --> Chlorine[("Gas Cloro (T3)")] & Soda[("Soda Caustica (T3)")]
         Chlorine & H2 --> AcidReactor[["Reattore di Sintesi (T4)"]]
         AcidReactor --> Acid[("Acido (T4)")]
     end
@@ -166,10 +178,12 @@ flowchart TD
 | **Acciaio Temprato** | T3 | Superlega strutturale | Filiera a cascata (Acciaio + Grafite); macchinari T3 e armature pesanti. |
 | **Alluminio** | T3 | Metallo leggero | Elettrolisi da Bauxite T3 o attacco con Acido T4; strutture aeree veloci, dissipatori avanzati. |
 | **Bioplastica** | T3 | Polimero sintetico | Da Cella a Bioplastiche (Nutrienti + Nafta); isolante dielettrico, cablaggi avanzati e chassis leggeri. |
+| **Biomassa Algale Concentrata (`algal-biomass`)** | T3 | Combustibile organico | Da Piattaforma Bio-Coltura Marina; sostituisce il Carbone **solo** nei generatori termici e nelle Bio-Celle terrestri (non in Grafite, Acciaio o Silicio). |
 | **Titanio** | T4 | Metallo chimico-termico | Minerale + Acido/Cloro + Idrogeno; condotte anticorrosione, criogenia e scafi T4. |
 | **Carburo (Carbide)** | T4 | Superlega indurente | Titanio + Grafite ad alto calore; teste trivelle pesanti ad alta penetrazione, corazze balistiche e munizioni cinetiche. |
 | **Wafer di Silicio** | T4 | Microelettronica | Silicio Industriale T2 + Acido T4 in Camera Bianca; componente per radar, ottiche di puntamento e Avionica T4. |
 | **Barre di Combustibile Fissile** | T4 | Combustibile nucleare | Minerale di Uranio arricchito con Acido T4 in centrifuga; alimenta centrali nucleari e armamenti pesanti. |
+| **Scorie Chimiche (`chemical-slag`)** | T4 | Sottoprodotto critico | Da Vasca Lisciviazione Bauxite T4; **Non-Core**; da trattare localmente con `Soda Caustica` (Neutralizzazione) o `Bio-Reattore Filtro`. |
 | **Scorie Radioattive Esauste** | T4 | Sottoprodotto critico | Rilasciate da reattori a fissione; non stoccabili nel Core; richiedono vasche a flusso costante o riciclo. |
 | **Uranio Impoverito** | T4 | Metallo balistico | Da ritrattamento chimico scorie con Acido; proiettili penetranti e corazze cinetiche pesanti. |
 | **Lega di Sopratensione (Surge Alloy)** | T5 | Superlega elettromagnetica | Rame T1 + Silicio T2 + Piombo T3 + Titanio T4; superconduzione e reti ultra-energetiche T5. |
@@ -191,9 +205,8 @@ flowchart LR
 ### 4.2 Metalli e Leghe di Trasformazione
 
 #### Filiera Ferro e Cascata dell'Acciaio (Tier 1 – Tier 3)
-- **Ferro**: 
-  - *Fornace a Combustione (Tier 1)*: Minerale di Ferro + Carbone come combustibile termico.
-  - *Fornace ad Arco (Tier 2)*: Minerale di Ferro + Energia Elettrica (nessun consumo di combustibile solido).
+- **Ferro**:
+  - *Fornace a Combustione (Tier 1)*: Minerale di Ferro + Carbone come combustibile termico. *(Eventuale evoluzione elettrica senza combustibile solido rimandata in [Sezione 9.1](#91-punti-aperti-di-design-e-meccaniche).)*
 - **Acciaio a Due Livelli**:
   - *Acciaio (Tier 2)*: Ferro + Carbone in fonderia (solido + solido); richiesto per nastri corazzati, tubazioni resistenti e macchinari T2.
   - *Acciaio Temprato (Tier 3)*: Filiera a cascata (**Acciaio + Grafite**) in fornace avanzata; mantiene attiva l'infrastruttura T2 senza renderla obsoleta.
@@ -212,19 +225,19 @@ flowchart TD
 
 #### Doppia Via della Bauxite e Alluminio (Tier 3 – Tier 4)
 - **Alluminio (Progressione a Due Stadi da Bauxite)**:
-  - *Stadio Tier 3 (Elettrolisi Diretta a Secco)*: `Bauxite + Alta Potenza Elettrica` $\rightarrow$ Alluminio (resa base 1:1, pulito ma energivoro).
-  - *Stadio Tier 4 (Idrometallurgia con Acido)*: `Bauxite + Acido` $\rightarrow$ Alluminio (resa 2.5x-3x, basso consumo energetico) + **Scorie Chimiche**.
-- **Doppia Via di Trattamento Scorie Chimiche**:
-  1. *Via Elettrochimica (Soda Caustica)*: `Scorie Chimiche + Soda` (da cella cloro-soda) $\rightarrow$ fanghi neutralizzati e fumi inerti.
-  2. *Via Biologica (Bio-Reattore)*: Vasche di bio-filtrazione batterica per digestione dello scarto senza consumo di reagenti sintetici.
+  - *Stadio Tier 3 (Elettrolisi Diretta a Secco)*: `Bauxite + Alta Potenza Elettrica` → Alluminio (resa base 1:1, pulito ma energivoro).
+  - *Stadio Tier 4 (Idrometallurgia con Acido)*: `Bauxite + Acido` → Alluminio (resa 2.5x-3x, basso consumo energetico) + **Scorie Chimiche**.
+- **Doppia Via di Trattamento Scorie Chimiche** *(smaltimento inerte diretto, nessun fango residuo da gestire)*:
+  1. *Via Elettrochimica (Soda Caustica)*: `Scorie Chimiche + Soda Caustica` (da cella cloro-soda) → neutralizzazione completa in posto.
+  2. *Via Biologica (Bio-Reattore)*: Vasche di bio-filtrazione batterica per digestione completa dello scarto senza consumo di reagenti sintetici.
 
 ```mermaid
 flowchart LR
     Bauxite[/"Bauxite (T3)"/] -->|Elettrolisi Diretta 1:1| DryAlCell[["Cella Elettrolitica (T3)"]] --> AlT3["Alluminio (T3)"]
     Bauxite & Acid[("Acido (T4)")] --> Leaching[["Vasca Lisciviazione (T4)"]] --> AlT4["Alluminio (T4)"]
     Leaching -.-> ChemSlag(["Scorie Chimiche (T4)"])
-    ChemSlag & Soda["Soda Caustica (T3)"] --> NeutTank[["Neutralizzazione (T4)"]] --> Inerts(["Fanghi Neutralizzati (T4)"])
-    ChemSlag --> BioFilter[["Bio-Reattore Filtro (T4)"]] --> BioSludge(["Fanghi Digestati (T4)"])
+    ChemSlag & Soda[("Soda Caustica (T3)")] --> NeutTank[["Neutralizzazione (T4)"]]
+    ChemSlag --> BioFilter[["Bio-Reattore Filtro (T4)"]]
 ```
 
 #### Filiera Titanio e Superlega Carburo (Tier 4)
@@ -251,13 +264,14 @@ A partire dal Tier 4, l'industria adotta un terzo standard logistico indipendent
   1. *Officina Meccanica Pesante*: lavora leghe strutturali e telai (Acciaio Temprato, Titanio, Carburo, Alluminio).
   2. *Camera Bianca Elettro-Ottica*: lavora semiconduttori, matrici fluide e superconduttori (Wafer di Silicio, Bioplastica, Rame, Criofluid, Surge Alloy).
   3. *Fonderia d'Armamenti (Ordnance Yard)*: integra chimica, metallurgia pesante e carichi balistici/energetici.
+- **Implementazione tecnica (verificata su Mindustry v160)**: riusa `PayloadConveyor` con `size = 2` (macromoduli modellati come `BuildPayload` di `Block` `size = 2` non piazzabili a terra) + `PayloadRouter` `size = 2` custom; ciascuna Baia `4x4` usa un selettore di ricetta configurabile in UI (con 1 ingresso payload `2x2` per la cascata `T4 → T5`).
 
 | Macromodulo (2x2) | Tier | Impianto Produttore (4x4) | Input Richiesti | Impiego Industriale / Strutturale | Impiego Bellico / Unità (Componibilità) |
 |---|---|---|---|---|---|
 | **Telaio Meccanico Pesante** | **T4** | Officina Meccanica | Acciaio Temprato + Carburo + Titanio | Sili stoccaggio 4x4, presse idrauliche | Scheletro portante per veicoli terrestri pesanti ed esoscheletri T4 |
 | **Modulo Propulsione Vettorizzata** | **T4** | Officina Meccanica | Titanio + Alluminio + Idrogeno (fluido) | Hangar droni cargo, piattaforme logistiche | Propulsione droni cargo (T4) e scafi aerei/navali rapidi |
 | **Modulo Avionica e Guida** | **T4** | Camera Bianca | Wafer di Silicio + Bioplastica + Rame | Radar a lungo raggio, controllo droni, antenne | Testate a guida autonoma e sistemi di puntamento unità |
-| **Modulo Torretta Cinetica / Balistica** | **T4** | Fonderia Armamenti | Acciaio Temprato + Alluminio + Munizioni Uranio/Grafite | Torrette balistiche a terra | Sottosistema arma: Cannone automatico pesante / Autocannon T4 |
+| **Modulo Torretta Cinetica / Balistica** | **T4** | Fonderia Armamenti | Acciaio Temprato + Alluminio + Uranio Impoverito + Grafite | Torrette balistiche a terra | Sottosistema arma: Cannone automatico pesante / Autocannon T4 |
 | **Modulo Lanciatore a Saturazione** | **T4** | Fonderia Armamenti | Alluminio + Bioplastica + Combustibile/GPL | Batterie lanciamissili fisse di settore | Sottosistema arma: Pod missilistico guidato (sciami T4) |
 | **Bobina Superconduttrice** | **T5** | Camera Bianca | **1x Modulo Avionica (T4)** + Surge Alloy + Piombo + Criofluid | **Innesco (Priming) Reattore a Fusione T5**; accumulatori | Generatore Scudi di Forza T5 / Acceleratore Railgun |
 | **Chassis Colossale a Sospensione** | **T5** | Officina Meccanica | **1x Telaio Pesante (T4)** + Surge Alloy + Carburo | Strutture e piattaforme pesanti | Scheletro base per unità colossali T5 (Titan-class) |
@@ -297,16 +311,18 @@ La logistica aerea punto-punto si sblocca al Tier 4 come alternativa per il tras
 - **Flusso Architetturale a 4 Stadi**:
   1. *Fabbrica Assemblatore Droni (4x4)*: riceve su nastro 2x2 `1x Modulo Avionica + 1x Modulo Propulsore Pesante` e assembla fisicamente il Drone Cargo.
   2. *Base di Lancio Centrale (Hangar 4x4)*: riceve e ospita i droni appena costruiti. Un drone può decollare solo se sul terreno esiste una Base di Ricarica già costruita e associata.
-  3. *Base di Ricarica / Stallo (Dock 2x2)*: vincolo 1:1 (ogni base ospita e gestisce un solo drone). Fornisce l'alimentazione operativa e coordina la rotta del drone.
-  4. *Punti di Carico e Scarico (2x2)*: stazioni a terra con filtro risorsa impostabile dal giocatore (il Punto di Carico riceve risorse dai nastri della miniera/fabbrica; il Punto di Scarico le immette sulla linea ricevente).
+  3. *Base di Ricarica / Stallo (Dock 2x2)*: vincolo 1:1 (ogni base ospita stabilmente un solo drone, a cui ritorna quando inattivo o per ricarica/rifornimento). Fornisce l'alimentazione operativa e coordina il volo del drone. Se il drone viene distrutto, l'`Hangar` ne invia automaticamente uno sostitutivo se disponibile.
+  4. *Punti di Carico e Scarico (2x2)*: stazioni indipendenti a terra con filtro risorsa impostabile dal giocatore (il Punto di Carico riceve risorse dai nastri della miniera/fabbrica; il Punto di Scarico le immette sulla linea ricevente).
+- **Regola di Dispatch**: quando un `Punto di Carico` ha un lotto completo (`40–60` item) e esiste un `Punto di Scarico` compatibile (stesso filtro risorsa) con spazio libero, il primo `Dock` con drone libero e carico parte (`Dock → Load → Unload → Dock`), prenotando in modo atomico sorgente e destinazione per evitare voli duplicati. *(Assegnazione manuale dedicata e priorità di trasporto salvate come idee in [Sezione 9.1](#91-punti-aperti-di-design-e-meccaniche).)*
 - **Doppia Alimentazione Operativa della Base di Ricarica**:
-  - *Modalità Elettrica*: solo energia continua ($\sim$400 kW); ricarica a induzione prima del decollo (turnaround 6–8 s, velocità di volo standard).
-  - *Modalità Chimica*: bassa potenza ($\sim$80 kW) + Idrogeno H2 o Biogas/GPL; rifornimento chimico rapido (turnaround 2–3 s, velocità di volo +40%).
+  - *Modalità Elettrica*: solo energia continua (~400 kW); ricarica a induzione prima del decollo (turnaround 6–8 s, velocità di volo standard).
+  - *Modalità Chimica*: bassa potenza (~80 kW) + Idrogeno H₂ o Biogas/GPL; rifornimento chimico rapido (turnaround 2–3 s, velocità di volo +40%).
 
 ```mermaid
 flowchart LR
     Factory[["Fabbrica Droni (4x4)"]] -->|Drone Costruito| Hangar[["Base di Lancio Centrale (4x4)"]]
     Hangar -.->|Decollo solo con Dock attivo| Dock[["Base di Ricarica (Dock 1:1)"]]
+    Fuel[("H₂ / GPL (opzionale)")] -.->|Modalità Chimica| Dock
     Dock --> Drone(("Drone Cargo (T4)"))
     Drone <-->|Prelievo Lotti 1x1| LoadPt[["Punto di Carico (2x2)"]]
     Drone <-->|Consegna Lotti 1x1| UnloadPt[["Punto di Scarico (2x2)"]]
@@ -322,25 +338,30 @@ L'energia sul terzo pianeta non è un pool passivo: esige bilanciamento in tempo
 
 | Struttura Energetica | Tier | Impronta | Input Ammessi (Combustibili / Termovettori) | Output / Resa | Meccanica Operativa e Tolleranza |
 |---|---|---|---|---|---|
-| **Generatore Termico a Carbone** | T1 | 2x2 | Carbone (T1) / Bitume (T3) + **Salamoia (T1)** o **Acqua Purificata (T2)** | Potenza elettrica continua ($\sim$150 kW) | Erogazione diretta in rete. Vapore disperso all'atmosfera. Flessibile: con Salamoia resa al 55% per depositi; con Acqua Purificata resa 100%. |
-| **Pannello Solare Base** | T1 | 1x1 | Luce solare (passivo) | $\sim$20 kW | Output ridotto privo di consumi; ideale per trivelle e pompe isolate. |
-| **Centrale ad Alta Pressione** | T2 | 3x3 | Carbone (T1) / Nafta (T3) / Idrogeno (T3) + **Esclusivamente Acqua Purificata (T2)** | Potenza elettrica elevata ($\sim$800 kW) | Erogazione diretta in rete; vapore disperso. Rigida: tollera solo Acqua Purificata. Con Salamoia va in stallo per corrosione. |
-| **Turbina Cogenerativa a Vapore** | T2 | 2x2 | **Vapore da Forni/Fonderie industriali** | Potenza di recupero ($\sim$200–350 kW) | Recupero energetico su calore di processo: consuma il vapore prodotto dal raffreddamento dei forni metallurgici. |
+| **Generatore Termico a Carbone** | T1 | 2x2 | Carbone (T1) / Bitume (T3) + **Salamoia (T1)** o **Acqua Purificata (T2)** | Potenza elettrica continua (~150 kW) | Erogazione diretta in rete. Vapore disperso all'atmosfera. Flessibile: con Salamoia resa al 55% per depositi; con Acqua Purificata resa 100%. |
+| **Pannello Solare Base** | T1 | 1x1 | Luce solare (passivo) | ~20 kW | Output ridotto privo di consumi; ideale per trivelle e pompe isolate. |
+| **Centrale ad Alta Pressione** | T2 | 3x3 | Carbone (T1) / Nafta (T3) / Idrogeno (T3) + **Esclusivamente Acqua Purificata (T2)** | Potenza elettrica elevata (~800 kW) | Erogazione diretta in rete; vapore disperso. Rigida: tollera solo Acqua Purificata. Con Salamoia va in stallo per corrosione. |
+| **Turbina Cogenerativa a Vapore** | T2 | 2x2 | **Vapore da Forni/Fonderie industriali** | Potenza di recupero (~200–350 kW) | Recupero energetico su calore di processo: consuma il vapore prodotto dal raffreddamento dei forni metallurgici. |
 | **Torre di Raffreddamento (Condensatore)** | T2 | 2x2 | **Vapore esausto** | Recupero Acqua Purificata (70% ricircolo) | Condensa il vapore per riciclare acqua liquida; essenziale in settori aridi a basso apporto idrico. |
-| **Turbina a Gas di Picco** | T3 | 2x2 | **GPL (T3)** (+ Ozono T3 comburente booster) | Alta potenza impulsiva ($\sim$1200 kW) | Avvio rapidissimo (1–2s) per picchi di consumo; alto rischio incendio se danneggiata. |
-| **Generatore Termico a Nafta** | T3 | 3x3 | **Nafta (T3)** / Combustibile liquido | Potenza base continua ($\sim$900 kW) | Generazione continua a basso ingombro logistico integrata nelle raffinerie. |
-| **Centrale Nucleare a Fissione** | T4 | 4x4 | **Barre Combustibile Fissile (T4)** + **Criofluid Freddo (T4)** (circuito chiuso) | Potenza massiva ($\sim$4–6 MW) | Genera Scorie Radioattive (Non-Core); esige Criofluid a circuito chiuso. Rischio meltdown senza flusso. |
-| **Reattore a Fusione Magnetica** | T5 | 5x5 | Innesco: **2x Bobine Superconduttrici (T5)** (nastro 2x2); Esercizio: **Idrogeno puro (T3)** + **Criofluid Freddo (T4)** | Potenza estrema ($\sim$15–25 MW) | Confinamento magnetico; richiede innesco con bobine 2x2. Rischio Quench termomagnetico con rottura bobine se cessa il Criofluid. |
+| **Turbina a Gas di Picco** | T3 | 2x2 | **GPL (T3)** (+ Ozono T3 comburente booster) | Alta potenza impulsiva (~1200 kW) | Avvio rapidissimo (1–2s) per picchi di consumo; alto rischio incendio se danneggiata. |
+| **Generatore Termico a Nafta** | T3 | 3x3 | **Nafta (T3)** / Combustibile liquido | Potenza base continua (~900 kW) | Generazione continua a basso ingombro logistico integrata nelle raffinerie. |
+| **Centrale Nucleare a Fissione** | T4 | 4x4 | **Barre Combustibile Fissile (T4)** + **Criofluid Freddo (T4)** (circuito chiuso) | Potenza massiva (~4–6 MW) | Genera Scorie Radioattive (Non-Core); esige Criofluid a circuito chiuso. Rischio meltdown senza flusso. |
+| **Reattore a Fusione Magnetica** | T5 | 5x5 | Innesco: **2x Bobine Superconduttrici (T5)** (nastro 2x2); Esercizio: **Idrogeno puro (T3)** + **Criofluid Freddo (T4)** | Potenza estrema (~15–25 MW) | Confinamento magnetico; richiede innesco con bobine 2x2. Rischio Quench termomagnetico con rottura bobine se cessa il Criofluid. |
 | **Accumulatore a Ioni di Sodio** | T2 | 1x1 | Energia elettrica di rete | Buffer chimico 1.5 MJ | Accumulo modulare T2 realizzato con Sale Minerale T2 + Ferro T1. |
 | **Volano d'Inerzia (Flywheel)** | T2 | 2x2 | Energia cinetica rotante | Stabilizzazione dinamica (5–10s) | Assorbe transitori e gradini di carico proteggendo la frequenza di rete. |
 | **Dissipatore di Carico (Dump Load)** | T2 | 2x2 | Eccesso di potenza elettrica non richiesta | Calore termico disperso | Evacua sovratensioni evitando surriscaldamento o scatto dei nodi. |
 | **Sezionatore di Rete (Breaker)** | T2 | 1x1 | Soglie di frequenza/tensione impostabili | Sgancio selettivo di linea | Separa le utenze secondarie in sotto-generazione per salvare il ciclo termico vitale (black-start). |
 
+*Ordini di grandezza provvisori dei consumi T3–T5* (valori di dettaglio in [athanor_recipes.json](data/athanor_recipes.json), da tarare nei piani M3–M5):
+- **T3 energivori**: `Elettrolisi Acqua` ~450 kW, `Bauxite a Secco` ~600 kW, `Cella Cloro-Soda` ~350 kW, `Distillazione / Bio-Celle` ~120–200 kW.
+- **T4 pesanti**: `Baie 4x4` ~1.0–1.5 MW, `Centrifuga Uranio` ~1.2 MW, `Sinterizzazione Carburo` ~800 kW, `Assemblatori T4` ~1.5 MW.
+- **T5 endgame**: `Fonderia Surge Alloy` ~3.5 MW, `Baie 4x4 (modalità T5)` ~3–4 MW, `Assemblatore T5` ~5 MW.
+
 ### 5.2 Dettaglio Operativo dei Cicli di Generazione
 
 #### Generazione Termica Diretta e Flessibilità Idrica (Tier 1 vs Tier 2)
 - **Generatore Termico a Carbone (T1)**: Progettato per l'avvio rapido e flessibile. Brucia combustibile solido (Carbone o Bitume) e consuma acqua erogando direttamente energia elettrica alla rete. Il vapore viene disperso automaticamente all'atmosfera. Accetta sia Salamoia grezza T1 (resa dimezzata al 55% per depositi salini) sia Acqua Purificata T2 (resa 100%).
-- **Centrale ad Alta Pressione (T2)**: Brucia combustibili a più alta densità (Carbone, Nafta o Idrogeno) con immissione di sola Acqua Purificata (T2) per erogare potenze elevate continue ($\sim$800 kW). La Salamoia è categoricamente esclusa per evitare la corrosione rapida delle caldaie.
+- **Centrale ad Alta Pressione (T2)**: Brucia combustibili a più alta densità (Carbone, Nafta o Idrogeno) con immissione di sola Acqua Purificata (T2) per erogare potenze elevate continue (~800 kW). La Salamoia è categoricamente esclusa per evitare la corrosione rapida delle caldaie.
 - **Cogenerazione da Forni e Fonderie**: I forni metallurgici pesanti (fonderie ad arco, forni d'acciaio, sinterizzazione) raffreddati con Acqua Purificata generano **Vapore** in condotta; convogliato a Turbine Cogenerative dedicate, restituisce alla rete il 15–25% dell'energia assorbita per la fusione.
 
 #### Ciclo a Idrocarburi (Tier 3)
@@ -348,9 +369,9 @@ L'energia sul terzo pianeta non è un pool passivo: esige bilanciamento in tempo
 - **Generatori a Nafta**: Consumano la frazione media liquida per garantire potenza di base continua senza richiedere circuiti a vapore.
 
 #### Ciclo Nucleare e Fusione (Tier 4 / Tier 5)
-- **Centrale a Fissione (T4)**: Consuma Barre di Combustibile Fissile T4 generando direttamente potenza massiva ($\sim$4–6 MW). Rilascia Scorie Radioattive che devono essere estratte per scongiurare il surriscaldamento. Richiede Criofluid continuo a circuito chiuso.
+- **Centrale a Fissione (T4)**: Consuma Barre di Combustibile Fissile T4 generando direttamente potenza massiva (~4–6 MW). Rilascia Scorie Radioattive che devono essere estratte per scongiurare il surriscaldamento. Richiede Criofluid continuo a circuito chiuso.
 - **Reattore a Fusione (T5)**: Generazione ad altissima densità alimentata da Idrogeno puro compresso.
-  - *Innesco a Bobine 2x2 (Priming)*: Una volta piazzata la struttura sul terreno, il reattore rimane inerte finché non riceve fisicamente su nastro pesante 2x2 le **Bobine Superconduttrici (T5)** necessarie al confinamento toroidale (2x o 4x bobine).
+  - *Innesco a Bobine 2x2 (Priming)*: Una volta piazzata la struttura sul terreno, il reattore rimane inerte finché non riceve fisicamente su nastro pesante 2x2 le **2x Bobine Superconduttrici (T5)** necessarie al confinamento toroidale.
   - *Quench Termomagnetico*: I magneti toroidali richiedono Criofluid Freddo continuo a circuito chiuso. Se il flusso criogenico si interrompe (per blackout o rottura tubazioni), l'innalzamento termico causa l'istantanea perdita di superconduttività (**quench**): il campo magnetico decade, la resistenza ohmica impenna provocando lo scatto immediato dei sezionatori di rete e la sovratemperatura distrugge le bobine interne, imponendo un nuovo ciclo di trasporto macromoduli 2x2 per ripristinare l'impianto.
 
 ```mermaid
@@ -371,7 +392,7 @@ flowchart TD
         Pool -.->|Se Flusso = 0| Meltdown(["Ebollizione / Radiazioni (T4)"])
         Waste -->|Ritrattamento Chimico| Reprocessor[["Impianto Riciclo (T4)"]]
         Acid -.-> Reprocessor
-        Reprocessor --> RecycledFuel["Fissile Secondario (T4)"] --> FuelRods
+        Reprocessor -->|Combustibile Riciclato| FuelRods
         Reprocessor --> Depleted["Uranio Impoverito (T4)"] --> Munitions["Proiettili Balistici (T4)"]
     end
 ```
@@ -437,25 +458,26 @@ stateDiagram-v2
 La biomeccanica sul terzo pianeta introduce la biochimica industriale tramite complessi modulari a celle biologiche aggregate ed espandibili:
 
 ### 6.1 Struttura e Meccanica Operativa (Celle Modulari Aggregate)
-- **Moduli Base di Coltura (2x2)**: Al posto di un unico edificio massiccio rigido, le vasche si espandono affiancando moduli biologici 2x2. I blocchi a contatto si fondono logicamente formando una singola macro-cella che condivide buffer interno, nutrienti e inerzia termico-biologica.
-- **Regola di Specializzazione Esclusiva**: Ogni macro-complesso di vasche viene dedicato a **una singola filiera specializzata**. È vietato mescolare processi o ricette diverse all'interno dello stesso bacino biologico.
+- **Moduli Base di Coltura (2x2)**: Al posto di un unico edificio massiccio rigido, le vasche si espandono affiancando moduli biologici 2x2. I blocchi a contatto si fondono logicamente formando una singola macro-cella che condivide buffer interno, nutrienti e inerzia termico-biologica, con un **bonus di efficienza di `+5%` per cella aggregata aggiuntiva** (cap provvisorio `+25%` a 6 celle, da tarare in `Balance.java`).
+- **Regola di Specializzazione Esclusiva e Fusione Automatica**: Ogni macro-complesso di vasche viene dedicato a **una singola filiera specializzata**. Una nuova cella non ancora configurata costruita accanto a una macro-cella già specializzata **si fonde immediatamente adottandone la specializzazione**; due macro-celle già specializzate diversamente non si fondono tra loro (restano bacini separati; se una nuova cella tocca due bacini diversi, resta non configurata finché il giocatore non sceglie la specializzazione).
 - **Comportamento a Coltura Viva**:
-  - *Regime nominale*: consuma nutrienti biologici base (**Acqua Purificata T2 + Carbone T1 + Sale Minerale T2**) operando al 100% di resa.
+  - *Regime nominale*: consuma il fluido **Nutrienti Biologici (T2)** (prodotto dal `Miscelatore Nutrienti 2x2` da **Acqua Purificata T2 + Carbone T1 [o Biomassa Algale T3] + Sale Minerale T2**) operando al 100% di resa.
   - *Stasi a buffer saturo*: se l'output a valle è pieno, la coltura entra in stasi (consumo vitale ridotto al 10%) per non deperire.
-  - *Deperimento a secco*: la mancanza prolungata di nutrienti fa collassare la colonia batterica, imponendo un ciclo di riavvio a shock energetico.
+  - *Deperimento a secco e riavvio a shock*: dopo **~30 s** continui senza `Nutrienti Biologici`, la colonia collassa in stato dormiente/inattivo (resa `0%`); al ritorno dei nutrienti esegue un **riavvio a shock elettrico** (`2x` consumo nominale per **~5 s**).
 
 ### 6.2 Le Tre Specializzazioni Industriali
 
 | Specializzazione | Tier | Input Primari | Output Primario | Sottoprodotto / Scarto | Ruolo nel Gameplay |
 |---|---|---|---|---|---|
 | **Cella a Bioplastiche** | T3 | Nutrienti T2 + **Nafta (T3)** | **Bioplastica (T3)** (solido) | Nessuno | Isolante e dielettrico per circuiti stampati avanzati T3/T4, cavi di potenza e gusci leggeri per droni. |
-| **Cella a Bio-Filtrazione & Bonifica** | T2/T3 | Acidi esausti + Acque reflue di processo | **Acqua Purificata (T2)** (riciclo 80%) | Nessuno | Bonifica chimica a circuito chiuso: neutralizza gli scarti acidi e rigenera l'acqua purificata, evitando sversamenti d'emergenza. |
-| **Cella a Bio-Gassificazione (Biometano)** | T3 | Nutrienti T2 + **Bitume / Catrame (T3)** | **Gas / Biogas (GPL T3)** (gas in condotta) | **Acqua (T1)** | Valorizzazione biologica della frazione pesante del petrolio: converte il bitume viscoso in gas combustibile per turbine e forni, con rilascio di acqua secondaria. |
+| **Cella a Bio-Filtrazione & Bonifica** | T4 | Acidi esausti (T4) | **Acqua Purificata (T2)** (riciclo 80%) | Nessuno | Specializzazione T4 ad alta efficienza: bonifica chimica a circuito chiuso degli acidi esausti (lisciviazione bauxite, titanio, wafer), rigenerando acqua purificata senza sversamenti d'emergenza. |
+| **Cella a Bio-Gassificazione (Biometano)** | T3 | Nutrienti T2 + **Bitume / Catrame (T3)** | **Gas / Biogas (GPL T3)** (gas in condotta) | **Salamoia (T1)** | Valorizzazione biologica della frazione pesante del petrolio: converte il bitume viscoso in gas combustibile per turbine e forni, con rilascio di salamoia recuperabile nel ciclo idrico. |
 
 ```mermaid
 flowchart TD
     subgraph Nutrienti["Alimentazione Vitale Base"]
-        PurWater[("Acqua Purificata (T2)")] & Coal["Carbone (T1)"] & Salt["Sale Minerale (T2)"] --> BioFeed["Nutrienti Biologici (T2)"]
+        PurWater[("Acqua Purificata (T2)")] & Coal["Carbone (T1)"] & Salt["Sale Minerale (T2)"] --> NutrientMixer[["Miscelatore Nutrienti (T2)"]]
+        NutrientMixer --> BioFeed[("Nutrienti Biologici (T2)")]
     end
 
     subgraph Spec1["1. Cella Bioplastiche (T3)"]
@@ -463,27 +485,27 @@ flowchart TD
         BioPlasticsCell --> Bioplastic["Bioplastica (T3)"]
     end
 
-    subgraph Spec2["2. Cella Bio-Filtrazione (T2/T3)"]
-        AcidWaste[("Acidi Esausti (T4)")] --> BioFilterCell[["Macro-Cella Bio-Filtro (T2/T3)"]]
+    subgraph Spec2["2. Cella Bio-Filtrazione (T4)"]
+        AcidWaste[("Acidi Esausti (T4)")] --> BioFilterCell[["Macro-Cella Bio-Filtro (T4)"]]
         BioFilterCell --> RecycledWater[("Acqua Purificata (T2)")]
     end
 
     subgraph Spec3["3. Cella Bio-Gassificazione (T3)"]
         BioFeed & Bitumen[("Bitume Pesante (T3)")] --> BioGasCell[["Macro-Cella Gassificazione (T3)"]]
         BioGasCell --> Biogas[("Biogas / GPL (T3)")]
-        BioGasCell --> WasteWater[("Acqua (T1)")]
+        BioGasCell --> WasteWater[("Salamoia (T1)")]
     end
 ```
 
 ### 6.3 Piattaforma di Bio-Coltura Marina Galleggiante (Offshore Bio-Farm)
 
 A differenza dei complessi biochimici terrestri a terraferma (che operano su cicli a idrocarburi per Bioplastiche e Gassificazione da Bitume), la **Piattaforma Galleggiante (moduli 2x2)** è specializzata nell'ecosistema acquatico:
-- **Efficienza da Risorse Naturali**: Essendo immersa nell'oceano, **non consuma Acqua Purificata né Sale Minerale** (assorbiti direttamente e passivamente dall'acqua marina circostante). Richiede esclusivamente luce solare e una modesta alimentazione elettrica ($\sim$20 kW) per le pompe di aerazione.
+- **Efficienza da Risorse Naturali**: Essendo immersa nell'oceano, **non consuma Acqua Purificata né Sale Minerale** (assorbiti direttamente e passivamente dall'acqua marina circostante). Richiede esclusivamente luce solare e una modesta alimentazione elettrica (~20 kW) per le pompe di aerazione.
 - **Esclusioni di Processo in Acqua**: Le lavorazioni pesanti a base di idrocarburi (Bioplastiche da Nafta e Bio-Gassificazione da Bitume) sono categoricamente **escluse in mare** e confinate agli impianti terrestri.
 - **Le Tre Specializzazioni Marine**:
   1. *Bio-Filtrazione & Bonifica Marina*: tratta reflui e acidi industriali sversati in mare, rigenerando l'acqua e bonificando il bacino oceanico circostante.
   2. *Fotolisi Algale (Bio-Idrogeno Marino)*: scissione fotolitica naturale dell'acqua marina sotto irraggiamento solare; eroga **Idrogeno puro H2 (T3)** in condotta/bombola per alimentare turbine a gas e forni di riduzione metallurgica senza passare per la raffinazione fossile.
-  3. *Coltura di Biomassa Algale Concentrata (Item 1x1)*: panetti solidi di alghe marine essiccate al sole; caricabili su chiatte o droni cargo, fungono da **sostituto ecologico del Carbone** per bio-reattori terrestri e forni industriali.
+  3. *Coltura di Biomassa Algale Concentrata (Item 1x1)*: panetti solidi di alghe marine essiccate al sole; caricabili su chiatte o droni cargo, fungono da **sostituto ecologico del Carbone** solo come combustibile termico nei generatori e come nutriente organico nelle Bio-Celle terrestri (esclusi processi chimici come Grafite, Acciaio e Silicio).
 
 ```mermaid
 flowchart TD
@@ -523,8 +545,8 @@ flowchart LR
 ## 8. Meccaniche di Rete, Sottoprodotti e Gestione Scarti
 
 - **Logistica Pesante 2x2 (Terzo Standard)**: Nastri direzionali 2x2 per macromoduli industriali. **Divieto assoluto di ponti/incroci sovrapposti**: l'assenza di ponti impone una progettazione planare rigorosa delle baie di fabbricazione ("assembly yard"), eliminando il layout caotico a spaghetti e premiando la pianificazione spaziale.
-- **Pressione Idraulica e Pompaggio a Stadi (Confermata)**: I fluidi e i gas non viaggiano all'infinito a costo zero. Modello a stadi di gittata computazionalmente leggero (safe per le performance):
-  - *Tubi Standard (1x1)*: raggio utile di spinta limitato (es. 20–25 blocchi); oltre tale distanza la portata decade rapidamente verso lo zero.
+- **Pressione Idraulica e Pompaggio a Stadi (Confermata)**: I fluidi e i gas non viaggiano all'infinito a costo zero. Modello locale **`hops` discreto** (`PressurizedConduit`, costo `O(1)` per tick): ogni sorgente (`Pump`, `Pompa di Rilancio`, `Compressore`, uscita macchina) resetta la pressione a `max_hops`, ciascun tubo propaga `max(vicini) - 1`, e a `0` il fluido non avanza oltre.
+  - *Tubi Standard (1x1)*: `max_hops` differenziato per tier (es. 20–25 blocchi per il ferro, superiore per acciaio/titanio).
   - *Pompe di Rilancio Idrauliche (1x1 o 2x1)*: consumano energia per ristabilire la pressione del fluido per il segmento successivo.
   - *Compressori Gas*: dedicati alla pressurizzazione dei gas; assorbono più energia ed espongono a rischio deflagrazione/sfiato tossico se sovraccaricati o danneggiati.
   - *Condotti Pesanti Pressurizzati (T3/T4)*: realizzati in metalli avanzati (Titanio/Acciaio); aumentano portata e distanza di spinta per lunghe dorsali di distribuzione.
@@ -538,8 +560,8 @@ flowchart LR
 - **Cogenerazione Energetica**: Recupero del calore residuo dei forni industriali per generare vapore a ciclo secondario.
 - **Logistica Petrolifera Offshore (Piattaforma -> Chiatta Cisterna -> Terminale Costiero)**:
   - *Piattaforma di Trivellazione Offshore (3x3 o 4x4)*: ancorata in Acqua Profonda su giacimenti sottomarini ad altissima resa (2.5x–3x rispetto ai pozzi terrestri). Buffer interno da 1.500 L con pontile di carico.
-  - *Chiatta Cisterna (Tanker Barge)*: unità navale logistica dedicata (Tier 2/Tier 3, capacità 800 L) che naviga in spola automatica tra piattaforma e costa.
-  - *Terminale Portuale Costiero (3x3)*: struttura sulla linea di battigia che riceve il greggio dalle chiatte e lo immette nelle condotte terrestri verso le raffinerie.
+  - *Chiatta Cisterna (Tanker Barge)*: unità navale logistica dedicata (**Tier 3**, capacità 800 L) che naviga in spola automatica tra piattaforma e costa.
+  - *Terminale Portuale Costiero (3x3)*: struttura sulla linea di battigia (**Tier 3**) che gestisce **1 Chiatta Cisterna automatica** (1:1), riceve il greggio e lo immette nelle condotte terrestri verso le raffinerie.
 - **Contaminazione Persistente da Fallout e Bonifica Chimica a Unità**:
   - *Innesco da Incidente Industriale*: Meltdown di Centrale a Fissione T4 o ebollizione a secco della Vasca Scorie T4 per interruzione del flusso d'acqua purificata.
   - *Cratere Statico & Blocco Edificatorio*: I tile nel raggio dell'evento (es. 12–16 blocchi) si convertono istantaneamente in `Terreno Irradiato` permanente. Su queste celle vige il **divieto edificatorio assoluto** (`unbuildable`) e le unità/droni standard subiscono danno continuo da radiazioni (DoT) e rallentamento. La contaminazione non si propaga spontaneamente, proteggendo le performance computazionali del motore.
@@ -554,12 +576,22 @@ flowchart LR
 ### 9.1 Punti Aperti di Design e Meccaniche
 
 I seguenti nodi strutturali sono emersi dalla revisione documentale e restano aperti prima dell'avvio di M3 (non ancora deliberati):
-- **Censimento risorse e stato fisico scarti**: stato fisico della `Soda Caustica` (solido nei diagrammi §3.3/§4.2 vs liquido nei serbatoi Hazmat in §8 e [Decisione 0004](DECISIONS.md#0004--contaminazione-persistente-a-cratere-statico-e-bonifica-chimica-a-unit%C3%A0)); censimento in tabella di `Cloro`, `Soda Caustica`, `Scorie Chimiche`, `Criofluid Esausto`, `Biomassa Algale`, `Munizioni Uranio/Grafite`; definizione di `Acqua (T1)` (scarto Bio-Gassificazione); assenza di un produttore di `Acidi Esausti` prima di T4; destino finale di `Fanghi Neutralizzati / Digestati`.
-- **Pressione idraulica e pesantezza petrolio (M3)**: modello computazionale discreto per il decadimento di portata sui condotti 1x1 e gestione dell'indice di pesantezza del grezzo rispetto ai `Liquid` singleton di Mindustry.
-- **Bio-Celle 2x2 aggregate (M3)**: regole di confine tra specializzazioni diverse, eventuale bonus di aggregazione, durata prima del deperimento a secco e meccanica di riavvio a shock energetico.
-- **Macromoduli 2x2, Droni Cargo e Offshore (M3–M5)**: architettura Payload 2x2 (rispetto ai `PayloadConveyor` 3x3 vanilla), selezione ricette nelle Baie 4x4, protocollo di pairing/rotte dei Droni Cargo e Tier/cantiere delle Chiatte Cisterna.
-- **Progressione, unità e scala energetica**: definizione delle unità T1–T3 e del fabbricante delle unità Hazmat; condizione di conquista dei settori (Pure Factory vs ondate T3–T5); bilanciamento dei carichi elettrici T3–T5 (MW) rispetto a Fissione/Fusione.
-- **Allineamenti codice M1/M2 da valutare**: `coalGenerator` che oggi rende il 100% a secco e il 55% con salamoia; `QuintessencePlanets.defaultCore` impostato a `Blocks.coreShard`; assenza di filoni a parete e `Scrap` in `AthanorPlanetGenerator`; effetto effettivo in gioco di brownout e sovra-frequenza sui blocchi connessi al `PowerGraph`.
+- **Idea da valutare (Area munizioni / armamenti)**: valutare se introdurre un impianto dedicato alla produzione munizioni (`Uranio Impoverito`, `Grafite`, `Carburo`) a monte della `Fonderia d'Armamenti` e delle torrette balistiche.
+- **Idea da valutare (Estensione *Dry vs Wet*)**: valutare se estendere la doppia via *a secco vs lisciviazione a umido* anche ad altri minerali (es. `Ferro`, `Rame` o `Titanio`) oltre a `Bauxite/Alluminio`.
+- **Idea da valutare (Fornace ad Arco per Ferro)**: variante elettrica di `iron-smelter` (solo `iron-ore` + energia, senza Carbone; eventualmente con cogenerazione vapore) per liberare Carbone a T2–T3.
+- **Idea da valutare (Logistica avanzata e *Tessuto di Fase*)**: valutare se introdurre `Tessuto di Fase` (o equivalente) e rimappare `Titanium Conveyor`, `Plastanium Conveyor`, `Phase Conveyor` e `Phase Conduit` sui materiali di Athanor (`Alluminio T3`, `Bioplastica T3`, `Titanio T4`, `Surge Alloy T5`).
+- **Idee archiviate dal brainstorming iniziale (non ancora approvate)**:
+  - *Blocco madre modulare con accessori agganciabili*: filtri scarico, sovralimentazione termica, buffer interno o pompa integrata su facce libere.
+  - *Varianti ambientali per settore*: freddo che congela i tubi dell'acqua senza riscaldamento (favorendo superconduttori), nebbie corrosive per strutture non isolate.
+  - *Effetti pressione avanzati*: reti a vuoto e caduta di pressione lungo la linea in caso di rottura tubi.
+  - *Interferenza termica di prossimità*: fonderie calde che penalizzano impianti criogenici/superconduttori adiacenti.
+- **Idea da valutare (`Gas Cloro` in T3)**: eventuale impiego del `Gas Cloro (T3)` come reagente aggiuntivo nella `Cella a Bioplastiche (T3)` per dare uno sbocco immediato al Cloro prima di T4.
+- **Idea da valutare (Grezzi distinti per profondità/terreno)**: evolvere la pesantezza del petrolio per singolo giacimento (es. grezzo leggero superficiale vs pesante in profondità con `2–3` liquidi `crude` separati).
+- **Idea da valutare (Grafo idraulico BFS)**: alternativa futura al modello locale `hops` per calcolare pressione esatta su reti con loop e biforcazioni.
+- **Idea da valutare (Droni Cargo avanzati)**: assegnazione manuale di un drone a stazioni `Load`/`Unload` specifiche e **priorità di trasporto** configurabili sulle stazioni.
+- **Idea da valutare (Cantiere navale e trasporti)**: blocco cantiere navale dedicato e unità navali da trasporto (anche per trasportare unità, analogamente al trasporto aereo).
+- **Unità T1–T3 e `Hazmat`**: definizione congiunta delle unità T1–T3 e del fabbricante delle unità Hazmat (tenuti in sospeso).
+- **Fix Java M1/M2 approvate (da applicare in commit `fix:` dedicato)**: `coalGenerator` con acqua obbligatoria (`0%` a secco, `55%` `brine`, `100%` `purifiedWater`); `QuintessencePlanets.defaultCore = QuintessenceBlocks.coreHearth`; filoni a parete (`plasmaBore`) e `Scrap` (`scrapSeparator`) in `AthanorPlanetGenerator`; effetto reale di brownout (`<80%`) e sovrafrequenza (`>115%`) in `GridDynamicController`.
 
 ### 9.2 Selezione e Filtraggio Strutture dal Censimento
 
@@ -568,12 +600,12 @@ Dalla revisione critica del censimento canonico di Serpulo ed Erekir, le struttu
 #### A. Logistica Solidi (1x1) — Standard Serpulo Integrale
 La movimentazione base per gli item 1x1 adotta l'infrastruttura collaudata di Serpulo, riadattando le ricette di costruzione ai materiali industriali di Athanor (Ferro T1, Acciaio T2, Titanio T4):
 - *Già implementati (M1–M2)*: `iron-conveyor`, `iron-router`, `iron-junction`, `iron-distributor`, `iron-sorter` (T1); `steel-conveyor` corazzato (T2).
-- *Candidati M3–M4 da riadattare*: `Armored Conveyor`, `Overflow Gate`, `Underflow Gate`, `Item Bridge`, `Unloader`, `Container (2x2)`, `Vault (3x3)`, `Mass Driver (T4)`. Le varianti vanilla `Titanium Conveyor`, `Plastanium Conveyor` e `Phase Conveyor` richiedono rimappatura sui materiali di Athanor (`Plastanio` e `Tessuto di Fase` non esistono sul pianeta).
+- *Candidati M3–M4 da riadattare*: `Armored Conveyor`, `Overflow Gate`, `Underflow Gate`, `Item Bridge`, `Unloader`, `Container (2x2)`, `Vault (3x3)`, `Mass Driver (T4)`. *(Le varianti `Titanium Conveyor`, `Plastanium Conveyor` e `Phase Conveyor` sono salvate come idea in [Sezione 9.1](#91-punti-aperti-di-design-e-meccaniche).)*
 
 #### B. Logistica Liquidi e Gas — Standard Serpulo + Pressione a Stadi
 L'impiantistica fluidica riutilizza il set funzionale di Serpulo con l'aggiunta delle grandezze fisiche native di pressione:
 - *Già implementati (M1–M2)*: `iron-conduit`, `iron-liquid-router`, `iron-liquid-junction` (T1); `steel-conduit` resistente senza perdite (T2).
-- *Candidati M3–M4 da riadattare*: `Pulse Conduit`, `Plated Conduit`, `Liquid Bridge`, `Liquid Container (2x2)` e `Liquid Tank (3x3)` con **Valvola di Sfogo** automatica al 100% anti-clogging. `Phase Conduit` richiede rimappatura senza `Tessuto di Fase`.
+- *Candidati M3–M4 da riadattare*: `Pulse Conduit`, `Plated Conduit`, `Liquid Bridge`, `Liquid Container (2x2)` e `Liquid Tank (3x3)` con **Valvola di Sfogo** automatica al 100% anti-clogging. *(`Phase Conduit` salvato come idea in [Sezione 9.1](#91-punti-aperti-di-design-e-meccaniche).)*
 - *Apparati di Pressurizzazione Nativi*: **Pompa di Rilancio Idraulica (1x1 o 2x1)** per azzerare il decadimento di pressione ogni 20–25 blocchi; **Compressore Gas (2x2)** per spinta pneumatica in condotta.
 
 #### C. Rete Elettrica e Distribuzione Energetica — Modello Ibrido (Serpulo + Erekir)
@@ -581,7 +613,7 @@ Infrastruttura di rete duale progettata per ottimizzare ordine visivo e capillar
 - *Distribuzione Locale Capillare (già implementata T1)*: `copper-power-node` (1x1) a raggio radiale.
 - *Dorsali a Lungo Raggio (già implementate T2)*: `steel-beam-node` (1x1, range 12) e `steel-beam-tower` (3x3, range 24) con raggio ortogonale/cardinale.
 - *Accumulo e Controllo (già implementati T2)*: `sodium-battery` (1x1, 1.5 MJ), `flywheel` (2x2), `grid-breaker` (1x1), `dump-load` (2x2).
-- *Candidati da valutare*: `Diode (1x1)` e compatibilità/ridondanza tra `Battery` / `Large Battery` di Serpulo e `sodium-battery` di Athanor.
+- *Candidati da valutare*: `Diode (1x1)` e **Batteria Grande 2x2 al Piombo (T3)** per accumulo ad alta capacità *(nessuna `Battery` 1x1 vanilla: sostituita da `sodium-battery`).*
 - *Generatori*: Esclusione dei generatori vanilla incompatibili; adozione rigorosa del parco centrali modulari e termiche definito in [Sezione 5.1](#51-tabella-di-sintesi-delle-strutture-energetiche).
 
 #### D. Fabbriche e Trasformazione Industriale
@@ -590,14 +622,14 @@ Confermata l'esclusione di puzzle termici adiacenti a favore delle linee di proc
 #### E. Estrazione Mineraria e Pompe — Standard Ibrido Riconfermato
 L'estrazione adotta un set rigoroso di strutture canoniche con input operativi obbligatori per ancorare la produzione alla morfologia di mappa (pareti rocciose vs pavimento sedimentario):
 - *Perforatori da Parete (da Erekir)*:
-  - **Plasma Bore (1x1)** (*implementato T1*): per filoni incassati di Ferro e Rame a parete; richiede alimentazione elettrica continua ($\sim$35 kW).
-  - **Large Plasma Bore (2x2)**: per filoni profondi di Bauxite e Titanio a parete; richiede energia ($\sim$120 kW) + **Acqua Purificata (T2)** o **Idrogeno H2 (T3)** come fluido di taglio/lavaggio.
-  - **Cliff Crusher (2x2)**: frantumazione di falesie per estrazione di Sabbia e Rottami; richiede energia ($\sim$80 kW) e acqua di abbattimento polveri.
+  - **Plasma Bore (1x1)** (*implementato T1*): per filoni incassati di Ferro e Rame a parete; richiede alimentazione elettrica continua (~35 kW).
+  - **Large Plasma Bore (2x2)**: per filoni profondi di Bauxite e Titanio a parete; richiede energia (~120 kW) + **Acqua Purificata (T2)** o **Idrogeno H2 (T3)** come fluido di taglio/lavaggio.
+  - **Cliff Crusher (2x2)**: frantumazione di falesie per estrazione di Sabbia e Rottami; richiede energia (~80 kW) e acqua di abbattimento polveri.
 - *Trivelle di Superficie (da Serpulo ed Erekir)*:
-  - **Mechanical Drill (2x2, Serpulo)** (*implementata T1 come `PurityDrill`*): per giacimenti sedimentari aperti (Carbone, Sabbia, Rottami); richiede energia base ($\sim$15 kW) e accetta boost opzionale a Salamoia.
-  - **Pneumatic Drill (2x2, Serpulo)**: per Bauxite e Carbone denso (da verificare il riferimento precedente a *Sale Minerale*, oggi prodotto solo dal Dissalatore); richiede energia ($\sim$60 kW) + **Salamoia (T1)** (resa 65%) o **Acqua Purificata (T2)** (resa 100%).
-  - **Impact Drill (3x3, Erekir)**: per giacimenti profondi ad alta intensità (Titanio, Carbone compatto); richiede energia elevata ($\sim$240 kW) + **Acqua Purificata (T2)** a flusso continuo.
-  - **Blast Drill (4x4, Serpulo)**: per minerale di Titanio massivo e **Uranio (T4)**; richiede potenza industriale ($\sim$600 kW) + **Criofluid Freddo (T4)** continuo contro il surriscaldamento.
+  - **Mechanical Drill (2x2, Serpulo)** (*implementata T1 come `PurityDrill`*): per giacimenti sedimentari aperti (Carbone, Sabbia, Rottami); richiede energia base (~15 kW) e accetta boost opzionale a Salamoia.
+  - **Pneumatic Drill (2x2, Serpulo)**: per Bauxite, Carbone denso e giacimenti rari di *Sale Minerale* sulle saline (`salt-flat`); richiede energia (~60 kW) + **Salamoia (T1)** (resa 65%) o **Acqua Purificata (T2)** (resa 100%).
+  - **Impact Drill (3x3, Erekir)**: per giacimenti profondi ad alta intensità (Titanio, Carbone compatto); richiede energia elevata (~240 kW) + **Acqua Purificata (T2)** a flusso continuo.
+  - **Blast Drill (4x4, Serpulo)**: per minerale di Titanio massivo e **Uranio (T4)**; richiede potenza industriale (~600 kW) + **Criofluid Freddo (T4)** continuo contro il surriscaldamento.
 - *Pompe e Idrocarburi (da Serpulo)*:
   - **Mechanical Pump (1x1)** (*implementata T1*): pompaggio base di Salamoia e Acqua grezza.
   - **Rotary Pump (2x2)**: portata elevata per bacini idrici e pozzi petroliferi terrestri.

@@ -67,7 +67,7 @@ Stato: accettata · Data: 2026-10-17
   1. *Contaminazione dinamica espansiva (stile Neoplasma di Erekir)*: calcolo continuo di propagazione su griglia; elevato carico computazionale e snaturamento verso un gameplay da infezione biologica.
   2. *Cratere statico a raggio fisso (12-16 tile) con blocco edificatorio e bonifica tramite unità schermate (Hazmat)*: sostituzione immediata dei floor tile in `irradiated-ground` non edificabile con DoT radiazioni; bonifica chimica attiva affidata a unità mobili rifornite con Acqua Purificata (T2) o Soda Caustica (T3).
 - **Decisione**: Opzione 2. Cratere statico a raggio fisso; decontaminazione operata da unità schermate mobili dotate di serbatoio fluidi.
-- **Conseguenze**: Richiede l'implementazione del tile `irradiated-ground` con attributo non edificabile e dell'AI/modulo spray per unità Hazmat con supporto a doppio reagente (Acqua vs Soda; dettagli e punto aperto stato fisico Soda in [ATHANOR_MECHANICS.md](ATHANOR_MECHANICS.md#8-meccaniche-di-rete-sottoprodotti-e-gestione-scarti)).
+- **Conseguenze**: Richiede l'implementazione del tile `irradiated-ground` con attributo non edificabile e dell'AI/modulo spray per unità Hazmat con supporto a doppio reagente liquido (`purified-water` vs `caustic-soda`, vedi [ATHANOR_MECHANICS.md](ATHANOR_MECHANICS.md#8-meccaniche-di-rete-sottoprodotti-e-gestione-scarti)).
 
 ## 0003 — Tassonomia Macromoduli 2x2 a cascata (T4-T5) e Componibilità Unità a due fattori
 Stato: accettata · Data: 2026-10-17

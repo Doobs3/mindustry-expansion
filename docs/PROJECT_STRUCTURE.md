@@ -54,7 +54,6 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 ├── build.gradle.kts
 ├── docs/
 │   ├── ATHANOR_MECHANICS.md
-│   ├── brainstorming_expansion.md
 │   ├── CHANGELOG.md
 │   ├── data/
 │   ├── DECISIONS.md

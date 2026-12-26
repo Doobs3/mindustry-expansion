@@ -156,10 +156,10 @@ In Serpulo l'automazione della base è fortemente affidata a una flotta aerea di
 ### Fabbriche e Ricostruttori a Catena (Tier 1 -> Tier 5)
 - **Fabbrica di Unità (Ground, Air, Naval Factory)**: Costruisce le unità base di Tier 1 consumando silicio e metalli.
 - **Ricostruttori Progressivi**:
-  - **Additivo (Additive Reconstructor)**: Upgrade T1 $\rightarrow$ T2 (consuma silicio e grafite).
-  - **Moltiplicativo (Multiplicative Reconstructor)**: Upgrade T2 $\rightarrow$ T3 (consuma silicio, titanio e metavetro).
-  - **Esponenziale (Exponential Reconstructor)**: Upgrade T3 $\rightarrow$ T4 (consuma plastanio e criogenico).
-  - **Tetrativo (Tetrative Reconstructor)**: Upgrade T4 $\rightarrow$ T5 (consuma lega surge, tessuto di fase e criogenico).
+  - **Additivo (Additive Reconstructor)**: Upgrade T1 → T2 (consuma silicio e grafite).
+  - **Moltiplicativo (Multiplicative Reconstructor)**: Upgrade T2 → T3 (consuma silicio, titanio e metavetro).
+  - **Esponenziale (Exponential Reconstructor)**: Upgrade T3 → T4 (consuma plastanio e criogenico).
+  - **Tetrativo (Tetrative Reconstructor)**: Upgrade T4 → T5 (consuma lega surge, tessuto di fase e criogenico).
 
 ---
 
@@ -318,7 +318,7 @@ flowchart LR
 ### Cosa funziona straordinariamente bene (Da preservare o ispirarsi):
 - **Profondità e interconnessione delle filiere**: Il silicio e la lega Surge richiedono pianificazione spaziale meticolosa per non intasare le linee.
 - **Rischio sistemico tangibile**: Il reattore al Torio che esplode se manca il refrigerante crea un vero momento di tensione ingegneristica.
-- **Raffinazione dei rottami**: Il ciclo rottame $\rightarrow$ scoria $\rightarrow$ separazione crea un gameplay "alchemico" molto gratificante.
+- **Raffinazione dei rottami**: Il ciclo rottame → scoria → separazione crea un gameplay "alchemico" molto gratificante.
 - **Automazione via droni (Mono/Poly)**: Riduce la micro-gestione del giocatore lasciandolo concentrare sul design della fabbrica.
 
 ### Limiti e Difetti intrinseci:

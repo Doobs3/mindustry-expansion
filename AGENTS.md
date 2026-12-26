@@ -10,7 +10,6 @@ Valgono per ogni agente AI nel repository; se un caso non è previsto, decidi in
   - [Struttura del progetto](docs/PROJECT_STRUCTURE.md) · [Registro librerie](docs/LIBRERIE.md) · [Decisioni](docs/DECISIONS.md).
   - [Meccaniche Athanor](docs/ATHANOR_MECHANICS.md): risorse, filiere T1–T5, energia e meccaniche del pianeta Athanor.
   - Riferimenti vanilla: [Serpulo](docs/reference/SERPULO_MECHANICS.md) ed [Erekir](docs/reference/EREKIR_MECHANICS.md).
-  - [Brainstorming espansione](docs/brainstorming_expansion.md): registro idee iniziali (in valutazione).
   - [Piani di Implementazione](docs/plans/): specifiche operative delle milestone.
 
 ## Comandi verificati
