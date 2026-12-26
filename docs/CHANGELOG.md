@@ -1,0 +1,22 @@
+# Changelog
+
+Cosa è cambiato per chi usa il progetto, versione per versione. Formato [Keep a Changelog](https://keepachangelog.com/it/1.1.0/), numerazione [SemVer](https://semver.org/lang/it/).
+
+Una voce dice cosa cambia per chi usa, non quali file sono stati toccati: quelli sono nei commit. Se un cambiamento si vede solo da dentro il codice, non va qui. Nessun rilascio pubblico finché l'MVP non è completato (vedi [ROADMAP.md](ROADMAP.md)).
+
+## [Non rilasciato]
+
+### Aggiunto
+- **Milestone M2 (Tier 2 — Rete dinamica, metallurgia e vapore):**
+  - Dissalatore, Acqua Purificata, Sale Minerale e Silicio Industriale ([M2-1](plans/M2-1_dissalatore_silicio.md)).
+  - Metallurgia T2 (Acciaio, Grafite, Vetro Tecnico) e logistica corazzata ([M2-2](plans/M2-2_metallurgia_e_logistica_t2.md)).
+  - Rete elettrica dinamica con Sezionatori, Volani, Dissipatori di Carico e Accumulatori a Ioni di Sodio ([M2-3](plans/M2-3_rete_dinamica_e_stabilita.md)).
+  - Centrale ad alta pressione, cogenerazione a vapore dai forni, torre di raffreddamento (ricircolo 70%) e dorsali Beam Node ([M2-4](plans/M2-4_alta_pressione_cogenerazione_beam.md)).
+- **Milestone M1 (Tier 1 e pianeta Athanor giocabile):**
+  - Contenuti base T1: minerali grezzi (Ferro, Rame), Ferro raffinato e Salamoia con localizzazione IT/EN e sprite placeholder ([M1-1](plans/M1-1_contenuti_base_t1.md)).
+  - Terreni Athanor, bacini di salamoia, giacimenti a purezza variabile e classe `PurityDrill` ([M1-2](plans/M1-2_ambiente_e_giacimenti.md)).
+  - Pianeta Athanor 3D indipendente con mesh esagonale, atmosfera, classificazione biomi e generatore procedurale settori a purezza pesata ([M1-3](plans/M1-3_pianeta_e_generatore.md)).
+  - Set blocchi operativi T1: logistica ferro, condotte, nodi, fotovoltaico, generatore termico flessibile a salamoia (55%), trivelle a purezza, plasma bore elettrico, fonderie e core `Hearth` ([M1-4](plans/M1-4_blocchi_t1.md)).
+  - Tech Tree T1 radicato in `coreHearth`, isolamento pianeta e validazione end-to-end su server headless Mindustry v160 ([M1-5](plans/M1-5_tech_tree_e_playtest.md)).
+- **Milestone M0 (Toolchain e scaffolding):**
+  - Configurazione Gradle (JDK 17, Android SDK/D8, compatibilità Desktop e Android dexing) e harness di test multi-livello ([M0](plans/M0_toolchain_e_scaffolding.md)).
