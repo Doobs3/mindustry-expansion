@@ -1,0 +1,778 @@
+{
+  "schema_version": 1,
+  "planet": "athanor",
+  "resources": [
+    { "id": "iron-ore", "name": "Minerale di Ferro", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": false },
+    { "id": "copper-ore", "name": "Minerale di Rame", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": false },
+    { "id": "iron", "name": "Ferro", "tier": 1, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "copper", "name": "Rame", "tier": 1, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
+    { "id": "coal", "name": "Carbone", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
+    { "id": "sand", "name": "Sabbia", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true },
+    { "id": "scrap", "name": "Rottami (Scrap)", "tier": 1, "kind": "item", "origin": "natural", "status": "implemented", "vanilla": true, "notes": "Non ancora generato in AthanorPlanetGenerator (punto aperto §9.1)" },
+    { "id": "brine", "name": "Salamoia", "tier": 1, "kind": "liquid", "origin": "natural", "status": "implemented", "vanilla": false },
+
+    { "id": "mineral-salt", "name": "Sale Minerale", "tier": 2, "kind": "item", "origin": "byproduct", "status": "implemented", "vanilla": false },
+    { "id": "purified-water", "name": "Acqua Purificata", "tier": 2, "kind": "liquid", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "steam", "name": "Vapore di Processo", "tier": 2, "kind": "gas", "origin": "processed", "status": "implemented", "vanilla": false },
+    { "id": "exhaust-steam", "name": "Vapore Esausto", "tier": 2, "kind": "gas", "origin": "byproduct", "status": "implemented", "vanilla": false },
+    { "id": "silicon", "name": "Silicio Industriale", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
+    { "id": "graphite", "name": "Grafite", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
+    { "id": "metaglass", "name": "Vetro / Metavetro Tecnico", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": true },
+    { "id": "steel", "name": "Acciaio", "tier": 2, "kind": "item", "origin": "processed", "status": "implemented", "vanilla": false },
+
+    { "id": "bauxite", "name": "Bauxite", "tier": 3, "kind": "item", "origin": "natural", "status": "planned", "vanilla": false },
+    { "id": "lead", "name": "Piombo", "tier": 3, "kind": "item", "origin": "natural", "status": "planned", "vanilla": true },
+    { "id": "crude-oil", "name": "Petrolio Grezzo", "tier": 3, "kind": "liquid", "origin": "natural", "status": "planned", "vanilla": false },
+    { "id": "lpg", "name": "Gas di Petrolio / GPL", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "naphtha", "name": "Combustibile Liquido / Nafta", "tier": 3, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "bitumen", "name": "Bitume / Catrame", "tier": 3, "kind": "liquid", "origin": "byproduct", "status": "planned", "vanilla": false, "sink": true, "notes": "Bruciatore anti-blocco / asfalti (§3.2)" },
+    { "id": "hydrogen", "name": "Idrogeno (H2)", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "ozone", "name": "Ozono (O3)", "tier": 3, "kind": "gas", "origin": "byproduct", "status": "planned", "vanilla": false, "sink": true, "notes": "Torcia di sfiato obbligatoria (§3.3)" },
+    { "id": "chlorine", "name": "Gas Cloro", "tier": 3, "kind": "gas", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Usato in §3.3, non ancora in tabella §3" },
+    { "id": "caustic-soda", "name": "Soda Caustica", "tier": 3, "kind": "item", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Disegnata come solido in §3.3/§4.2, usata come liquido in §8 / Decisione 0004" },
+    { "id": "hardened-steel", "name": "Acciaio Temprato", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "aluminium", "name": "Alluminio", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "bioplastic", "name": "Bioplastica", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "algal-biomass", "name": "Biomassa Algale Concentrata", "tier": 3, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Sostituto carbone (§6.3), assente da tabella §4" },
+    { "id": "raw-water-t1", "name": "Acqua (T1)", "tier": 1, "kind": "liquid", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Scarto Bio-Gassificazione (§6.2), non distinta in tabella §3" },
+
+    { "id": "titanium-ore", "name": "Minerale di Titanio", "tier": 4, "kind": "item", "origin": "natural", "status": "planned", "vanilla": false },
+    { "id": "uranium-ore", "name": "Minerale di Uranio", "tier": 4, "kind": "item", "origin": "natural", "status": "planned", "vanilla": false },
+    { "id": "acid", "name": "Acido", "tier": 4, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "cryofluid", "name": "Criofluid Freddo", "tier": 4, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "hot-cryofluid", "name": "Criofluid Esausto", "tier": 4, "kind": "liquid", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Assente da tabella §3, citato in §5.3" },
+    { "id": "titanium", "name": "Titanio", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "carbide", "name": "Carburo", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "silicon-wafer", "name": "Wafer di Silicio", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "fissile-fuel-rods", "name": "Barre Combustibile Fissile", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "radioactive-waste", "name": "Scorie Radioattive Esauste", "tier": 4, "kind": "item", "origin": "byproduct", "status": "planned", "vanilla": false },
+    { "id": "depleted-uranium", "name": "Uranio Impoverito", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "chemical-slag", "name": "Scorie Chimiche", "tier": 4, "kind": "item", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Prodotte da lisciviazione bauxite (§4.2)" },
+    { "id": "neutralized-sludge", "name": "Fanghi Neutralizzati", "tier": 4, "kind": "item", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Nessun utilizzo/smaltimento definito (§4.2)" },
+    { "id": "digested-sludge", "name": "Fanghi Digestati", "tier": 4, "kind": "item", "origin": "byproduct", "status": "planned", "vanilla": false, "notes": "Nessun utilizzo/smaltimento definito (§4.2)" },
+    { "id": "acid-waste", "name": "Acidi Esausti / Acque Reflue", "tier": 4, "kind": "liquid", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Input di Bio-Filtrazione T2/T3 (§6.2) privo di produttore" },
+    { "id": "uranium-graphite-ammo", "name": "Munizioni Uranio/Grafite", "tier": 4, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false, "notes": "Richieste da Modulo Torretta Cinetica (§4.3) senza ricetta dedicata" },
+
+    { "id": "heavy-mech-frame", "name": "Telaio Meccanico Pesante", "tier": 4, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "vectored-propulsion-module", "name": "Modulo Propulsione Vettorizzata", "tier": 4, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "avionics-guidance-module", "name": "Modulo Avionica e Guida", "tier": 4, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "kinetic-turret-module", "name": "Modulo Torretta Cinetica", "tier": 4, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "saturation-launcher-module", "name": "Modulo Lanciatore a Saturazione", "tier": 4, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+
+    { "id": "surge-alloy", "name": "Lega di Sopratensione (Surge Alloy)", "tier": 5, "kind": "item", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "superconducting-coil", "name": "Bobina Superconduttrice", "tier": 5, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "colossal-chassis", "name": "Chassis Colossale a Sospensione", "tier": 5, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false },
+    { "id": "directed-beam-projector", "name": "Proiettore a Energia Diretta", "tier": 5, "kind": "macromodule_2x2", "origin": "processed", "status": "planned", "vanilla": false }
+  ],
+  "blocks": [
+    { "id": "iron-conveyor", "name": "Nastro in Ferro", "tier": 1, "size": 1, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 1 }] },
+    { "id": "iron-router", "name": "Smistatore in Ferro", "tier": 1, "size": 1, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 3 }] },
+    { "id": "iron-junction", "name": "Giunzione in Ferro", "tier": 1, "size": 1, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 2 }] },
+    { "id": "iron-distributor", "name": "Distributore in Ferro", "tier": 1, "size": 2, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 4 }, { "resource": "copper", "amount": 4 }] },
+    { "id": "iron-sorter", "name": "Selezionatore in Ferro", "tier": 1, "size": 1, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 2 }, { "resource": "copper", "amount": 2 }] },
+    { "id": "iron-conduit", "name": "Tubo in Ferro", "tier": 1, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 1 }] },
+    { "id": "iron-liquid-router", "name": "Smistatore Liquidi in Ferro", "tier": 1, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 4 }] },
+    { "id": "iron-liquid-junction", "name": "Giunzione Liquidi in Ferro", "tier": 1, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 4 }] },
+    { "id": "copper-power-node", "name": "Nodo Energetico in Rame", "tier": 1, "size": 1, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "copper", "amount": 1 }, { "resource": "iron", "amount": 2 }] },
+    { "id": "solar-panel-base", "name": "Pannello Solare Base", "tier": 1, "size": 1, "category": "power", "power_kw": 20, "status": "implemented", "build_cost": [{ "resource": "copper", "amount": 10 }, { "resource": "iron", "amount": 15 }] },
+    { "id": "coal-generator", "name": "Generatore Termico a Carbone", "tier": 1, "size": 2, "category": "power", "power_kw": 150, "status": "implemented", "build_cost": [{ "resource": "copper", "amount": 25 }, { "resource": "iron", "amount": 35 }] },
+    { "id": "mechanical-drill", "name": "Trivella Meccanica", "tier": 1, "size": 2, "category": "production", "power_kw": -15, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 12 }] },
+    { "id": "plasma-bore", "name": "Perforatore Plasma", "tier": 1, "size": 1, "category": "production", "power_kw": -35, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 20 }, { "resource": "copper", "amount": 15 }] },
+    { "id": "mechanical-pump", "name": "Pompa Meccanica", "tier": 1, "size": 1, "category": "production", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 15 }, { "resource": "copper", "amount": 10 }] },
+    { "id": "iron-smelter", "name": "Fonderia di Ferro", "tier": 1, "size": 2, "category": "crafting", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 30 }, { "resource": "copper", "amount": 20 }] },
+    { "id": "copper-smelter", "name": "Fonderia di Rame", "tier": 1, "size": 2, "category": "crafting", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 25 }, { "resource": "copper", "amount": 15 }] },
+    { "id": "scrap-separator", "name": "Separatore di Rottami", "tier": 1, "size": 2, "category": "crafting", "power_kw": -15, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 30 }, { "resource": "copper", "amount": 25 }] },
+    { "id": "core-hearth", "name": "Nucleo: Focolare", "tier": 1, "size": 3, "category": "effect", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 1000 }, { "resource": "copper", "amount": 800 }] },
+
+    { "id": "steel-conveyor", "name": "Nastro Corazzato in Acciaio", "tier": 2, "size": 1, "category": "distribution", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 1 }, { "resource": "metaglass", "amount": 1 }] },
+    { "id": "steel-conduit", "name": "Condotta Resistente in Acciaio", "tier": 2, "size": 1, "category": "liquid", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 1 }, { "resource": "metaglass", "amount": 1 }] },
+    { "id": "steel-beam-node", "name": "Nodo Dorsale Ortogonale", "tier": 2, "size": 1, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 6 }, { "resource": "copper", "amount": 6 }, { "resource": "silicon", "amount": 4 }] },
+    { "id": "steel-beam-tower", "name": "Torre Dorsale Ortogonale", "tier": 2, "size": 3, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 30 }, { "resource": "graphite", "amount": 20 }, { "resource": "silicon", "amount": 15 }, { "resource": "copper", "amount": 25 }] },
+    { "id": "sodium-battery", "name": "Accumulatore a Ioni di Sodio", "tier": 2, "size": 1, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 15 }, { "resource": "mineral-salt", "amount": 15 }, { "resource": "copper", "amount": 10 }] },
+    { "id": "flywheel", "name": "Volano d'Inerzia", "tier": 2, "size": 2, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 20 }, { "resource": "iron", "amount": 25 }, { "resource": "silicon", "amount": 15 }] },
+    { "id": "grid-breaker", "name": "Sezionatore di Rete", "tier": 2, "size": 1, "category": "power", "power_kw": 0, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 10 }, { "resource": "copper", "amount": 15 }, { "resource": "silicon", "amount": 10 }] },
+    { "id": "dump-load", "name": "Dissipatore di Carico", "tier": 2, "size": 2, "category": "power", "power_kw": -500, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 20 }, { "resource": "graphite", "amount": 15 }, { "resource": "copper", "amount": 20 }] },
+    { "id": "high-pressure-plant", "name": "Centrale ad Alta Pressione", "tier": 2, "size": 3, "category": "power", "power_kw": 800, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 60 }, { "resource": "metaglass", "amount": 40 }, { "resource": "silicon", "amount": 30 }, { "resource": "copper", "amount": 50 }] },
+    { "id": "steam-cogeneration-turbine", "name": "Turbina Cogenerativa a Vapore", "tier": 2, "size": 2, "category": "power", "power_kw": 240, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 35 }, { "resource": "copper", "amount": 40 }, { "resource": "metaglass", "amount": 20 }] },
+    { "id": "cooling-tower", "name": "Torre di Raffreddamento (Condensatore)", "tier": 2, "size": 2, "category": "power", "power_kw": -30, "status": "implemented", "build_cost": [{ "resource": "steel", "amount": 25 }, { "resource": "metaglass", "amount": 25 }, { "resource": "copper", "amount": 20 }] },
+    { "id": "desalinator", "name": "Dissalatore", "tier": 2, "size": 2, "category": "crafting", "power_kw": -90, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 40 }, { "resource": "copper", "amount": 30 }] },
+    { "id": "silicon-arc-furnace", "name": "Fornace ad Arco per Silicio", "tier": 2, "size": 2, "category": "crafting", "power_kw": -120, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 45 }, { "resource": "copper", "amount": 35 }] },
+    { "id": "steel-smelter", "name": "Fonderia d'Acciaio", "tier": 2, "size": 2, "category": "crafting", "power_kw": -100, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 50 }, { "resource": "copper", "amount": 30 }, { "resource": "silicon", "amount": 20 }] },
+    { "id": "graphite-press", "name": "Pressa per Grafite", "tier": 2, "size": 2, "category": "crafting", "power_kw": -45, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 45 }, { "resource": "copper", "amount": 30 }] },
+    { "id": "glass-kiln", "name": "Fornace da Vetro Tecnico", "tier": 2, "size": 2, "category": "crafting", "power_kw": -60, "status": "implemented", "build_cost": [{ "resource": "iron", "amount": 40 }, { "resource": "copper", "amount": 30 }, { "resource": "graphite", "amount": 20 }] },
+
+    { "id": "distillation-tower", "name": "Torre Distillazione Frazionata", "tier": 3, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "cracking-unit", "name": "Impianto Cracking Bitume", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "electrolyzer-cell", "name": "Cella Elettrolitica Acqua", "tier": 3, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "chlor-alkali-cell", "name": "Cella Cloro-Soda", "tier": 3, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "hardened-steel-furnace", "name": "Fornace Acciaio Temprato", "tier": 3, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "bauxite-electrolyzer", "name": "Cella Elettrolitica Bauxite", "tier": 3, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "gas-turbine", "name": "Turbina a Gas di Picco", "tier": 3, "size": 2, "category": "power", "power_kw": 1200, "status": "planned" },
+    { "id": "naphtha-generator", "name": "Generatore Termico a Nafta", "tier": 3, "size": 3, "category": "power", "power_kw": 900, "status": "planned" },
+    { "id": "bioplastic-cell", "name": "Macro-Cella Bioplastica", "tier": 3, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "bio-filter-cell", "name": "Macro-Cella Bio-Filtrazione", "tier": 3, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "biogas-cell", "name": "Macro-Cella Bio-Gassificazione", "tier": 3, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "offshore-bio-farm", "name": "Piattaforma Bio-Coltura Marina", "tier": 3, "size": 2, "category": "crafting", "power_kw": -20, "status": "planned" },
+
+    { "id": "acid-synthesis-reactor", "name": "Reattore di Sintesi Acido", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "bauxite-leaching-vat", "name": "Vasca Lisciviazione Bauxite", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "slag-neutralizer", "name": "Vasca Neutralizzazione Scorie", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "slag-bio-filter", "name": "Bio-Reattore Filtro Scorie", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "titanium-purifier", "name": "Impianto Purificazione Titanio", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "carbide-sintering-furnace", "name": "Fornace Sinterizzazione Carburo", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "cryo-mixer", "name": "Mixer Criogenico", "tier": 4, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "cryo-chiller", "name": "Radiatore / Chiller Criogenico", "tier": 4, "size": 2, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "uranium-centrifuge", "name": "Centrifuga Uranio", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "fission-plant", "name": "Centrale Nucleare a Fissione", "tier": 4, "size": 4, "category": "power", "power_kw": 5000, "status": "planned" },
+    { "id": "waste-cooling-pool", "name": "Vasca Raffreddamento Scorie", "tier": 4, "size": 3, "category": "storage", "power_kw": null, "status": "planned" },
+    { "id": "waste-reprocessor", "name": "Impianto Riciclo Scorie", "tier": 4, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "mechanical-workshop", "name": "Officina Meccanica Pesante", "tier": 4, "size": 4, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "clean-room", "name": "Camera Bianca Elettro-Ottica", "tier": 4, "size": 4, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "ordnance-yard", "name": "Fonderia d'Armamenti", "tier": 4, "size": 4, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "cargo-drone-factory", "name": "Fabbrica Droni Cargo", "tier": 4, "size": 4, "category": "units", "power_kw": null, "status": "planned" },
+    { "id": "unit-assembler-t4", "name": "Assemblatore Unità T4", "tier": 4, "size": 4, "category": "units", "power_kw": null, "status": "planned" },
+    { "id": "hazmat-unit-bay", "name": "Unità Hazmat (Bonifica Mobile)", "tier": 4, "size": 2, "category": "units", "power_kw": null, "status": "planned", "notes": "Fabbricante non ancora definito (§9.1)" },
+
+    { "id": "surge-smelter", "name": "Fonderia di Sopratensione", "tier": 5, "size": 3, "category": "crafting", "power_kw": null, "status": "planned" },
+    { "id": "fusion-reactor", "name": "Reattore a Fusione Magnetica", "tier": 5, "size": 5, "category": "power", "power_kw": 20000, "status": "planned" },
+    { "id": "unit-assembler-t5", "name": "Assemblatore Unità T5", "tier": 5, "size": 5, "category": "units", "power_kw": null, "status": "planned" }
+  ],
+  "recipes": [
+    {
+      "id": "smelt-iron",
+      "block": "iron-smelter",
+      "tier": 1,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "iron-ore", "amount": 1, "unit": "per_cycle" },
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "iron", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 60
+    },
+    {
+      "id": "smelt-copper",
+      "block": "copper-smelter",
+      "tier": 1,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "copper-ore", "amount": 1, "unit": "per_cycle" },
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "copper", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 60
+    },
+    {
+      "id": "separate-scrap",
+      "block": "scrap-separator",
+      "tier": 1,
+      "status": "implemented",
+      "inputs": [{ "resource": "scrap", "amount": 1, "unit": "per_cycle" }],
+      "outputs": [
+        { "resource": "iron", "amount": 3, "unit": "per_cycle", "role": "primary" },
+        { "resource": "copper", "amount": 2, "unit": "per_cycle", "role": "primary" },
+        { "resource": "sand", "amount": 2, "unit": "per_cycle", "role": "primary" }
+      ],
+      "cycle_ticks": 35
+    },
+    {
+      "id": "coal-power-t1",
+      "block": "coal-generator",
+      "tier": 1,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" },
+        { "resource": "brine", "amount": 0.1, "unit": "per_tick", "optional": true }
+      ],
+      "outputs": [],
+      "cycle_ticks": 90
+    },
+    {
+      "id": "desalination",
+      "block": "desalinator",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [{ "resource": "brine", "amount": 0.2, "unit": "per_tick" }],
+      "outputs": [
+        { "resource": "purified-water", "amount": 0.15, "unit": "per_tick", "role": "primary" },
+        { "resource": "mineral-salt", "amount": 1, "unit": "per_cycle", "role": "byproduct" }
+      ],
+      "cycle_ticks": 80
+    },
+    {
+      "id": "silicon-arc-smelting",
+      "block": "silicon-arc-furnace",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "sand", "amount": 2, "unit": "per_cycle" },
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" },
+        { "resource": "purified-water", "amount": 0.025, "unit": "per_tick", "optional": true }
+      ],
+      "outputs": [
+        { "resource": "silicon", "amount": 1, "unit": "per_cycle", "role": "primary" },
+        { "resource": "steam", "amount": 0.025, "unit": "per_tick", "role": "byproduct" }
+      ],
+      "cycle_ticks": 40
+    },
+    {
+      "id": "steel-smelting",
+      "block": "steel-smelter",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "iron", "amount": 2, "unit": "per_cycle" },
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" },
+        { "resource": "purified-water", "amount": 0.02, "unit": "per_tick", "optional": true }
+      ],
+      "outputs": [
+        { "resource": "steel", "amount": 1, "unit": "per_cycle", "role": "primary" },
+        { "resource": "steam", "amount": 0.02, "unit": "per_tick", "role": "byproduct" }
+      ],
+      "cycle_ticks": 60
+    },
+    {
+      "id": "graphite-compression",
+      "block": "graphite-press",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [{ "resource": "coal", "amount": 2, "unit": "per_cycle" }],
+      "outputs": [{ "resource": "graphite", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 90
+    },
+    {
+      "id": "technical-glass-smelting",
+      "block": "glass-kiln",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "sand", "amount": 2, "unit": "per_cycle" },
+        { "resource": "mineral-salt", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "metaglass", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": 45
+    },
+    {
+      "id": "high-pressure-power",
+      "block": "high-pressure-plant",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [
+        { "resource": "coal", "amount": 1, "unit": "per_cycle" },
+        { "resource": "purified-water", "amount": 0.25, "unit": "per_tick" }
+      ],
+      "outputs": [],
+      "cycle_ticks": 45
+    },
+    {
+      "id": "steam-cogeneration",
+      "block": "steam-cogeneration-turbine",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [{ "resource": "steam", "amount": 0.25, "unit": "per_tick" }],
+      "outputs": [{ "resource": "exhaust-steam", "amount": 0.25, "unit": "per_tick", "role": "byproduct" }],
+      "cycle_ticks": 60
+    },
+    {
+      "id": "exhaust-steam-condensation",
+      "block": "cooling-tower",
+      "tier": 2,
+      "status": "implemented",
+      "inputs": [{ "resource": "exhaust-steam", "amount": 0.25, "unit": "per_tick" }],
+      "outputs": [{ "resource": "purified-water", "amount": 0.175, "unit": "per_tick", "role": "primary" }],
+      "cycle_ticks": 60
+    },
+
+    {
+      "id": "oil-distillation",
+      "block": "distillation-tower",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "crude-oil", "amount": null, "unit": "per_second" }],
+      "outputs": [
+        { "resource": "lpg", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "naphtha", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "bitumen", "amount": null, "unit": "per_second", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bitumen-cracking",
+      "block": "cracking-unit",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [{ "resource": "bitumen", "amount": null, "unit": "per_second" }],
+      "outputs": [
+        { "resource": "naphtha", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "lpg", "amount": null, "unit": "per_second", "role": "primary" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "water-electrolysis",
+      "block": "electrolyzer-cell",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "purified-water", "amount": null, "unit": "per_second" }],
+      "outputs": [
+        { "resource": "hydrogen", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "ozone", "amount": null, "unit": "per_second", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "chlor-alkali-electrolysis",
+      "block": "chlor-alkali-cell",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "mineral-salt", "amount": null, "unit": "per_cycle" }],
+      "outputs": [
+        { "resource": "chlorine", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "caustic-soda", "amount": null, "unit": "per_cycle", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "acid-synthesis",
+      "block": "acid-synthesis-reactor",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "chlorine", "amount": null, "unit": "per_second" },
+        { "resource": "hydrogen", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "acid", "amount": null, "unit": "per_second", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "hardened-steel-smelting",
+      "block": "hardened-steel-furnace",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [
+        { "resource": "steel", "amount": null, "unit": "per_cycle" },
+        { "resource": "graphite", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "hardened-steel", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bauxite-dry-electrolysis",
+      "block": "bauxite-electrolyzer",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "bauxite", "amount": 1, "unit": "per_cycle" }],
+      "outputs": [{ "resource": "aluminium", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bauxite-wet-leaching",
+      "block": "bauxite-leaching-vat",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "bauxite", "amount": 1, "unit": "per_cycle" },
+        { "resource": "acid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [
+        { "resource": "aluminium", "amount": 2.5, "unit": "per_cycle", "role": "primary" },
+        { "resource": "chemical-slag", "amount": null, "unit": "per_cycle", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "chemical-slag-neutralization",
+      "block": "slag-neutralizer",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "chemical-slag", "amount": null, "unit": "per_cycle" },
+        { "resource": "caustic-soda", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "neutralized-sludge", "amount": null, "unit": "per_cycle", "role": "byproduct" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "chemical-slag-biofiltration",
+      "block": "slag-bio-filter",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [{ "resource": "chemical-slag", "amount": null, "unit": "per_cycle" }],
+      "outputs": [{ "resource": "digested-sludge", "amount": null, "unit": "per_cycle", "role": "byproduct" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bioplastic-synthesis",
+      "block": "bioplastic-cell",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [
+        { "resource": "purified-water", "amount": null, "unit": "per_second" },
+        { "resource": "coal", "amount": null, "unit": "per_cycle" },
+        { "resource": "mineral-salt", "amount": null, "unit": "per_cycle" },
+        { "resource": "naphtha", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "bioplastic", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bio-filtration",
+      "block": "bio-filter-cell",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "acid-waste", "amount": null, "unit": "per_second" }],
+      "outputs": [{ "resource": "purified-water", "amount": null, "unit": "per_second", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "bio-gasification",
+      "block": "biogas-cell",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [
+        { "resource": "purified-water", "amount": null, "unit": "per_second" },
+        { "resource": "coal", "amount": null, "unit": "per_cycle" },
+        { "resource": "mineral-salt", "amount": null, "unit": "per_cycle" },
+        { "resource": "bitumen", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [
+        { "resource": "lpg", "amount": null, "unit": "per_second", "role": "primary" },
+        { "resource": "raw-water-t1", "amount": null, "unit": "per_second", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "offshore-photolysis",
+      "block": "offshore-bio-farm",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [],
+      "outputs": [{ "resource": "hydrogen", "amount": null, "unit": "per_second", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "offshore-algal-biomass",
+      "block": "offshore-bio-farm",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [],
+      "outputs": [{ "resource": "algal-biomass", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "lpg-peak-power",
+      "block": "gas-turbine",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [
+        { "resource": "lpg", "amount": null, "unit": "per_second" },
+        { "resource": "ozone", "amount": null, "unit": "per_second", "optional": true }
+      ],
+      "outputs": [],
+      "cycle_ticks": null
+    },
+    {
+      "id": "naphtha-power",
+      "block": "naphtha-generator",
+      "tier": 3,
+      "status": "planned",
+      "inputs": [{ "resource": "naphtha", "amount": null, "unit": "per_second" }],
+      "outputs": [],
+      "cycle_ticks": null
+    },
+    {
+      "id": "titanium-purification",
+      "block": "titanium-purifier",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "titanium-ore", "amount": null, "unit": "per_cycle" },
+        { "resource": "acid", "amount": null, "unit": "per_second" },
+        { "resource": "hydrogen", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "titanium", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "carbide-sintering",
+      "block": "carbide-sintering-furnace",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "titanium", "amount": null, "unit": "per_cycle" },
+        { "resource": "graphite", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "carbide", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "silicon-wafer-purification",
+      "block": "clean-room",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "silicon", "amount": null, "unit": "per_cycle" },
+        { "resource": "acid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "silicon-wafer", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "cryofluid-mixing",
+      "block": "cryo-mixer",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "purified-water", "amount": null, "unit": "per_second" },
+        { "resource": "titanium", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "cryofluid", "amount": null, "unit": "per_second", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "cryofluid-chilling",
+      "block": "cryo-chiller",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [{ "resource": "hot-cryofluid", "amount": null, "unit": "per_second" }],
+      "outputs": [{ "resource": "cryofluid", "amount": null, "unit": "per_second", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "uranium-enrichment",
+      "block": "uranium-centrifuge",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "uranium-ore", "amount": null, "unit": "per_cycle" },
+        { "resource": "acid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "fissile-fuel-rods", "amount": null, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "fission-power",
+      "block": "fission-plant",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "fissile-fuel-rods", "amount": null, "unit": "per_cycle" },
+        { "resource": "cryofluid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [
+        { "resource": "radioactive-waste", "amount": null, "unit": "per_cycle", "role": "byproduct" },
+        { "resource": "hot-cryofluid", "amount": null, "unit": "per_second", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "waste-pool-cooling",
+      "block": "waste-cooling-pool",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "radioactive-waste", "amount": null, "unit": "per_cycle" },
+        { "resource": "purified-water", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [],
+      "cycle_ticks": null
+    },
+    {
+      "id": "waste-reprocessing",
+      "block": "waste-reprocessor",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "radioactive-waste", "amount": null, "unit": "per_cycle" },
+        { "resource": "acid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [
+        { "resource": "fissile-fuel-rods", "amount": null, "unit": "per_cycle", "role": "primary" },
+        { "resource": "depleted-uranium", "amount": null, "unit": "per_cycle", "role": "byproduct" }
+      ],
+      "cycle_ticks": null
+    },
+    {
+      "id": "hazmat-decontamination",
+      "block": "hazmat-unit-bay",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "purified-water", "amount": null, "unit": "per_second", "optional": true },
+        { "resource": "caustic-soda", "amount": null, "unit": "per_second", "optional": true, "expected_kind": "liquid" }
+      ],
+      "outputs": [],
+      "cycle_ticks": null,
+      "notes": "La Decisione 0004 e §8 descrivono Soda Caustica in serbatoio fluidi"
+    },
+    {
+      "id": "craft-heavy-mech-frame",
+      "block": "mechanical-workshop",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "hardened-steel", "amount": null, "unit": "per_cycle" },
+        { "resource": "carbide", "amount": null, "unit": "per_cycle" },
+        { "resource": "titanium", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "heavy-mech-frame", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-vectored-propulsion",
+      "block": "mechanical-workshop",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "titanium", "amount": null, "unit": "per_cycle" },
+        { "resource": "aluminium", "amount": null, "unit": "per_cycle" },
+        { "resource": "hydrogen", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "vectored-propulsion-module", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-avionics-module",
+      "block": "clean-room",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "silicon-wafer", "amount": null, "unit": "per_cycle" },
+        { "resource": "bioplastic", "amount": null, "unit": "per_cycle" },
+        { "resource": "copper", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "avionics-guidance-module", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-kinetic-turret",
+      "block": "ordnance-yard",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "hardened-steel", "amount": null, "unit": "per_cycle" },
+        { "resource": "aluminium", "amount": null, "unit": "per_cycle" },
+        { "resource": "uranium-graphite-ammo", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "kinetic-turret-module", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-saturation-launcher",
+      "block": "ordnance-yard",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "aluminium", "amount": null, "unit": "per_cycle" },
+        { "resource": "bioplastic", "amount": null, "unit": "per_cycle" },
+        { "resource": "lpg", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "saturation-launcher-module", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "assemble-cargo-drone",
+      "block": "cargo-drone-factory",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "avionics-guidance-module", "amount": 1, "unit": "per_cycle" },
+        { "resource": "vectored-propulsion-module", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [],
+      "cycle_ticks": null
+    },
+    {
+      "id": "assemble-unit-t4",
+      "block": "unit-assembler-t4",
+      "tier": 4,
+      "status": "planned",
+      "inputs": [
+        { "resource": "heavy-mech-frame", "amount": 1, "unit": "per_cycle" },
+        { "resource": "kinetic-turret-module", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [],
+      "cycle_ticks": null
+    },
+
+    {
+      "id": "surge-alloy-smelting",
+      "block": "surge-smelter",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "copper", "amount": null, "unit": "per_cycle" },
+        { "resource": "silicon", "amount": null, "unit": "per_cycle" },
+        { "resource": "lead", "amount": null, "unit": "per_cycle" },
+        { "resource": "titanium", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "surge-alloy", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-superconducting-coil",
+      "block": "clean-room",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "avionics-guidance-module", "amount": 1, "unit": "per_cycle" },
+        { "resource": "surge-alloy", "amount": null, "unit": "per_cycle" },
+        { "resource": "lead", "amount": null, "unit": "per_cycle" },
+        { "resource": "cryofluid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "superconducting-coil", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-colossal-chassis",
+      "block": "mechanical-workshop",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "heavy-mech-frame", "amount": 1, "unit": "per_cycle" },
+        { "resource": "surge-alloy", "amount": null, "unit": "per_cycle" },
+        { "resource": "carbide", "amount": null, "unit": "per_cycle" }
+      ],
+      "outputs": [{ "resource": "colossal-chassis", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "craft-directed-beam-projector",
+      "block": "ordnance-yard",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "superconducting-coil", "amount": 1, "unit": "per_cycle" },
+        { "resource": "carbide", "amount": null, "unit": "per_cycle" },
+        { "resource": "hydrogen", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "directed-beam-projector", "amount": 1, "unit": "per_cycle", "role": "primary" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "fusion-power",
+      "block": "fusion-reactor",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "superconducting-coil", "amount": 2, "unit": "priming" },
+        { "resource": "hydrogen", "amount": null, "unit": "per_second" },
+        { "resource": "cryofluid", "amount": null, "unit": "per_second" }
+      ],
+      "outputs": [{ "resource": "hot-cryofluid", "amount": null, "unit": "per_second", "role": "byproduct" }],
+      "cycle_ticks": null
+    },
+    {
+      "id": "assemble-unit-t5",
+      "block": "unit-assembler-t5",
+      "tier": 5,
+      "status": "planned",
+      "inputs": [
+        { "resource": "colossal-chassis", "amount": 1, "unit": "per_cycle" },
+        { "resource": "directed-beam-projector", "amount": 1, "unit": "per_cycle" }
+      ],
+      "outputs": [],
+      "cycle_ticks": null
+    }
+  ]
+}

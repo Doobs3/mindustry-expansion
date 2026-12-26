@@ -31,6 +31,7 @@ Valgono per ogni agente AI nel repository; se un caso non è previsto, decidi in
 | Sincronizzazione struttura | `python scripts/structure_sync.py` |
 | Link e diagrammi nei documenti | `python scripts/docs_lint.py .` |
 | Controllo budget di contesto | `python scripts/context_budget_audit.py --scan-docs` |
+| Validazione catalogo ricette | `python tools/validate_recipes.py` |
 
 ## Regole specifiche del progetto
 - Rigore e profondità di analisi: analizzare a fondo implicazioni e alternative prima di proporre codice o scelte di design; vietate categoricamente soluzioni sbrigative, scorciatoie o assunzioni non verificate; privilegiare sempre robustezza ingegneristica, eleganza architetturale e massima cura del dettaglio.

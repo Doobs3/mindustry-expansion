@@ -2,6 +2,8 @@
 
 Da leggere per consultare le specifiche su risorse grezze, filiere di trasformazione a 5 tier e meccaniche industriali del pianeta Athanor.
 
+Catalogo verificabile automaticamente: [data/athanor_recipes.json](data/athanor_recipes.json) (controllato da `python tools/validate_recipes.py`).
+
 ## Sommario
 - [1. Principi Architetturali e Filosofia di Design](#1-principi-architetturali-e-filosofia-di-design)
   - [1.1 Convenzione Grafica dei Diagrammi di Filiera (Legenda)](#11-convenzione-grafica-dei-diagrammi-di-filiera-legenda)

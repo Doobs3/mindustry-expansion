@@ -16,9 +16,9 @@ Elenca sia le cartelle principali sia i sottomoduli applicativi, così è chiaro
 | `src/test/java/quintessence/` | Test unitari Java (JUnit) |
 | `assets/bundles/` | Localizzazioni IT/EN della mod |
 | `assets/sprites/` | Sprite della mod (blocchi, item, icone) |
-| `tools/` | Script Python di supporto al progetto (es. generazione sprite placeholder) |
+| `tools/` | Script Python di supporto al progetto (sprite placeholder, validatore catalogo ricette `validate_recipes.py`) |
 | `tests/` | Test Python di fumo e smoke test di integrazione server Mindustry |
-| `docs/` | Roadmap, changelog, decisioni, specifica canonica `ATHANOR_MECHANICS.md`, piani milestone (`plans/`) e riferimenti vanilla (`reference/`) |
+| `docs/` | Roadmap, changelog, decisioni, specifica canonica `ATHANOR_MECHANICS.md`, dati verificabili (`data/`), piani milestone (`plans/`) e riferimenti vanilla (`reference/`) |
 | `scripts/` | Script del framework `ai-dev-framework`: non si modificano qui |
 | `gradle/` | Gradle Wrapper per build e test ripetibili |
 
@@ -56,6 +56,7 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 │   ├── ATHANOR_MECHANICS.md
 │   ├── brainstorming_expansion.md
 │   ├── CHANGELOG.md
+│   ├── data/
 │   ├── DECISIONS.md
 │   ├── LIBRERIE.md
 │   ├── plans/
@@ -92,8 +93,10 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 ├── tests/
 │   ├── conftest.py
 │   ├── test_fumo.py
-│   └── test_mod_smoke.py
+│   ├── test_mod_smoke.py
+│   └── test_recipes_catalog.py
 └── tools/
-    └── gen_placeholder_sprites.py
+    ├── gen_placeholder_sprites.py
+    └── validate_recipes.py
 ```
 <!-- STRUCTURE_TREE_END -->
