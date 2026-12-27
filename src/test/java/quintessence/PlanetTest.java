@@ -11,9 +11,10 @@ class PlanetTest {
 
     @Test
     void testAthanorOrbitalConstants() {
-        assertEquals(4.2f, Balance.ATHANOR_ORBIT_RADIUS, 1e-6f,
-                "Raggio orbita Athanor deve essere 4.2f (§1, M1-3)");
-        assertTrue(Balance.ATHANOR_ORBIT_RADIUS > 0.0f, "Raggio orbita deve essere positivo");
+        // Planets.sun in Mindustry v160 ha raggio 4.0f: un'orbita fissa <= 5.42f interseca il Sole.
+        assertEquals(1.2f, Balance.ATHANOR_RADIUS, 1e-6f,
+                "Raggio di Athanor deve essere 1.2f");
+        assertTrue(Balance.ATHANOR_RADIUS > 0.0f, "Raggio pianeta deve essere positivo");
 
         assertEquals(180.0f, Balance.ATHANOR_ORBIT_TIME, 1e-6f,
                 "Periodo orbitale Athanor deve essere 180.0f (§1, M1-3)");

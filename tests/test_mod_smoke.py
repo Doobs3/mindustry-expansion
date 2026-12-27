@@ -113,6 +113,29 @@ def test_environment_blocks_present(tmp_path: Path):
 
 
 @pytest.mark.mod_smoke
+def test_environment_sprites_match_variants(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+    sprites_dir = Path(__file__).resolve().parent.parent / "assets" / "sprites"
+
+    missing: list[str] = []
+    for block in data.get("blocks", []):
+        if "variants" not in block:
+            continue
+        short_name = block["name"].removeprefix("quintessence-")
+        variants = block["variants"]
+        if variants == 0:
+            if not (sprites_dir / f"{short_name}.png").is_file():
+                missing.append(f"{short_name}.png (variants=0)")
+        else:
+            for idx in range(1, variants + 1):
+                candidate = sprites_dir / f"{short_name}{idx}.png"
+                if not candidate.is_file():
+                    missing.append(f"{short_name}{idx}.png (variants={variants})")
+
+    assert not missing, f"Sprite mancanti per varianti ambiente (causa 'oh no'): {missing}"
+
+
+@pytest.mark.mod_smoke
 def test_athanor_planet_registered(tmp_path: Path):
     data, _ = _run_headless_server(tmp_path)
 
@@ -125,7 +148,18 @@ def test_athanor_planet_registered(tmp_path: Path):
 
     athanor = planet_map["quintessence-athanor"]
     assert athanor["startSector"] == 10, f"startSector errato: {athanor['startSector']} != 10"
-    assert abs(athanor["orbitRadius"] - 4.2) < 1e-4, f"orbitRadius errato: {athanor['orbitRadius']} != 4.2"
+    assert athanor.get("accessible") is True, "Athanor deve essere accessibile"
+    assert athanor.get("sectorCount", 0) > athanor["startSector"], (
+        f"Settore iniziale {athanor['startSector']} fuori range (sectorCount={athanor.get('sectorCount')})"
+    )
+    # Planets.sun in Mindustry v160 ha raggio 4.0f: Athanor deve orbitare ben oltre Sole + raggio + atmosfera.
+    min_safe_orbit = 4.0 + athanor["radius"] + athanor["atmosphereRadOut"]
+    assert athanor["orbitRadius"] > min_safe_orbit, (
+        f"orbitRadius troppo vicino al Sole: {athanor['orbitRadius']} <= {min_safe_orbit}"
+    )
+    assert athanor.get("overlapsSibling") is False, (
+        "L'orbita di Athanor interseca un altro corpo del sistema solare"
+    )
     assert abs(athanor["orbitTime"] - 180.0) < 1e-4, f"orbitTime errato: {athanor['orbitTime']} != 180.0"
     assert athanor["generator"] == "AthanorPlanetGenerator", (
         f"Generatore errato: {athanor['generator']} != AthanorPlanetGenerator"

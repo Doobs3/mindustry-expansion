@@ -15,7 +15,7 @@ public final class QuintessencePlanets {
     public static Planet athanor;
 
     public static void load() {
-        athanor = new Planet("athanor", Planets.sun, 1.2f, 2) {{
+        athanor = new Planet("athanor", Planets.sun, Balance.ATHANOR_RADIUS, 2) {{
             generator = new AthanorPlanetGenerator();
             meshLoader = () -> new HexMesh(this, 5);
             atmosphereColor = Color.valueOf("4a6b82");
@@ -23,7 +23,7 @@ public final class QuintessencePlanets {
             atmosphereRadIn = 0.02f;
             atmosphereRadOut = Balance.ATHANOR_ATMOSPHERE_RAD;
             startSector = Balance.ATHANOR_START_SECTOR;
-            orbitRadius = Balance.ATHANOR_ORBIT_RADIUS;
+            // Non sovrascrivere orbitRadius: il costruttore di Planet posiziona Athanor fuori dal Sole e dai fratelli.
             orbitTime = Balance.ATHANOR_ORBIT_TIME;
             alwaysUnlocked = true;
             accessible = true;

@@ -379,7 +379,7 @@ public final class Balance {
     public static final int TECH_COST_COAL_GEN_IRON = 100;
 
     // Parametri Pianeta Athanor (§1, M1-3)
-    public static final float ATHANOR_ORBIT_RADIUS = 4.2f;
+    public static final float ATHANOR_RADIUS = 1.2f;
     public static final float ATHANOR_ORBIT_TIME = 180.0f;
     public static final int ATHANOR_START_SECTOR = 10;
     public static final float ATHANOR_ATMOSPHERE_RAD = 0.22f;

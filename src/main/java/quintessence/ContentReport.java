@@ -39,6 +39,10 @@ public final class ContentReport {
                     if(block.isFloor() && block.asFloor().wallOre) {
                         obj.put("wallOre", true);
                     }
+                    if((block instanceof mindustry.world.blocks.environment.Floor && !(block instanceof mindustry.world.blocks.environment.OreBlock))
+                        || block instanceof mindustry.world.blocks.environment.StaticWall) {
+                        obj.put("variants", block.variants);
+                    }
                     if("quintessence-coal-generator".equals(block.name)) {
                         boolean hasRequiredLiquid = block.findConsumer(
                             c -> c instanceof mindustry.world.consumers.ConsumeLiquidBase && !c.optional
@@ -77,8 +81,24 @@ public final class ContentReport {
                     Jval obj = Jval.newObject();
                     obj.put("name", planet.name);
                     obj.put("startSector", planet.startSector);
+                    obj.put("accessible", planet.accessible);
+                    obj.put("sectorCount", planet.sectors != null ? planet.sectors.size : 0);
+                    obj.put("radius", planet.radius);
+                    obj.put("atmosphereRadOut", planet.atmosphereRadOut);
                     obj.put("orbitRadius", planet.orbitRadius);
                     obj.put("orbitTime", planet.orbitTime);
+                    boolean overlapsSibling = false;
+                    if(planet.parent != null && planet.parent.children != null) {
+                        for(var sibling : planet.parent.children) {
+                            if(sibling == planet) continue;
+                            float minDist = planet.radius + sibling.radius;
+                            if(Math.abs(planet.orbitRadius - sibling.orbitRadius) < minDist) {
+                                overlapsSibling = true;
+                                break;
+                            }
+                        }
+                    }
+                    obj.put("overlapsSibling", overlapsSibling);
                     obj.put("generator", planet.generator != null ? planet.generator.getClass().getSimpleName() : "none");
                     obj.put("defaultCore", planet.defaultCore != null ? planet.defaultCore.name : "none");
                     obj.put("hasTechTree", planet.techTree != null);

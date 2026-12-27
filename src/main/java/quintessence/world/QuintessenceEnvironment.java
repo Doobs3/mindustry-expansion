@@ -30,11 +30,11 @@ public final class QuintessenceEnvironment {
     public static Block wallOreIron, wallOreCopper, wallOreBauxite, wallOreTitanium;
 
     public static void load() {
-        athanorRock = new Floor("athanor-rock");
+        athanorRock = new Floor("athanor-rock", 0);
 
-        saltFlat = new Floor("salt-flat");
+        saltFlat = new Floor("salt-flat", 0);
 
-        shallowBrine = new Floor("shallow-brine") {{
+        shallowBrine = new Floor("shallow-brine", 0) {{
             isLiquid = true;
             shallow = true;
             liquidDrop = QuintessenceLiquids.brine;
@@ -43,7 +43,7 @@ public final class QuintessenceEnvironment {
             statusDuration = 60.0f;
         }};
 
-        deepBrine = new Floor("deep-brine") {{
+        deepBrine = new Floor("deep-brine", 0) {{
             isLiquid = true;
             liquidDrop = QuintessenceLiquids.brine;
             drownTime = Balance.BRINE_DEEP_DROWN_TIME;
@@ -51,9 +51,11 @@ public final class QuintessenceEnvironment {
             statusDuration = 120.0f;
         }};
 
-        athanorCliff = new StaticWall("athanor-cliff");
+        athanorCliff = new StaticWall("athanor-cliff") {{
+            variants = 0;
+        }};
 
-        athanorCrudeOil = new Floor("athanor-crude-oil") {{
+        athanorCrudeOil = new Floor("athanor-crude-oil", 0) {{
             isLiquid = true;
             shallow = true;
             liquidDrop = QuintessenceLiquids.crudeOil;
@@ -62,11 +64,11 @@ public final class QuintessenceEnvironment {
             statusDuration = 120.0f;
         }};
 
-        athanorOilShale = new Floor("athanor-oil-shale") {{
+        athanorOilShale = new Floor("athanor-oil-shale", 0) {{
             attributes.set(Attribute.oil, Balance.OIL_SHALE_ATTRIBUTE);
         }};
 
-        athanorIrradiatedGround = new Floor("athanor-irradiated-ground") {{
+        athanorIrradiatedGround = new Floor("athanor-irradiated-ground", 0) {{
             placeableOn = false;
             speedMultiplier = Balance.IRRADIATED_GROUND_SPEED_MULT;
             damageTaken = Balance.IRRADIATED_GROUND_DAMAGE_PER_TICK;
