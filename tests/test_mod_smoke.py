@@ -118,6 +118,15 @@ def test_environment_sprites_match_variants(tmp_path: Path):
     # Mods.getPage in Mindustry v160 assegna a PageType.environment solo i file in sprites/blocks/environment/.
     env_sprites_dir = Path(__file__).resolve().parent.parent / "assets" / "sprites" / "blocks" / "environment"
 
+    ore_without_variants = [
+        block["name"]
+        for block in data.get("blocks", [])
+        if block["name"].startswith("quintessence-ore-") and "variants" not in block
+    ]
+    assert not ore_without_variants, (
+        f"ContentReport non espone 'variants' per questi OreBlock (test cieco): {ore_without_variants}"
+    )
+
     missing: list[str] = []
     for block in data.get("blocks", []):
         if "variants" not in block:

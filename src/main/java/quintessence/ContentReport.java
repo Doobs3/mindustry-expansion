@@ -39,7 +39,7 @@ public final class ContentReport {
                     if(block.isFloor() && block.asFloor().wallOre) {
                         obj.put("wallOre", true);
                     }
-                    if((block instanceof mindustry.world.blocks.environment.Floor && !(block instanceof mindustry.world.blocks.environment.OreBlock))
+                    if(block instanceof mindustry.world.blocks.environment.Floor
                         || block instanceof mindustry.world.blocks.environment.StaticWall) {
                         obj.put("variants", block.variants);
                     }

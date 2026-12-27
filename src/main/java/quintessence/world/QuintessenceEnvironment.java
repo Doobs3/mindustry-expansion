@@ -115,15 +115,19 @@ public final class QuintessenceEnvironment {
         // Filoni a parete per Plasma Bore / Large Plasma Bore (§9.1, §9.2.E)
         wallOreIron = new OreBlock("ore-wall-iron", QuintessenceItems.ironOre) {{
             wallOre = true;
+            variants = 0;
         }};
         wallOreCopper = new OreBlock("ore-wall-copper", QuintessenceItems.copperOre) {{
             wallOre = true;
+            variants = 0;
         }};
         wallOreBauxite = new OreBlock("ore-wall-bauxite", QuintessenceItems.bauxite) {{
             wallOre = true;
+            variants = 0;
         }};
         wallOreTitanium = new OreBlock("ore-wall-titanium", QuintessenceItems.titaniumOre) {{
             wallOre = true;
+            variants = 0;
         }};
     }
 }
