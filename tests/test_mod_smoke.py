@@ -278,6 +278,53 @@ EXPECTED_TECH_TREE_NODES = {
     "quintessence-chlor-alkali-cell",
     "quintessence-bioplastic-cell",
     "quintessence-biogas-cell",
+    # Tier 3 Offshore & Tier 4 (M4)
+    "quintessence-algal-biomass",
+    "quintessence-titanium-ore",
+    "quintessence-uranium-ore",
+    "quintessence-titanium",
+    "quintessence-carbide",
+    "quintessence-silicon-wafer",
+    "quintessence-fissile-fuel-rods",
+    "quintessence-radioactive-waste",
+    "quintessence-depleted-uranium",
+    "quintessence-chemical-slag",
+    "quintessence-acid",
+    "quintessence-acid-waste",
+    "quintessence-cryofluid",
+    "quintessence-hot-cryofluid",
+    "quintessence-offshore-bio-farm",
+    "quintessence-offshore-oil-rig",
+    "quintessence-coastal-oil-terminal",
+    "quintessence-acid-synthesis-reactor",
+    "quintessence-cracking-unit",
+    "quintessence-bauxite-leaching-vat",
+    "quintessence-slag-neutralizer",
+    "quintessence-slag-bio-filter",
+    "quintessence-bio-filter-cell",
+    "quintessence-titanium-purifier",
+    "quintessence-carbide-sintering-furnace",
+    "quintessence-cryo-mixer",
+    "quintessence-cryo-chiller",
+    "quintessence-impact-drill",
+    "quintessence-blast-drill",
+    "quintessence-uranium-centrifuge",
+    "quintessence-fission-plant",
+    "quintessence-waste-cooling-pool",
+    "quintessence-waste-reprocessor",
+    "quintessence-hazmat-unit-bay",
+    "quintessence-heavy-payload-conveyor",
+    "quintessence-heavy-payload-router",
+    "quintessence-module-silo",
+    "quintessence-mechanical-workshop",
+    "quintessence-clean-room",
+    "quintessence-ordnance-yard",
+    "quintessence-unit-assembler-t4",
+    "quintessence-cargo-drone-factory",
+    "quintessence-cargo-drone-hangar",
+    "quintessence-cargo-drone-dock",
+    "quintessence-cargo-load-station",
+    "quintessence-cargo-unload-station",
 }
 
 
@@ -438,6 +485,110 @@ def test_t3_content_present(tmp_path: Path):
     }
     for name in expected_blocks:
         assert name in block_names, f"Blocco M3 mancante nei contenuti caricati: {name}"
+
+
+@pytest.mark.mod_smoke
+def test_t4_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    liquid_names = {liquid["name"] for liquid in data.get("liquids", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+    macromodule_names = {m["name"] for m in data.get("macromodules", [])}
+    unit_names = {u["name"] for u in data.get("units", [])}
+
+    for name in {
+        "quintessence-algal-biomass",
+        "quintessence-titanium-ore",
+        "quintessence-uranium-ore",
+        "quintessence-titanium",
+        "quintessence-carbide",
+        "quintessence-silicon-wafer",
+        "quintessence-fissile-fuel-rods",
+        "quintessence-radioactive-waste",
+        "quintessence-depleted-uranium",
+        "quintessence-chemical-slag",
+    }:
+        assert name in item_names, f"Item M4 mancante nei contenuti caricati: {name}"
+
+    for name in {
+        "quintessence-acid",
+        "quintessence-acid-waste",
+        "quintessence-cryofluid",
+        "quintessence-hot-cryofluid",
+    }:
+        assert name in liquid_names, f"Liquido M4 mancante nei contenuti caricati: {name}"
+
+    for name in {
+        "quintessence-cargo-drone-t4",
+        "quintessence-tanker-barge",
+        "quintessence-hazmat-unit",
+        "quintessence-ballistic-tank-t4",
+    }:
+        assert name in unit_names, f"Unità M4 mancante nei contenuti caricati: {name}"
+
+    for name in {
+        "quintessence-heavy-mech-frame",
+        "quintessence-vectored-propulsion-module",
+        "quintessence-avionics-guidance-module",
+        "quintessence-kinetic-turret-module",
+        "quintessence-saturation-launcher-module",
+    }:
+        assert name in macromodule_names, f"Macromodulo 2x2 M4 mancante: {name}"
+        assert name not in block_names, f"Macromodulo 2x2 non deve comparire come blocco piazzabile: {name}"
+
+    expected_env = {
+        "quintessence-athanor-irradiated-ground",
+        "quintessence-ore-titanium-poor",
+        "quintessence-ore-titanium",
+        "quintessence-ore-titanium-rich",
+        "quintessence-ore-wall-titanium",
+        "quintessence-ore-uranium-poor",
+        "quintessence-ore-uranium",
+        "quintessence-ore-uranium-rich",
+    }
+    for name in expected_env:
+        assert name in block_names, f"Blocco ambientale M4 mancante: {name}"
+
+    block_map = {block["name"]: block for block in data.get("blocks", [])}
+    assert block_map["quintessence-ore-wall-titanium"].get("wallOre") is True
+
+    expected_blocks = {
+        "quintessence-offshore-bio-farm",
+        "quintessence-offshore-oil-rig",
+        "quintessence-coastal-oil-terminal",
+        "quintessence-acid-synthesis-reactor",
+        "quintessence-cracking-unit",
+        "quintessence-bauxite-leaching-vat",
+        "quintessence-slag-neutralizer",
+        "quintessence-slag-bio-filter",
+        "quintessence-bio-filter-cell",
+        "quintessence-titanium-purifier",
+        "quintessence-carbide-sintering-furnace",
+        "quintessence-cryo-mixer",
+        "quintessence-cryo-chiller",
+        "quintessence-impact-drill",
+        "quintessence-blast-drill",
+        "quintessence-uranium-centrifuge",
+        "quintessence-fission-plant",
+        "quintessence-waste-cooling-pool",
+        "quintessence-waste-reprocessor",
+        "quintessence-hazmat-unit-bay",
+        "quintessence-heavy-payload-conveyor",
+        "quintessence-heavy-payload-router",
+        "quintessence-module-silo",
+        "quintessence-mechanical-workshop",
+        "quintessence-clean-room",
+        "quintessence-ordnance-yard",
+        "quintessence-unit-assembler-t4",
+        "quintessence-cargo-drone-factory",
+        "quintessence-cargo-drone-hangar",
+        "quintessence-cargo-drone-dock",
+        "quintessence-cargo-load-station",
+        "quintessence-cargo-unload-station",
+    }
+    for name in expected_blocks:
+        assert name in block_names, f"Blocco M4 mancante nei contenuti caricati: {name}"
 
 
 

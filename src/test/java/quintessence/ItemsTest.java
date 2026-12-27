@@ -75,5 +75,16 @@ class ItemsTest {
         assertTrue(Balance.LPG_FLAMMABILITY > Balance.NAPHTHA_FLAMMABILITY);
         assertTrue(Balance.HYDROGEN_FLAMMABILITY > Balance.LPG_FLAMMABILITY);
     }
+
+    @Test
+    void testTier4ItemsAndFluidsProperties() {
+        assertEquals(4, Balance.TITANIUM_ORE_HARDNESS);
+        assertEquals(5, Balance.URANIUM_ORE_HARDNESS);
+        assertTrue(Balance.TITANIUM_COST > Balance.STEEL_COST);
+        assertTrue(Balance.CARBIDE_COST > Balance.TITANIUM_COST);
+        assertTrue(Balance.CRYOFLUID_HEAT_CAPACITY > Balance.PURIFIED_WATER_HEAT_CAPACITY);
+        assertTrue(Balance.CRYOFLUID_TEMPERATURE < Balance.HOT_CRYOFLUID_TEMPERATURE);
+        assertTrue(Balance.RADIOACTIVE_WASTE_RADIOACTIVITY > Balance.URANIUM_ORE_RADIOACTIVITY);
+    }
 }
 

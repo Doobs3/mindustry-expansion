@@ -22,6 +22,7 @@ import mindustry.world.blocks.production.GenericCrafter;
 import mindustry.world.blocks.production.Pump;
 import mindustry.world.blocks.production.Separator;
 import mindustry.world.blocks.storage.CoreBlock;
+import mindustry.world.consumers.ConsumeItemFilter;
 import mindustry.world.consumers.ConsumeLiquidFilter;
 import quintessence.Balance;
 import quintessence.QuintessenceItems;
@@ -36,6 +37,7 @@ import quintessence.world.blocks.power.SodiumBattery;
 import quintessence.world.blocks.power.SteamCogenerationTurbine;
 import quintessence.world.blocks.production.CogenerationCrafter;
 import quintessence.world.blocks.production.PurityDrill;
+import quintessence.world.blocks.storage.AthanorCoreBlock;
 
 /**
  * Registrazione di tutti i blocchi funzionali e operativi di Tier 1 per Athanor.
@@ -182,7 +184,7 @@ public final class QuintessenceBlocks {
             itemDuration = 90.0f;
             hasLiquids = true;
             liquidCapacity = 30.0f;
-            consumeItem(Items.coal);
+            consume(new ConsumeItemFilter(i -> i == Items.coal || i == QuintessenceItems.algalBiomass));
             consume(new ConsumeLiquidFilter(
                 l -> l == QuintessenceLiquids.brine || l == QuintessenceLiquids.purifiedWater,
                 Balance.COAL_GEN_WATER_USAGE
@@ -408,7 +410,7 @@ public final class QuintessenceBlocks {
         }};
 
         // --- CORE INIZIALE ---
-        coreHearth = new CoreBlock("core-hearth") {{
+        coreHearth = new AthanorCoreBlock("core-hearth") {{
             requirements(Category.effect, ItemStack.with(QuintessenceItems.iron, 1000, Items.copper, 800));
             size = 3;
             health = 1400;
@@ -419,6 +421,7 @@ public final class QuintessenceBlocks {
         }};
 
         QuintessenceTier3Blocks.load();
+        QuintessenceTier4Blocks.load();
     }
 }
 

@@ -121,4 +121,14 @@ class PlanetTest {
         assertFalse(AthanorBiome.isOilShaleNoise(0.64f));
         assertTrue(AthanorBiome.isOilShaleNoise(0.65f));
     }
+
+    @Test
+    void testTier4TitaniumAndUraniumNoiseThresholds() {
+        assertEquals(AthanorBiome.WallOreType.NONE, AthanorBiome.wallOreForNoise(0.10f, 0.10f, 0.10f, 0.64f));
+        assertEquals(AthanorBiome.WallOreType.TITANIUM, AthanorBiome.wallOreForNoise(0.10f, 0.10f, 0.10f, 0.65f));
+        assertFalse(AthanorBiome.isTitaniumOreNoise(0.70f));
+        assertTrue(AthanorBiome.isTitaniumOreNoise(0.71f));
+        assertFalse(AthanorBiome.isUraniumOreNoise(0.75f));
+        assertTrue(AthanorBiome.isUraniumOreNoise(0.76f));
+    }
 }

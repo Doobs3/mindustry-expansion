@@ -102,6 +102,7 @@ public final class QuintessenceTechTree {
             nodeProduce(Items.silicon, () -> {});
 
             QuintessenceTier3TechTree.attachNodes();
+            QuintessenceTier4TechTree.attachNodes();
         });
     }
 
@@ -161,6 +162,7 @@ public final class QuintessenceTechTree {
         Items.graphite.shownPlanets.add(QuintessencePlanets.athanor);
         Items.metaglass.shownPlanets.add(QuintessencePlanets.athanor);
         QuintessenceTier3TechTree.setupShownPlanets();
+        QuintessenceTier4TechTree.setupShownPlanets();
     }
 }
 

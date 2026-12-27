@@ -18,13 +18,16 @@ public final class QuintessenceEnvironment {
 
     public static Block athanorRock, saltFlat, shallowBrine, deepBrine, athanorCliff;
     public static Block athanorCrudeOil, athanorOilShale;
+    public static Block athanorIrradiatedGround;
     public static Block oreIronPoor, oreIron, oreIronRich;
     public static Block oreCopperPoor, oreCopper, oreCopperRich;
     public static Block oreCoalPoor, oreCoal, oreCoalRich;
     public static Block oreBauxitePoor, oreBauxite, oreBauxiteRich;
     public static Block oreLeadPoor, oreLead, oreLeadRich;
+    public static Block oreTitaniumPoor, oreTitanium, oreTitaniumRich;
+    public static Block oreUraniumPoor, oreUranium, oreUraniumRich;
     public static Block oreMineralSalt;
-    public static Block wallOreIron, wallOreCopper, wallOreBauxite;
+    public static Block wallOreIron, wallOreCopper, wallOreBauxite, wallOreTitanium;
 
     public static void load() {
         athanorRock = new Floor("athanor-rock");
@@ -63,6 +66,14 @@ public final class QuintessenceEnvironment {
             attributes.set(Attribute.oil, Balance.OIL_SHALE_ATTRIBUTE);
         }};
 
+        athanorIrradiatedGround = new Floor("athanor-irradiated-ground") {{
+            placeableOn = false;
+            speedMultiplier = Balance.IRRADIATED_GROUND_SPEED_MULT;
+            damageTaken = Balance.IRRADIATED_GROUND_DAMAGE_PER_TICK;
+            status = StatusEffects.corroded;
+            statusDuration = 120.0f;
+        }};
+
         // Filoni minerari Ferro T1
         oreIronPoor = new PurityOreBlock("ore-iron-poor", QuintessenceItems.ironOre, Purity.POOR);
         oreIron = new PurityOreBlock("ore-iron", QuintessenceItems.ironOre, Purity.NORMAL);
@@ -87,6 +98,15 @@ public final class QuintessenceEnvironment {
         oreLead = new PurityOreBlock("ore-lead", Items.lead, Purity.NORMAL);
         oreLeadRich = new PurityOreBlock("ore-lead-rich", Items.lead, Purity.RICH);
 
+        // Filoni minerari Titanio e Uranio T4
+        oreTitaniumPoor = new PurityOreBlock("ore-titanium-poor", QuintessenceItems.titaniumOre, Purity.POOR);
+        oreTitanium = new PurityOreBlock("ore-titanium", QuintessenceItems.titaniumOre, Purity.NORMAL);
+        oreTitaniumRich = new PurityOreBlock("ore-titanium-rich", QuintessenceItems.titaniumOre, Purity.RICH);
+
+        oreUraniumPoor = new PurityOreBlock("ore-uranium-poor", QuintessenceItems.uraniumOre, Purity.POOR);
+        oreUranium = new PurityOreBlock("ore-uranium", QuintessenceItems.uraniumOre, Purity.NORMAL);
+        oreUraniumRich = new PurityOreBlock("ore-uranium-rich", QuintessenceItems.uraniumOre, Purity.RICH);
+
         // Giacimento raro di Sale Minerale su saline (salt-flat)
         oreMineralSalt = new PurityOreBlock("ore-mineral-salt", QuintessenceItems.mineralSalt, Purity.NORMAL);
 
@@ -98,6 +118,9 @@ public final class QuintessenceEnvironment {
             wallOre = true;
         }};
         wallOreBauxite = new OreBlock("ore-wall-bauxite", QuintessenceItems.bauxite) {{
+            wallOre = true;
+        }};
+        wallOreTitanium = new OreBlock("ore-wall-titanium", QuintessenceItems.titaniumOre) {{
             wallOre = true;
         }};
     }

@@ -28,7 +28,8 @@ public enum AthanorBiome {
         NONE,
         IRON,
         COPPER,
-        BAUXITE
+        BAUXITE,
+        TITANIUM
     }
 
     public static WallOreType wallOreForNoise(float ironNoise, float copperNoise) {
@@ -42,6 +43,21 @@ public enum AthanorBiome {
         if(base != WallOreType.NONE) return base;
         if(bauxiteNoise > Balance.ATHANOR_WALL_ORE_BAUXITE_THRESHOLD) return WallOreType.BAUXITE;
         return WallOreType.NONE;
+    }
+
+    public static WallOreType wallOreForNoise(float ironNoise, float copperNoise, float bauxiteNoise, float titaniumNoise) {
+        WallOreType base = wallOreForNoise(ironNoise, copperNoise, bauxiteNoise);
+        if(base != WallOreType.NONE) return base;
+        if(titaniumNoise > Balance.ATHANOR_WALL_ORE_TITANIUM_THRESHOLD) return WallOreType.TITANIUM;
+        return WallOreType.NONE;
+    }
+
+    public static boolean isTitaniumOreNoise(float titaniumNoise) {
+        return titaniumNoise > Balance.ATHANOR_ORE_TITANIUM_THRESHOLD;
+    }
+
+    public static boolean isUraniumOreNoise(float uraniumNoise) {
+        return uraniumNoise > Balance.ATHANOR_ORE_URANIUM_THRESHOLD;
     }
 
     public static boolean isScrapOreNoise(float scrapNoise) {

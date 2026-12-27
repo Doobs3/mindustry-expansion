@@ -27,10 +27,15 @@ public final class ContentReport {
             root.put("items", items);
 
             Jval blocks = Jval.newArray();
+            Jval macromodules = Jval.newArray();
             Vars.content.blocks().each(block -> {
                 if(isModContent(block)) {
                     Jval obj = Jval.newObject();
                     obj.put("name", block.name);
+                    if(block instanceof quintessence.world.blocks.payload.MacromoduleBlock) {
+                        macromodules.add(obj);
+                        return;
+                    }
                     if(block.isFloor() && block.asFloor().wallOre) {
                         obj.put("wallOre", true);
                     }
@@ -44,6 +49,17 @@ public final class ContentReport {
                 }
             });
             root.put("blocks", blocks);
+            root.put("macromodules", macromodules);
+
+            Jval units = Jval.newArray();
+            Vars.content.units().each(unit -> {
+                if(isModContent(unit)) {
+                    Jval obj = Jval.newObject();
+                    obj.put("name", unit.name);
+                    units.add(obj);
+                }
+            });
+            root.put("units", units);
 
             Jval liquids = Jval.newArray();
             Vars.content.liquids().each(liquid -> {

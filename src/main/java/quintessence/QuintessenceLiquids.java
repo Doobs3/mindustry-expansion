@@ -10,6 +10,7 @@ public final class QuintessenceLiquids {
     public static Liquid brine, purifiedWater, steam, exhaustSteam;
     public static Liquid bioNutrients, crudeOil, lpg, naphtha, bitumen;
     public static Liquid hydrogen, ozone, chlorine, causticSoda;
+    public static Liquid acid, acidWaste, cryofluid, hotCryofluid;
 
     public static void load() {
         brine = new Liquid("brine", Color.valueOf("597194")) {{
@@ -94,6 +95,32 @@ public final class QuintessenceLiquids {
 
         causticSoda = new Liquid("caustic-soda", Color.valueOf("e1f5fe")) {{
             viscosity = Balance.CAUSTIC_SODA_VISCOSITY;
+            coolant = false;
+        }};
+
+        acid = new Liquid("acid", Color.valueOf("d4e157")) {{
+            viscosity = Balance.ACID_VISCOSITY;
+            temperature = Balance.ACID_TEMPERATURE;
+            coolant = false;
+        }};
+
+        acidWaste = new Liquid("acid-waste", Color.valueOf("827717")) {{
+            viscosity = Balance.ACID_WASTE_VISCOSITY;
+            temperature = Balance.ACID_WASTE_TEMPERATURE;
+            coolant = false;
+        }};
+
+        cryofluid = new Liquid("cryofluid", Color.valueOf("6ecdec")) {{
+            viscosity = Balance.CRYOFLUID_VISCOSITY;
+            temperature = Balance.CRYOFLUID_TEMPERATURE;
+            heatCapacity = Balance.CRYOFLUID_HEAT_CAPACITY;
+            coolant = true;
+        }};
+
+        hotCryofluid = new Liquid("hot-cryofluid", Color.valueOf("ff8a65")) {{
+            viscosity = Balance.HOT_CRYOFLUID_VISCOSITY;
+            temperature = Balance.HOT_CRYOFLUID_TEMPERATURE;
+            heatCapacity = Balance.HOT_CRYOFLUID_HEAT_CAPACITY;
             coolant = false;
         }};
     }

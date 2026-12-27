@@ -109,13 +109,16 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
                 float wallIronN = Simplex.noise2d(seed + 40, 3, 0.6, 1.0 / 24.0, x, y);
                 float wallCopperN = Simplex.noise2d(seed + 41, 3, 0.6, 1.0 / 24.0, x, y);
                 float wallBauxiteN = Simplex.noise2d(seed + 42, 3, 0.6, 1.0 / 24.0, x, y);
-                AthanorBiome.WallOreType wallOre = AthanorBiome.wallOreForNoise(wallIronN, wallCopperN, wallBauxiteN);
+                float wallTitaniumN = Simplex.noise2d(seed + 43, 3, 0.6, 1.0 / 26.0, x, y);
+                AthanorBiome.WallOreType wallOre = AthanorBiome.wallOreForNoise(wallIronN, wallCopperN, wallBauxiteN, wallTitaniumN);
                 if(wallOre == AthanorBiome.WallOreType.IRON) {
                     ore = QuintessenceEnvironment.wallOreIron;
                 } else if(wallOre == AthanorBiome.WallOreType.COPPER) {
                     ore = QuintessenceEnvironment.wallOreCopper;
                 } else if(wallOre == AthanorBiome.WallOreType.BAUXITE) {
                     ore = QuintessenceEnvironment.wallOreBauxite;
+                } else if(wallOre == AthanorBiome.WallOreType.TITANIUM) {
+                    ore = QuintessenceEnvironment.wallOreTitanium;
                 }
                 return;
             }
@@ -193,6 +196,28 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
                 ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreLeadRich :
                       (p == Purity.POOR) ? QuintessenceEnvironment.oreLeadPoor :
                       QuintessenceEnvironment.oreLead;
+                return;
+            }
+
+            // Titanio T4
+            float titaniumN = Simplex.noise2d(seed + 100, 3, 0.6, 1.0 / 26.0, x, y);
+            if(AthanorBiome.isTitaniumOreNoise(titaniumN)) {
+                float pN = (Simplex.noise2d(seed + 101, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
+                int p = AthanorBiome.purityForNoise(pN);
+                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreTitaniumRich :
+                      (p == Purity.POOR) ? QuintessenceEnvironment.oreTitaniumPoor :
+                      QuintessenceEnvironment.oreTitanium;
+                return;
+            }
+
+            // Uranio T4
+            float uraniumN = Simplex.noise2d(seed + 110, 3, 0.6, 1.0 / 30.0, x, y);
+            if(AthanorBiome.isUraniumOreNoise(uraniumN)) {
+                float pN = (Simplex.noise2d(seed + 111, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
+                int p = AthanorBiome.purityForNoise(pN);
+                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreUraniumRich :
+                      (p == Purity.POOR) ? QuintessenceEnvironment.oreUraniumPoor :
+                      QuintessenceEnvironment.oreUranium;
                 return;
             }
 

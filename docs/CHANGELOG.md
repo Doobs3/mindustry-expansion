@@ -7,6 +7,11 @@ Una voce dice cosa cambia per chi usa, non quali file sono stati toccati: quelli
 ## [Non rilasciato]
 
 ### Aggiunto
+- **Milestone M4 (Tier 4 — Macromoduli 2x2, baie 4x4, droni cargo, nucleare, criogenia e offshore):**
+  - Infrastruttura offshore T3 (`offshore-bio-farm` con fotolisi/biomassa algale/bio-filtrazione, `offshore-oil-rig` 4x4 a resa 2.5x, `coastal-oil-terminal` 3x3 e unità `tanker-barge` 800 L).
+  - Chimica, metallurgia e criogenia T4: sintesi acido, cracking bitume, lisciviazione bauxite 2.5x con trattamento scorie (`slag-neutralizer`, `slag-bio-filter`), `bio-filter-cell` (riciclo 80%), purificazione titanio, sinterizzazione carburo, mixer/chiller criogenico a circuito chiuso e trivelle `impact-drill` / `blast-drill`.
+  - Sicurezza nucleare e fallout: centrifuga uranio, centrale a fissione ~5 MW raffreddata a criofluid, vasca raffreddamento scorie con ebollizione a secco (30s), impianto riciclo scorie, terreno irradiato non edificabile (`athanor-irradiated-ground`), unità/baia `hazmat-unit-bay` (acqua 1x / soda caustica 3.5x) e vincolo Non-Core su `core-hearth`.
+  - Macromoduli 2x2 (`BuildPayload` non piazzabili), nastri/smistatori pesanti 2x2 senza ponti, `module-silo` 4x4, tre baie produttive configurabili 4x4 (`mechanical-workshop`, `clean-room`, `ordnance-yard`), assemblatori a due fattori (`unit-assembler-t4` -> `ballistic-tank-t4`, `cargo-drone-factory`) e rete logistica droni cargo T4 (`cargo-drone-hangar`, `cargo-drone-dock` elettrico/chimico, stazioni carico/scarico 40–60 item).
 - **Milestone M3 (Tier 3 — Petrolio, bauxite, cloro-soda e bio-reattore):**
   - Giacimenti T3 (bauxite pavimento/parete, piombo, sale su saline, petrolio/scisti oleosi), trivelle con fluido obbligatorio, perforatore plasma pesante, pompa rotativa, estrattore petrolio, acciaio temprato, elettrolisi diretta bauxite e batteria grande al piombo ([M3-1](plans/M3-1_giacimenti_estrazione_metallurgia_t3.md)).
   - Torre di distillazione frazionata (split per pesantezza del settore), turbina a gas GPL con booster ozono, generatore a nafta, condotte pressurizzate a hop, pompa di rilancio liquidi, compressore gas, torcia di sfiato e serbatoio con valvola di sfogo ([M3-2](plans/M3-2_petrolio_generazione_pressione_t3.md)).
