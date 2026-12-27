@@ -115,7 +115,8 @@ def test_environment_blocks_present(tmp_path: Path):
 @pytest.mark.mod_smoke
 def test_environment_sprites_match_variants(tmp_path: Path):
     data, _ = _run_headless_server(tmp_path)
-    sprites_dir = Path(__file__).resolve().parent.parent / "assets" / "sprites"
+    # Mods.getPage in Mindustry v160 assegna a PageType.environment solo i file in sprites/blocks/environment/.
+    env_sprites_dir = Path(__file__).resolve().parent.parent / "assets" / "sprites" / "blocks" / "environment"
 
     missing: list[str] = []
     for block in data.get("blocks", []):
@@ -124,15 +125,17 @@ def test_environment_sprites_match_variants(tmp_path: Path):
         short_name = block["name"].removeprefix("quintessence-")
         variants = block["variants"]
         if variants == 0:
-            if not (sprites_dir / f"{short_name}.png").is_file():
-                missing.append(f"{short_name}.png (variants=0)")
+            if not (env_sprites_dir / f"{short_name}.png").is_file():
+                missing.append(f"blocks/environment/{short_name}.png (variants=0)")
         else:
             for idx in range(1, variants + 1):
-                candidate = sprites_dir / f"{short_name}{idx}.png"
+                candidate = env_sprites_dir / f"{short_name}{idx}.png"
                 if not candidate.is_file():
-                    missing.append(f"{short_name}{idx}.png (variants={variants})")
+                    missing.append(f"blocks/environment/{short_name}{idx}.png (variants={variants})")
 
-    assert not missing, f"Sprite mancanti per varianti ambiente (causa 'oh no'): {missing}"
+    assert not missing, (
+        f"Sprite ambiente mancanti o nella cartella sbagliata (causa 'oh no' / 'Wrong texture folder'): {missing}"
+    )
 
 
 @pytest.mark.mod_smoke
