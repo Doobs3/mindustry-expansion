@@ -70,6 +70,7 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 ├── gradlew
 ├── gradlew.bat
 ├── icon.png
+├── LICENSE
 ├── mod.hjson
 ├── pyproject.toml
 ├── README.md
