@@ -10,13 +10,11 @@ public class PurityOreBlock extends OreBlock {
     public PurityOreBlock(String name, Item item, int purity) {
         super(name, item);
         this.purity = purity;
-        this.variants = 0;
     }
 
     public PurityOreBlock(String name, int purity) {
         super(name);
         this.purity = purity;
-        this.variants = 0;
     }
 }
 

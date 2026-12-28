@@ -18,6 +18,22 @@ public enum AthanorBiome {
         return CLIFF;
     }
 
+    /** Converte un valore Simplex di Arc in [0, 1] nell'intervallo firmato [-1, 1] atteso da forHeight(). */
+    public static float normalizeSignedNoise(float unitNoise) {
+        return (unitNoise - 0.5f) * 2.0f;
+    }
+
+    /** Pattern a doppia maschera stile SerpuloPlanetGenerator: richiede che entrambi i rumori si discostino dal centro 0.5. */
+    public static boolean isOrePatchMatch(
+        float primaryNoise,
+        float secondaryNoise,
+        float primaryThreshold,
+        float secondaryThreshold
+    ) {
+        return Math.abs(0.5f - primaryNoise) > primaryThreshold
+            && Math.abs(0.5f - secondaryNoise) > secondaryThreshold;
+    }
+
     public static int purityForNoise(float noise) {
         if(noise < 0.25f) return Purity.POOR;
         if(noise >= 0.85f) return Purity.RICH;

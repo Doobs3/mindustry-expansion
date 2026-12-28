@@ -132,4 +132,24 @@ class PlanetTest {
         assertFalse(AthanorBiome.isUraniumOreNoise(0.75f));
         assertTrue(AthanorBiome.isUraniumOreNoise(0.76f));
     }
+
+    @Test
+    void testNormalizeSignedNoiseMapsUnitRangeToAllBiomes() {
+        assertEquals(-0.6f, AthanorBiome.normalizeSignedNoise(0.2f), 1e-5f);
+        assertEquals(AthanorBiome.DEEP_BRINE, AthanorBiome.forHeight(AthanorBiome.normalizeSignedNoise(0.2f)));
+        assertEquals(AthanorBiome.SHALLOW_BRINE, AthanorBiome.forHeight(AthanorBiome.normalizeSignedNoise(0.45f)));
+        assertEquals(AthanorBiome.SALT_FLAT, AthanorBiome.forHeight(AthanorBiome.normalizeSignedNoise(0.55f)));
+        assertEquals(AthanorBiome.ROCK, AthanorBiome.forHeight(AthanorBiome.normalizeSignedNoise(0.75f)));
+        assertEquals(AthanorBiome.CLIFF, AthanorBiome.forHeight(AthanorBiome.normalizeSignedNoise(0.90f)));
+    }
+
+    @Test
+    void testSerpuloStyleOrePatchRequiresBothMasks() {
+        assertFalse(AthanorBiome.isOrePatchMatch(0.50f, 0.50f, 0.22f, 0.37f));
+        assertFalse(AthanorBiome.isOrePatchMatch(0.90f, 0.50f, 0.22f, 0.37f));
+        assertFalse(AthanorBiome.isOrePatchMatch(0.50f, 0.95f, 0.22f, 0.37f));
+        assertTrue(AthanorBiome.isOrePatchMatch(0.80f, 0.92f, 0.22f, 0.37f));
+        assertTrue(AthanorBiome.isOrePatchMatch(0.20f, 0.08f, 0.22f, 0.37f));
+        assertTrue(AthanorBiome.isOrePatchMatch(0.80f, 0.08f, 0.22f, 0.37f));
+    }
 }

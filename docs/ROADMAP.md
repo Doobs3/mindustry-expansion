@@ -18,6 +18,9 @@ Dettaglia solo ciò su cui si lavora adesso: quello che viene dopo resta a grand
 ## Prossimi passi
 In ordine di priorità. Indica le dipendenze.
 - [ ] **T3** — Milestone M5: Tier 5, Lega di Sopratensione, Reattore a Fusione con priming/quench e Macromoduli Endgame.
+- [ ] **T4** — Testing interattivo e debug wireless su Android (dipende da **T3**): validazione end-to-end dell'intero albero tecnologico sul settore iniziale (`10`, campagna esclusa per ora), rifinitura distribuzione risorse/spawn core e riforma sprite edifici/item/unità in stile vanilla.
 
 ## Problemi noti
-- Nessuno al momento.
+- **Spawn del core nel settore `10`:** quando il centro `(width/2, height/2)` cade nella salamoia, il generatore forza una piattaforma circolare artificiale di raggio `8` in mezzo al mare (visibile nello screenshot Android); da sostituire con ricerca di una posizione asciutta naturale in **T4**.
+- **Sprite non ambientali ancora placeholder:** l'ambiente di Athanor è ora derivato dagli asset vanilla (`tools/sync_athanor_env_sprites.py`), ma `core-hearth` e gli altri edifici, item e unità usano ancora sprite placeholder piatti.
+- **Warning statici VSCode (da verificare):** segnalati in `FissionPlantBlock.java` (import `arc.math.Mathf` inutilizzato) e `QuintessenceBlocks.java` (non ancora ispezionato).

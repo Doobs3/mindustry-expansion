@@ -2,6 +2,7 @@ package quintessence.world;
 
 import mindustry.content.Items;
 import mindustry.content.StatusEffects;
+import mindustry.graphics.CacheLayer;
 import mindustry.world.Block;
 import mindustry.world.blocks.environment.Floor;
 import mindustry.world.blocks.environment.OreBlock;
@@ -30,13 +31,14 @@ public final class QuintessenceEnvironment {
     public static Block wallOreIron, wallOreCopper, wallOreBauxite, wallOreTitanium;
 
     public static void load() {
-        athanorRock = new Floor("athanor-rock", 0);
+        athanorRock = new Floor("athanor-rock", 4);
 
         saltFlat = new Floor("salt-flat", 0);
 
         shallowBrine = new Floor("shallow-brine", 0) {{
             isLiquid = true;
             shallow = true;
+            cacheLayer = CacheLayer.water;
             liquidDrop = QuintessenceLiquids.brine;
             speedMultiplier = Balance.BRINE_SHALLOW_SPEED_MULT;
             status = StatusEffects.wet;
@@ -45,6 +47,7 @@ public final class QuintessenceEnvironment {
 
         deepBrine = new Floor("deep-brine", 0) {{
             isLiquid = true;
+            cacheLayer = CacheLayer.water;
             liquidDrop = QuintessenceLiquids.brine;
             drownTime = Balance.BRINE_DEEP_DROWN_TIME;
             status = StatusEffects.wet;
@@ -52,23 +55,24 @@ public final class QuintessenceEnvironment {
         }};
 
         athanorCliff = new StaticWall("athanor-cliff") {{
-            variants = 0;
+            variants = 2;
         }};
 
         athanorCrudeOil = new Floor("athanor-crude-oil", 0) {{
             isLiquid = true;
             shallow = true;
+            cacheLayer = CacheLayer.tar;
             liquidDrop = QuintessenceLiquids.crudeOil;
             speedMultiplier = Balance.CRUDE_OIL_SPEED_MULT;
             status = StatusEffects.tarred;
             statusDuration = 120.0f;
         }};
 
-        athanorOilShale = new Floor("athanor-oil-shale", 0) {{
+        athanorOilShale = new Floor("athanor-oil-shale", 3) {{
             attributes.set(Attribute.oil, Balance.OIL_SHALE_ATTRIBUTE);
         }};
 
-        athanorIrradiatedGround = new Floor("athanor-irradiated-ground", 0) {{
+        athanorIrradiatedGround = new Floor("athanor-irradiated-ground", 4) {{
             placeableOn = false;
             speedMultiplier = Balance.IRRADIATED_GROUND_SPEED_MULT;
             damageTaken = Balance.IRRADIATED_GROUND_DAMAGE_PER_TICK;
@@ -115,19 +119,15 @@ public final class QuintessenceEnvironment {
         // Filoni a parete per Plasma Bore / Large Plasma Bore (§9.1, §9.2.E)
         wallOreIron = new OreBlock("ore-wall-iron", QuintessenceItems.ironOre) {{
             wallOre = true;
-            variants = 0;
         }};
         wallOreCopper = new OreBlock("ore-wall-copper", QuintessenceItems.copperOre) {{
             wallOre = true;
-            variants = 0;
         }};
         wallOreBauxite = new OreBlock("ore-wall-bauxite", QuintessenceItems.bauxite) {{
             wallOre = true;
-            variants = 0;
         }};
         wallOreTitanium = new OreBlock("ore-wall-titanium", QuintessenceItems.titaniumOre) {{
             wallOre = true;
-            variants = 0;
         }};
     }
 }

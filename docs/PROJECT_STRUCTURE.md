@@ -19,7 +19,7 @@ Elenca sia le cartelle principali sia i sottomoduli applicativi, così è chiaro
 | `src/test/java/quintessence/` | Test unitari Java (JUnit) |
 | `assets/bundles/` | Localizzazioni IT/EN della mod |
 | `assets/sprites/` | Sprite della mod (blocchi, item, icone) |
-| `tools/` | Script Python di supporto al progetto (sprite placeholder, validatore catalogo ricette `validate_recipes.py`) |
+| `tools/` | Script Python di supporto al progetto (sprite placeholder, sincronizzazione sprite ambiente `sync_athanor_env_sprites.py`, validatore catalogo ricette `validate_recipes.py`) |
 | `tests/` | Test Python di fumo e smoke test di integrazione server Mindustry |
 | `docs/` | Roadmap, changelog, decisioni, specifica canonica `ATHANOR_MECHANICS.md`, dati verificabili (`data/`), piani milestone (`plans/`) e riferimenti vanilla (`reference/`) |
 | `scripts/` | Script del framework `ai-dev-framework`: non si modificano qui |
@@ -101,6 +101,7 @@ Puoi annotare una riga aggiungendo `  # nota` in fondo: la nota resta al suo pos
 │   └── test_recipes_catalog.py
 └── tools/
     ├── gen_placeholder_sprites.py
+    ├── sync_athanor_env_sprites.py
     └── validate_recipes.py
 ```
 <!-- STRUCTURE_TREE_END -->

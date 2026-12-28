@@ -47,7 +47,9 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
     }
 
     private float sampleHeight(Vec3 position) {
-        return Simplex.noise3d(seed, 4, 0.5, 1.2, position.x, position.y, position.z);
+        return AthanorBiome.normalizeSignedNoise(
+            Simplex.noise3d(seed, 4, 0.5, 1.2, position.x, position.y, position.z)
+        );
     }
 
     @Override
@@ -83,9 +85,11 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
 
     @Override
     protected void generate() {
-        // 1. Assegnazione biomi per tile del settore
+        // 1. Assegnazione biomi per tile del settore (Simplex di Arc è in [0, 1], normalizzato a [-1, 1])
         pass((x, y) -> {
-            float h = Simplex.noise2d(seed, 4, 0.5, 1.0 / 60.0, x, y);
+            float h = AthanorBiome.normalizeSignedNoise(
+                Simplex.noise2d(seed, 4, 0.5, 1.0 / 90.0, x, y)
+            );
             AthanorBiome biome = AthanorBiome.forHeight(h);
 
             if(biome == AthanorBiome.CLIFF) {
@@ -93,7 +97,7 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
                 block = QuintessenceEnvironment.athanorCliff;
             } else if(biome == AthanorBiome.SALT_FLAT) {
                 float sandNoise = Simplex.noise2d(seed + 1, 3, 0.5, 1.0 / 25.0, x, y);
-                floor = sandNoise > 0.35f ? Blocks.sand : QuintessenceEnvironment.saltFlat;
+                floor = sandNoise > 0.62f ? Blocks.sand : QuintessenceEnvironment.saltFlat;
                 block = Blocks.air;
             } else {
                 floor = getBlockForBiome(biome);
@@ -103,29 +107,43 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
 
         median(2);
 
-        // 2. Filoni minerari con distribuzione pesata della purezza, filoni a parete e Scrap
+        final Block[] wallOres = {
+            QuintessenceEnvironment.wallOreIron,
+            QuintessenceEnvironment.wallOreCopper,
+            QuintessenceEnvironment.wallOreBauxite,
+            QuintessenceEnvironment.wallOreTitanium
+        };
+        final Block[][] groundOres = {
+            {QuintessenceEnvironment.oreIronPoor, QuintessenceEnvironment.oreIron, QuintessenceEnvironment.oreIronRich},
+            {QuintessenceEnvironment.oreCopperPoor, QuintessenceEnvironment.oreCopper, QuintessenceEnvironment.oreCopperRich},
+            {QuintessenceEnvironment.oreCoalPoor, QuintessenceEnvironment.oreCoal, QuintessenceEnvironment.oreCoalRich},
+            {QuintessenceEnvironment.oreLeadPoor, QuintessenceEnvironment.oreLead, QuintessenceEnvironment.oreLeadRich},
+            {QuintessenceEnvironment.oreBauxitePoor, QuintessenceEnvironment.oreBauxite, QuintessenceEnvironment.oreBauxiteRich},
+            {QuintessenceEnvironment.oreTitaniumPoor, QuintessenceEnvironment.oreTitanium, QuintessenceEnvironment.oreTitaniumRich},
+            {QuintessenceEnvironment.oreUraniumPoor, QuintessenceEnvironment.oreUranium, QuintessenceEnvironment.oreUraniumRich},
+            {Blocks.oreScrap, Blocks.oreScrap, Blocks.oreScrap}
+        };
+        final float[] secondaryOffsets = {-0.02f, -0.02f, -0.01f, 0.00f, 0.01f, 0.02f, 0.04f, 0.02f};
+        final int sectorOffset = sector != null ? sector.id * 10 : 0;
+
+        // 2. Filoni minerari, filoni a parete, petrolio e scisti con doppia maschera stile SerpuloPlanetGenerator
         pass((x, y) -> {
             if(block == QuintessenceEnvironment.athanorCliff) {
-                float wallIronN = Simplex.noise2d(seed + 40, 3, 0.6, 1.0 / 24.0, x, y);
-                float wallCopperN = Simplex.noise2d(seed + 41, 3, 0.6, 1.0 / 24.0, x, y);
-                float wallBauxiteN = Simplex.noise2d(seed + 42, 3, 0.6, 1.0 / 24.0, x, y);
-                float wallTitaniumN = Simplex.noise2d(seed + 43, 3, 0.6, 1.0 / 26.0, x, y);
-                AthanorBiome.WallOreType wallOre = AthanorBiome.wallOreForNoise(wallIronN, wallCopperN, wallBauxiteN, wallTitaniumN);
-                if(wallOre == AthanorBiome.WallOreType.IRON) {
-                    ore = QuintessenceEnvironment.wallOreIron;
-                } else if(wallOre == AthanorBiome.WallOreType.COPPER) {
-                    ore = QuintessenceEnvironment.wallOreCopper;
-                } else if(wallOre == AthanorBiome.WallOreType.BAUXITE) {
-                    ore = QuintessenceEnvironment.wallOreBauxite;
-                } else if(wallOre == AthanorBiome.WallOreType.TITANIUM) {
-                    ore = QuintessenceEnvironment.wallOreTitanium;
+                for(int i = 0; i < wallOres.length; i++) {
+                    float n1 = Simplex.noise2d(seed + 400 + i * 19, 2, 0.7, 1.0 / (36.0 + i * 2.0), x - 4, y + 23 + i * 777);
+                    float n2 = Simplex.noise2d(seed + 450 + i * 19, 1, 1.0, 1.0 / (26.0 + i * 3.0), x - 4, y + 23 - i * 777);
+                    if(AthanorBiome.isOrePatchMatch(n1, n2, 0.23f + i * 0.008f, 0.37f + i * 0.012f)) {
+                        ore = wallOres[i];
+                        return;
+                    }
                 }
                 return;
             }
 
             if(floor == QuintessenceEnvironment.saltFlat && block == Blocks.air) {
-                float saltOreN = Simplex.noise2d(seed + 60, 3, 0.6, 1.0 / 28.0, x, y);
-                if(AthanorBiome.isSaltFlatOreNoise(saltOreN)) {
+                float n1 = Simplex.noise2d(seed + 60, 2, 0.7, 1.0 / 42.0, x - 4, y + 23);
+                float n2 = Simplex.noise2d(seed + 61, 1, 1.0, 1.0 / 32.0, x - 4, y - 23);
+                if(AthanorBiome.isOrePatchMatch(n1, n2, 0.22f, 0.37f)) {
                     ore = QuintessenceEnvironment.oreMineralSalt;
                 }
                 return;
@@ -133,98 +151,34 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
 
             if(floor != QuintessenceEnvironment.athanorRock || block != Blocks.air) return;
 
-            // Bacini superficiali di petrolio grezzo e scisti oleosi T3
-            float oilN = Simplex.noise2d(seed + 70, 3, 0.55, 1.0 / 34.0, x, y);
-            if(AthanorBiome.isCrudeOilPoolNoise(oilN)) {
+            // Bacini superficiali di petrolio grezzo e scisti oleosi T3 (pattern tar di SerpuloPlanetGenerator)
+            float oilN1 = Simplex.noise2d(seed + 70, 2, 0.7, 1.0 / 80.0, x - 40, y);
+            float oilN2 = Simplex.noise2d(seed + 71, 1, 1.0, 1.0 / 60.0, x, y + sectorOffset);
+            if(AthanorBiome.isOrePatchMatch(oilN1, oilN2, 0.25f, 0.41f)) {
                 floor = QuintessenceEnvironment.athanorCrudeOil;
                 return;
             }
-            if(AthanorBiome.isOilShaleNoise(oilN)) {
+            if(AthanorBiome.isOrePatchMatch(oilN1, oilN2, 0.22f, 0.36f)) {
                 floor = QuintessenceEnvironment.athanorOilShale;
                 return;
             }
 
-            // Ferro
-            float ironN = Simplex.noise2d(seed + 10, 3, 0.6, 1.0 / 22.0, x, y);
-            if(ironN > Balance.ATHANOR_ORE_IRON_THRESHOLD) {
-                float pN = (Simplex.noise2d(seed + 11, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreIronRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreIronPoor :
-                      QuintessenceEnvironment.oreIron;
-                return;
-            }
-
-            // Rame
-            float copperN = Simplex.noise2d(seed + 20, 3, 0.6, 1.0 / 22.0, x, y);
-            if(copperN > Balance.ATHANOR_ORE_COPPER_THRESHOLD) {
-                float pN = (Simplex.noise2d(seed + 21, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreCopperRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreCopperPoor :
-                      QuintessenceEnvironment.oreCopper;
-                return;
-            }
-
-            // Carbone
-            float coalN = Simplex.noise2d(seed + 30, 3, 0.6, 1.0 / 22.0, x, y);
-            if(coalN > Balance.ATHANOR_ORE_COAL_THRESHOLD) {
-                float pN = (Simplex.noise2d(seed + 31, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreCoalRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreCoalPoor :
-                      QuintessenceEnvironment.oreCoal;
-                return;
-            }
-
-            // Bauxite T3
-            float bauxiteN = Simplex.noise2d(seed + 80, 3, 0.6, 1.0 / 24.0, x, y);
-            if(AthanorBiome.isBauxiteOreNoise(bauxiteN)) {
-                float pN = (Simplex.noise2d(seed + 81, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreBauxiteRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreBauxitePoor :
-                      QuintessenceEnvironment.oreBauxite;
-                return;
-            }
-
-            // Piombo T3
-            float leadN = Simplex.noise2d(seed + 90, 3, 0.6, 1.0 / 24.0, x, y);
-            if(AthanorBiome.isLeadOreNoise(leadN)) {
-                float pN = (Simplex.noise2d(seed + 91, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreLeadRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreLeadPoor :
-                      QuintessenceEnvironment.oreLead;
-                return;
-            }
-
-            // Titanio T4
-            float titaniumN = Simplex.noise2d(seed + 100, 3, 0.6, 1.0 / 26.0, x, y);
-            if(AthanorBiome.isTitaniumOreNoise(titaniumN)) {
-                float pN = (Simplex.noise2d(seed + 101, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreTitaniumRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreTitaniumPoor :
-                      QuintessenceEnvironment.oreTitanium;
-                return;
-            }
-
-            // Uranio T4
-            float uraniumN = Simplex.noise2d(seed + 110, 3, 0.6, 1.0 / 30.0, x, y);
-            if(AthanorBiome.isUraniumOreNoise(uraniumN)) {
-                float pN = (Simplex.noise2d(seed + 111, 2, 0.5, 1.0 / 50.0, x, y) + 1f) * 0.5f;
-                int p = AthanorBiome.purityForNoise(pN);
-                ore = (p == Purity.RICH) ? QuintessenceEnvironment.oreUraniumRich :
-                      (p == Purity.POOR) ? QuintessenceEnvironment.oreUraniumPoor :
-                      QuintessenceEnvironment.oreUranium;
-                return;
-            }
-
-            // Rottami (Scrap) per scrapSeparator (§9.1, §2)
-            float scrapN = Simplex.noise2d(seed + 50, 3, 0.6, 1.0 / 20.0, x, y);
-            if(AthanorBiome.isScrapOreNoise(scrapN)) {
-                ore = Blocks.oreScrap;
+            // Filoni a terra: ferro, rame, carbone, piombo, bauxite, titanio, uranio, rottami
+            for(int i = 0; i < groundOres.length; i++) {
+                float n1 = Simplex.noise2d(seed + 100 + i * 17, 2, 0.7, 1.0 / (40.0 + i * 2.0), x - 4, y + 23 + i * 999);
+                float n2 = Simplex.noise2d(seed + 200 + i * 17, 1, 1.0, 1.0 / (30.0 + i * 4.0), x - 4, y + 23 - i * 999);
+                if(AthanorBiome.isOrePatchMatch(n1, n2, 0.22f + i * 0.008f, 0.37f + secondaryOffsets[i])) {
+                    if(i == 7) {
+                        ore = Blocks.oreScrap;
+                    } else {
+                        float pN = Simplex.noise2d(seed + 300 + i * 17, 2, 0.5, 1.0 / 50.0, x, y);
+                        int p = AthanorBiome.purityForNoise(pN);
+                        ore = (p == Purity.RICH) ? groundOres[i][2] :
+                              (p == Purity.POOR) ? groundOres[i][0] :
+                              groundOres[i][1];
+                    }
+                    return;
+                }
             }
         });
 
@@ -232,6 +186,21 @@ public class AthanorPlanetGenerator extends SerpuloPlanetGenerator {
         if(sector != null && (sector.id == Balance.ATHANOR_START_SECTOR || !sector.hasBase())) {
             int spawnX = width / 2;
             int spawnY = height / 2;
+
+            // Piattaforma asciutta di raggio 8 per evitare spawn in mezzo alla salamoia o dentro le scogliere
+            for(int dx = -8; dx <= 8; dx++) {
+                for(int dy = -8; dy <= 8; dy++) {
+                    if(dx * dx + dy * dy > 64) continue;
+                    Tile t = tiles.get(spawnX + dx, spawnY + dy);
+                    if(t == null) continue;
+                    if(t.floor() == QuintessenceEnvironment.deepBrine
+                        || t.floor() == QuintessenceEnvironment.shallowBrine
+                        || t.block() == QuintessenceEnvironment.athanorCliff) {
+                        t.setFloor(QuintessenceEnvironment.athanorRock.asFloor());
+                        t.setBlock(Blocks.air);
+                    }
+                }
+            }
 
             for(int dx = -4; dx <= 4; dx++) {
                 for(int dy = -4; dy <= 4; dy++) {

@@ -127,23 +127,44 @@ def test_environment_sprites_match_variants(tmp_path: Path):
         f"ContentReport non espone 'variants' per questi OreBlock (test cieco): {ore_without_variants}"
     )
 
+    from PIL import Image
+
     missing: list[str] = []
+    opaque_ores: list[str] = []
     for block in data.get("blocks", []):
         if "variants" not in block:
             continue
         short_name = block["name"].removeprefix("quintessence-")
         variants = block["variants"]
+        is_ore = block["name"].startswith("quintessence-ore-")
+        candidates: list[Path] = []
         if variants == 0:
-            if not (env_sprites_dir / f"{short_name}.png").is_file():
+            candidate = env_sprites_dir / f"{short_name}.png"
+            if not candidate.is_file():
                 missing.append(f"blocks/environment/{short_name}.png (variants=0)")
+            else:
+                candidates.append(candidate)
         else:
             for idx in range(1, variants + 1):
                 candidate = env_sprites_dir / f"{short_name}{idx}.png"
                 if not candidate.is_file():
                     missing.append(f"blocks/environment/{short_name}{idx}.png (variants={variants})")
+                else:
+                    candidates.append(candidate)
+
+        if is_ore:
+            for candidate in candidates:
+                with Image.open(candidate).convert("RGBA") as img:
+                    alpha = list(img.getdata(3))
+                transparent_ratio = sum(1 for a in alpha if a == 0) / len(alpha)
+                if transparent_ratio < 0.25:
+                    opaque_ores.append(f"{candidate.name} ({transparent_ratio:.0%} trasparente)")
 
     assert not missing, (
         f"Sprite ambiente mancanti o nella cartella sbagliata (causa 'oh no' / 'Wrong texture folder'): {missing}"
+    )
+    assert not opaque_ores, (
+        f"Sprite ore-* con sfondo opaco (devono avere >= 25% pixel trasparenti): {opaque_ores}"
     )
 
 
