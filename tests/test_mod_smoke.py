@@ -392,6 +392,11 @@ EXPECTED_TECH_TREE_NODES = {
     "quintessence-cargo-drone-dock",
     "quintessence-cargo-load-station",
     "quintessence-cargo-unload-station",
+    # Tier 5 Endgame (M5)
+    "quintessence-surge-alloy",
+    "quintessence-surge-smelter",
+    "quintessence-fusion-reactor",
+    "quintessence-unit-assembler-t5",
 }
 
 
@@ -656,6 +661,34 @@ def test_t4_content_present(tmp_path: Path):
     }
     for name in expected_blocks:
         assert name in block_names, f"Blocco M4 mancante nei contenuti caricati: {name}"
+
+
+@pytest.mark.mod_smoke
+def test_t5_content_present(tmp_path: Path):
+    data, _ = _run_headless_server(tmp_path)
+
+    item_names = {item["name"] for item in data.get("items", [])}
+    block_names = {block["name"] for block in data.get("blocks", [])}
+    macromodule_names = {m["name"] for m in data.get("macromodules", [])}
+    unit_names = {u["name"] for u in data.get("units", [])}
+
+    assert "quintessence-surge-alloy" in item_names, "Item T5 surge-alloy mancante"
+    assert "quintessence-plasma-colossus-t5" in unit_names, "Unità T5 plasma-colossus-t5 mancante"
+
+    for name in {
+        "quintessence-superconducting-coil",
+        "quintessence-colossal-chassis",
+        "quintessence-directed-beam-projector",
+    }:
+        assert name in macromodule_names, f"Macromodulo 2x2 T5 mancante: {name}"
+        assert name not in block_names, f"Macromodulo 2x2 T5 non deve essere piazzabile: {name}"
+
+    for name in {
+        "quintessence-surge-smelter",
+        "quintessence-fusion-reactor",
+        "quintessence-unit-assembler-t5",
+    }:
+        assert name in block_names, f"Blocco T5 mancante nei contenuti caricati: {name}"
 
 
 

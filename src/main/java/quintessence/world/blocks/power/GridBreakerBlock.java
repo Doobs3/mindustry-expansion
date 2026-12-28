@@ -110,6 +110,14 @@ public class GridBreakerBlock extends PowerBlock {
             }
         }
 
+        /**
+         * Forza lo scatto immediato del sezionatore da un guasto esterno ad alta energia
+         * (es. quench termomagnetico del Reattore a Fusione T5, §5.2).
+         */
+        public void tripFromExternalFault() {
+            tripCircuit();
+        }
+
         private void tripCircuit() {
             if (tripped) {
                 return;

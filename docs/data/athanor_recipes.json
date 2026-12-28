@@ -463,7 +463,7 @@
       "tier": 5,
       "kind": "item",
       "origin": "processed",
-      "status": "planned",
+      "status": "implemented",
       "vanilla": false
     },
     {
@@ -472,7 +472,7 @@
       "tier": 5,
       "kind": "macromodule_2x2",
       "origin": "processed",
-      "status": "planned",
+      "status": "implemented",
       "vanilla": false
     },
     {
@@ -481,7 +481,7 @@
       "tier": 5,
       "kind": "macromodule_2x2",
       "origin": "processed",
-      "status": "planned",
+      "status": "implemented",
       "vanilla": false
     },
     {
@@ -490,7 +490,7 @@
       "tier": 5,
       "kind": "macromodule_2x2",
       "origin": "processed",
-      "status": "planned",
+      "status": "implemented",
       "vanilla": false
     }
   ],
@@ -2243,7 +2243,14 @@
       "size": 3,
       "category": "crafting",
       "power_kw": -3500,
-      "status": "planned"
+      "status": "implemented",
+      "build_cost": [
+        { "resource": "titanium", "amount": 90 },
+        { "resource": "carbide", "amount": 60 },
+        { "resource": "silicon", "amount": 80 },
+        { "resource": "lead", "amount": 80 },
+        { "resource": "copper", "amount": 100 }
+      ]
     },
     {
       "id": "fusion-reactor",
@@ -2252,7 +2259,14 @@
       "size": 5,
       "category": "power",
       "power_kw": 20000,
-      "status": "planned"
+      "status": "implemented",
+      "build_cost": [
+        { "resource": "surge-alloy", "amount": 120 },
+        { "resource": "carbide", "amount": 140 },
+        { "resource": "titanium", "amount": 180 },
+        { "resource": "lead", "amount": 200 },
+        { "resource": "metaglass", "amount": 120 }
+      ]
     },
     {
       "id": "unit-assembler-t5",
@@ -2261,7 +2275,13 @@
       "size": 5,
       "category": "units",
       "power_kw": -5000,
-      "status": "planned"
+      "status": "implemented",
+      "build_cost": [
+        { "resource": "surge-alloy", "amount": 100 },
+        { "resource": "carbide", "amount": 120 },
+        { "resource": "titanium", "amount": 160 },
+        { "resource": "silicon", "amount": 120 }
+      ]
     },
     {
       "id": "offshore-oil-rig",
@@ -3854,26 +3874,26 @@
       "id": "surge-alloy-smelting",
       "block": "surge-smelter",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "copper",
-          "amount": null,
+          "amount": 3,
           "unit": "per_cycle"
         },
         {
           "resource": "silicon",
-          "amount": null,
+          "amount": 3,
           "unit": "per_cycle"
         },
         {
           "resource": "lead",
-          "amount": null,
+          "amount": 4,
           "unit": "per_cycle"
         },
         {
           "resource": "titanium",
-          "amount": null,
+          "amount": 2,
           "unit": "per_cycle"
         }
       ],
@@ -3885,13 +3905,13 @@
           "role": "primary"
         }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 120
     },
     {
       "id": "craft-superconducting-coil",
       "block": "clean-room",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "avionics-guidance-module",
@@ -3900,18 +3920,18 @@
         },
         {
           "resource": "surge-alloy",
-          "amount": null,
+          "amount": 4,
           "unit": "per_cycle"
         },
         {
           "resource": "lead",
-          "amount": null,
+          "amount": 6,
           "unit": "per_cycle"
         },
         {
           "resource": "cryofluid",
-          "amount": null,
-          "unit": "per_second"
+          "amount": 0.25,
+          "unit": "per_tick"
         }
       ],
       "outputs": [
@@ -3922,13 +3942,13 @@
           "role": "primary"
         }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 300
     },
     {
       "id": "craft-colossal-chassis",
       "block": "mechanical-workshop",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "heavy-mech-frame",
@@ -3937,12 +3957,12 @@
         },
         {
           "resource": "surge-alloy",
-          "amount": null,
+          "amount": 6,
           "unit": "per_cycle"
         },
         {
           "resource": "carbide",
-          "amount": null,
+          "amount": 6,
           "unit": "per_cycle"
         }
       ],
@@ -3954,13 +3974,13 @@
           "role": "primary"
         }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 300
     },
     {
       "id": "craft-directed-beam-projector",
       "block": "ordnance-yard",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "superconducting-coil",
@@ -3969,13 +3989,13 @@
         },
         {
           "resource": "carbide",
-          "amount": null,
+          "amount": 6,
           "unit": "per_cycle"
         },
         {
           "resource": "hydrogen",
-          "amount": null,
-          "unit": "per_second"
+          "amount": 0.25,
+          "unit": "per_tick"
         }
       ],
       "outputs": [
@@ -3986,13 +4006,13 @@
           "role": "primary"
         }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 300
     },
     {
       "id": "fusion-power",
       "block": "fusion-reactor",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "superconducting-coil",
@@ -4001,30 +4021,30 @@
         },
         {
           "resource": "hydrogen",
-          "amount": null,
-          "unit": "per_second"
+          "amount": 0.4,
+          "unit": "per_tick"
         },
         {
           "resource": "cryofluid",
-          "amount": null,
-          "unit": "per_second"
+          "amount": 0.6,
+          "unit": "per_tick"
         }
       ],
       "outputs": [
         {
           "resource": "hot-cryofluid",
-          "amount": null,
-          "unit": "per_second",
+          "amount": 0.6,
+          "unit": "per_tick",
           "role": "byproduct"
         }
       ],
-      "cycle_ticks": null
+      "cycle_ticks": 60
     },
     {
       "id": "assemble-unit-t5",
       "block": "unit-assembler-t5",
       "tier": 5,
-      "status": "planned",
+      "status": "implemented",
       "inputs": [
         {
           "resource": "colossal-chassis",
@@ -4038,7 +4058,7 @@
         }
       ],
       "outputs": [],
-      "cycle_ticks": null
+      "cycle_ticks": 360
     },
     {
       "id": "offshore-oil-extraction",

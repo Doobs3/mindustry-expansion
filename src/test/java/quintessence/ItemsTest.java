@@ -86,5 +86,16 @@ class ItemsTest {
         assertTrue(Balance.CRYOFLUID_TEMPERATURE < Balance.HOT_CRYOFLUID_TEMPERATURE);
         assertTrue(Balance.RADIOACTIVE_WASTE_RADIOACTIVITY > Balance.URANIUM_ORE_RADIOACTIVITY);
     }
+
+    @Test
+    void testTier5ItemsAndPowerProperties() {
+        assertTrue(Balance.SURGE_ALLOY_COST > Balance.CARBIDE_COST);
+        assertEquals(20000.0f, Balance.FUSION_REACTOR_KW, 1e-4f);
+        assertTrue(Balance.FUSION_REACTOR_KW > Balance.FISSION_PLANT_KW);
+        assertEquals(2, Balance.FUSION_PRIMING_COILS_REQUIRED);
+        assertEquals(3500.0f, Balance.SURGE_SMELTER_POWER_KW, 1e-4f);
+        assertEquals(5000.0f, Balance.UNIT_ASSEMBLER_T5_POWER_KW, 1e-4f);
+        assertTrue(Balance.PLASMA_COLOSSUS_T5_HEALTH > Balance.BALLISTIC_TANK_T4_HEALTH);
+    }
 }
 

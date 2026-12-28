@@ -1,6 +1,5 @@
 package quintessence.world.blocks.power;
 
-import arc.math.Mathf;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
 import mindustry.graphics.Pal;

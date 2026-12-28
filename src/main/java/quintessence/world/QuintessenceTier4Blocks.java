@@ -406,25 +406,37 @@ public final class QuintessenceTier4Blocks {
             health = Balance.MODULE_SILO_HEALTH;
         }};
 
-        mechanicalWorkshop = new FabricationBayBlock("mechanical-workshop", BayType.MECHANICAL_WORKSHOP) {{
+        mechanicalWorkshop = new FabricationBayBlock(
+            "mechanical-workshop",
+            BayType.MECHANICAL_WORKSHOP,
+            Balance.MECH_WORKSHOP_POWER_KW,
+            Balance.MECH_WORKSHOP_T5_POWER_KW
+        ) {{
             requirements(Category.crafting, ItemStack.with(
                 QuintessenceItems.hardenedSteel, 120, QuintessenceItems.titanium, 90, QuintessenceItems.carbide, 45, Items.silicon, 70));
             health = Balance.BAY_T4_HEALTH;
-            consumePower(Balance.kWToPower(Balance.MECH_WORKSHOP_POWER_KW));
         }};
 
-        cleanRoom = new FabricationBayBlock("clean-room", BayType.CLEAN_ROOM) {{
+        cleanRoom = new FabricationBayBlock(
+            "clean-room",
+            BayType.CLEAN_ROOM,
+            Balance.CLEAN_ROOM_POWER_KW,
+            Balance.CLEAN_ROOM_T5_POWER_KW
+        ) {{
             requirements(Category.crafting, ItemStack.with(
                 QuintessenceItems.titanium, 100, QuintessenceItems.bioplastic, 90, Items.metaglass, 100, Items.silicon, 100));
             health = Balance.BAY_T4_HEALTH;
-            consumePower(Balance.kWToPower(Balance.CLEAN_ROOM_POWER_KW));
         }};
 
-        ordnanceYard = new FabricationBayBlock("ordnance-yard", BayType.ORDNANCE_YARD) {{
+        ordnanceYard = new FabricationBayBlock(
+            "ordnance-yard",
+            BayType.ORDNANCE_YARD,
+            Balance.ORDNANCE_YARD_POWER_KW,
+            Balance.ORDNANCE_YARD_T5_POWER_KW
+        ) {{
             requirements(Category.crafting, ItemStack.with(
                 QuintessenceItems.hardenedSteel, 120, QuintessenceItems.titanium, 90, QuintessenceItems.aluminium, 80, Items.lead, 80));
             health = Balance.BAY_T4_HEALTH;
-            consumePower(Balance.kWToPower(Balance.ORDNANCE_YARD_POWER_KW));
         }};
 
         unitAssemblerT4 = new TwoFactorAssemblerBlock("unit-assembler-t4") {{

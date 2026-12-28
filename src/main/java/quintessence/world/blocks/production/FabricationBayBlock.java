@@ -3,6 +3,7 @@ package quintessence.world.blocks.production;
 import arc.scene.ui.layout.Table;
 import arc.util.io.Reads;
 import arc.util.io.Writes;
+import mindustry.Vars;
 import mindustry.content.Items;
 import mindustry.gen.Building;
 import mindustry.graphics.Pal;
@@ -18,21 +19,29 @@ import quintessence.Balance;
 import quintessence.QuintessenceItems;
 import quintessence.QuintessenceLiquids;
 import quintessence.world.QuintessenceTier4Blocks;
+import quintessence.world.QuintessenceTier5Blocks;
 import quintessence.world.production.FabricationBayModel;
 import quintessence.world.production.FabricationBayModel.BayRecipeId;
 import quintessence.world.production.FabricationBayModel.BayType;
+import quintessence.world.production.Tier5ProcessModel;
 
 import java.util.List;
 
 /**
- * Baia Produttiva 4x4 configurabile per macromoduli 2x2 e wafer di silicio (§4.3, Decisione 0003).
+ * Baia Produttiva 4x4 configurabile per macromoduli 2x2 T4/T5 e wafer di silicio (§4.3, Decisione 0003).
+ * Le ricette T5 richiedono in ingresso 1 macromodulo 2x2 della cascata T4 -> T5.
  */
 public class FabricationBayBlock extends PayloadBlock {
-    public BayType bayType = BayType.MECHANICAL_WORKSHOP;
+    public BayType bayType;
+    public float basePowerKw;
+    public float tier5PowerKw;
+    private boolean powerRegistered;
 
-    public FabricationBayBlock(String name, BayType bayType) {
+    public FabricationBayBlock(String name, BayType bayType, float basePowerKw, float tier5PowerKw) {
         super(name);
         this.bayType = bayType;
+        this.basePowerKw = basePowerKw;
+        this.tier5PowerKw = tier5PowerKw;
         size = 4;
         solid = true;
         configurable = true;
@@ -57,6 +66,24 @@ public class FabricationBayBlock extends PayloadBlock {
         });
     }
 
+    @Override
+    public void init() {
+        if (!powerRegistered) {
+            consumePowerDynamic(
+                Balance.kWToPower(basePowerKw),
+                (FabricationBayBuild b) -> Balance.kWToPower(
+                    Tier5ProcessModel.bayPowerKw(
+                        FabricationBayModel.isTier5Recipe(b.selectedRecipe),
+                        basePowerKw,
+                        tier5PowerKw
+                    )
+                )
+            );
+            powerRegistered = true;
+        }
+        super.init();
+    }
+
     private static Block macromoduleBlockFor(BayRecipeId recipe) {
         switch (recipe) {
             case HEAVY_MECH_FRAME:
@@ -69,9 +96,36 @@ public class FabricationBayBlock extends PayloadBlock {
                 return QuintessenceTier4Blocks.kineticTurretModule;
             case SATURATION_LAUNCHER:
                 return QuintessenceTier4Blocks.saturationLauncherModule;
+            case SUPERCONDUCTING_COIL:
+                return QuintessenceTier5Blocks.superconductingCoil;
+            case COLOSSAL_CHASSIS:
+                return QuintessenceTier5Blocks.colossalChassis;
+            case DIRECTED_BEAM_PROJECTOR:
+                return QuintessenceTier5Blocks.directedBeamProjector;
             default:
                 return null;
         }
+    }
+
+    private static Block requiredInputBlockFor(BayRecipeId recipe) {
+        switch (recipe) {
+            case SUPERCONDUCTING_COIL:
+                return QuintessenceTier4Blocks.avionicsGuidanceModule;
+            case COLOSSAL_CHASSIS:
+                return QuintessenceTier4Blocks.heavyMechFrame;
+            case DIRECTED_BEAM_PROJECTOR:
+                return QuintessenceTier5Blocks.superconductingCoil;
+            default:
+                return null;
+        }
+    }
+
+    private static String shortBlockId(Block block) {
+        if (block == null || block.name == null) {
+            return null;
+        }
+        String prefix = "quintessence-";
+        return block.name.startsWith(prefix) ? block.name.substring(prefix.length()) : block.name;
     }
 
     private static ItemStack[] itemsFor(BayRecipeId recipe) {
@@ -88,6 +142,12 @@ public class FabricationBayBlock extends PayloadBlock {
                 return ItemStack.with(QuintessenceItems.hardenedSteel, 8, QuintessenceItems.aluminium, 6, QuintessenceItems.depletedUranium, 4, Items.graphite, 6);
             case SATURATION_LAUNCHER:
                 return ItemStack.with(QuintessenceItems.aluminium, 8, QuintessenceItems.bioplastic, 6);
+            case SUPERCONDUCTING_COIL:
+                return ItemStack.with(QuintessenceItems.surgeAlloy, 4, Items.lead, 6);
+            case COLOSSAL_CHASSIS:
+                return ItemStack.with(QuintessenceItems.surgeAlloy, 6, QuintessenceItems.carbide, 6);
+            case DIRECTED_BEAM_PROJECTOR:
+                return ItemStack.with(QuintessenceItems.carbide, 6);
             default:
                 return ItemStack.empty;
         }
@@ -96,14 +156,37 @@ public class FabricationBayBlock extends PayloadBlock {
     private static Liquid liquidFor(BayRecipeId recipe) {
         switch (recipe) {
             case VECTORED_PROPULSION:
+            case DIRECTED_BEAM_PROJECTOR:
                 return QuintessenceLiquids.hydrogen;
             case SILICON_WAFER:
                 return QuintessenceLiquids.acid;
             case SATURATION_LAUNCHER:
                 return QuintessenceLiquids.lpg;
+            case SUPERCONDUCTING_COIL:
+                return QuintessenceLiquids.cryofluid;
             default:
                 return null;
         }
+    }
+
+    private static float liquidRateFor(BayRecipeId recipe) {
+        if (recipe == BayRecipeId.SILICON_WAFER) {
+            return Balance.SILICON_WAFER_ACID_USAGE;
+        }
+        if (FabricationBayModel.isTier5Recipe(recipe)) {
+            return Balance.BAY_T5_FLUID_USAGE;
+        }
+        return Balance.BAY_T4_FLUID_USAGE;
+    }
+
+    private static float craftTimeFor(BayRecipeId recipe) {
+        if (recipe == BayRecipeId.SILICON_WAFER) {
+            return Balance.SILICON_WAFER_CRAFT_TIME;
+        }
+        if (FabricationBayModel.isTier5Recipe(recipe)) {
+            return Balance.BAY_T5_CRAFT_TIME;
+        }
+        return Balance.BAY_T4_CRAFT_TIME;
     }
 
     @Override
@@ -111,8 +194,16 @@ public class FabricationBayBlock extends PayloadBlock {
         super.setBars();
         addBar("quintessence-bay-progress", (FabricationBayBuild entity) ->
             new Bar(
-                () -> entity.selectedRecipe.outputId + " " + Math.round(entity.progress * 100f) + "%",
-                () -> Pal.accent,
+                () -> {
+                    String tag = entity.selectedRecipe.outputId + " " + Math.round(entity.progress * 100f) + "%";
+                    if (entity.selectedRecipe.requiredPayloadInputId != null) {
+                        boolean hasIn = entity.storedInputBlock != null
+                            && entity.storedInputBlock == requiredInputBlockFor(entity.selectedRecipe);
+                        tag += hasIn ? " [IN:1]" : " [IN:0]";
+                    }
+                    return tag;
+                },
+                () -> FabricationBayModel.isTier5Recipe(entity.selectedRecipe) ? Pal.lancerLaser : Pal.accent,
                 () -> entity.progress
             )
         );
@@ -120,6 +211,7 @@ public class FabricationBayBlock extends PayloadBlock {
 
     public class FabricationBayBuild extends PayloadBlockBuild<Payload> {
         public BayRecipeId selectedRecipe;
+        public Block storedInputBlock;
         public float progress = 0.0f;
 
         public FabricationBayBuild() {
@@ -130,7 +222,7 @@ public class FabricationBayBlock extends PayloadBlock {
         @Override
         public void buildConfiguration(Table table) {
             for (BayRecipeId option : FabricationBayModel.recipesForBay(bayType)) {
-                table.button(option.outputId, () -> configure(option.ordinal())).size(210f, 36f).row();
+                table.button(option.outputId, () -> configure(option.ordinal())).size(230f, 36f).row();
             }
         }
 
@@ -155,11 +247,31 @@ public class FabricationBayBlock extends PayloadBlock {
 
         @Override
         public boolean acceptPayload(Building source, Payload p) {
-            return false;
+            if (!(p instanceof BuildPayload bp)) {
+                return false;
+            }
+            return Tier5ProcessModel.canAcceptBayInputPayload(
+                selectedRecipe.requiredPayloadInputId,
+                shortBlockId(storedInputBlock),
+                shortBlockId(bp.block())
+            );
+        }
+
+        @Override
+        public void handlePayload(Building source, Payload p) {
+            if (p instanceof BuildPayload bp && acceptPayload(source, p)) {
+                storedInputBlock = bp.block();
+            }
         }
 
         private boolean hasIngredients() {
             if (items == null) {
+                return false;
+            }
+            if (!Tier5ProcessModel.isTier5CascadeSatisfied(
+                selectedRecipe.requiredPayloadInputId,
+                shortBlockId(storedInputBlock)
+            )) {
                 return false;
             }
             for (ItemStack stack : itemsFor(selectedRecipe)) {
@@ -169,7 +281,7 @@ public class FabricationBayBlock extends PayloadBlock {
             }
             Liquid req = liquidFor(selectedRecipe);
             if (req != null) {
-                float min = selectedRecipe == BayRecipeId.SILICON_WAFER ? Balance.SILICON_WAFER_ACID_USAGE : Balance.BAY_T4_FLUID_USAGE;
+                float min = liquidRateFor(selectedRecipe);
                 return liquids != null && liquids.get(req) >= min * 2.0f;
             }
             return true;
@@ -178,6 +290,9 @@ public class FabricationBayBlock extends PayloadBlock {
         private void consumeIngredients() {
             for (ItemStack stack : itemsFor(selectedRecipe)) {
                 items.remove(stack.item, stack.amount);
+            }
+            if (selectedRecipe.requiredPayloadInputId != null) {
+                storedInputBlock = null;
             }
         }
 
@@ -200,7 +315,7 @@ public class FabricationBayBlock extends PayloadBlock {
                 Liquid req = liquidFor(selectedRecipe);
                 float dt = edelta();
                 if (req != null && liquids != null) {
-                    float rate = selectedRecipe == BayRecipeId.SILICON_WAFER ? Balance.SILICON_WAFER_ACID_USAGE : Balance.BAY_T4_FLUID_USAGE;
+                    float rate = liquidRateFor(selectedRecipe);
                     liquids.remove(req, Math.min(liquids.get(req), rate * dt));
                     if (selectedRecipe == BayRecipeId.SILICON_WAFER) {
                         float space = liquidCapacity - liquids.get(QuintessenceLiquids.acidWaste);
@@ -209,10 +324,7 @@ public class FabricationBayBlock extends PayloadBlock {
                         }
                     }
                 }
-                float craftTime = selectedRecipe == BayRecipeId.SILICON_WAFER
-                    ? Balance.SILICON_WAFER_CRAFT_TIME
-                    : Balance.BAY_T4_CRAFT_TIME;
-                progress += dt / craftTime;
+                progress += dt / craftTimeFor(selectedRecipe);
                 if (progress >= 1.0f) {
                     progress = 0.0f;
                     consumeIngredients();
@@ -229,10 +341,16 @@ public class FabricationBayBlock extends PayloadBlock {
         }
 
         @Override
+        public byte version() {
+            return 1;
+        }
+
+        @Override
         public void write(Writes write) {
             super.write(write);
             write.b(selectedRecipe.ordinal());
             write.f(progress);
+            write.s(storedInputBlock == null ? -1 : storedInputBlock.id);
         }
 
         @Override
@@ -244,6 +362,12 @@ public class FabricationBayBlock extends PayloadBlock {
                 selectedRecipe = all[ord];
             }
             progress = read.f();
+            if (revision >= 1) {
+                int id = read.s();
+                storedInputBlock = (id >= 0 && Vars.content != null && id < Vars.content.blocks().size)
+                    ? Vars.content.block(id)
+                    : null;
+            }
         }
     }
 }

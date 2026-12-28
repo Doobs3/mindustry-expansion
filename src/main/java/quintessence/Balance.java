@@ -619,6 +619,51 @@ public final class Balance {
     public static final int TECH_COST_T4_BAY = 160;
     public static final int TECH_COST_T4_LOGISTICS = 60;
 
+    // --- Costanti Tier 5 Endgame (Milestone M5) ---
+    public static final float SURGE_ALLOY_COST = 3.0f;
+    public static final float SURGE_ALLOY_CHARGE = 0.75f;
+
+    public static final float SURGE_SMELTER_POWER_KW = 3500.0f;
+    public static final float SURGE_SMELTER_CRAFT_TIME = 120.0f;
+    public static final int SURGE_SMELTER_HEALTH = 760;
+    public static final int SURGE_SMELTER_COPPER_INPUT = 3;
+    public static final int SURGE_SMELTER_SILICON_INPUT = 3;
+    public static final int SURGE_SMELTER_LEAD_INPUT = 4;
+    public static final int SURGE_SMELTER_TITANIUM_INPUT = 2;
+
+    // Baie 4x4 in modalità T5 (§5.1: ~3-4 MW)
+    public static final float MECH_WORKSHOP_T5_POWER_KW = 3200.0f;
+    public static final float CLEAN_ROOM_T5_POWER_KW = 3600.0f;
+    public static final float ORDNANCE_YARD_T5_POWER_KW = 4000.0f;
+    public static final float BAY_T5_CRAFT_TIME = 300.0f;
+    public static final float BAY_T5_FLUID_USAGE = 0.25f;
+
+    // Reattore a Fusione Magnetica (5x5, T5, §5.1, §5.2, Decisione 0003)
+    public static final float FUSION_REACTOR_KW = 20000.0f;
+    public static final int FUSION_REACTOR_HEALTH = 2400;
+    public static final int FUSION_PRIMING_COILS_REQUIRED = 2;
+    public static final float FUSION_HYDROGEN_USAGE = 0.40f;
+    public static final float FUSION_CRYO_USAGE = 0.60f;
+    public static final float FUSION_HOT_CRYO_OUTPUT = 0.60f;
+    public static final float FUSION_QUENCH_SECONDS = 3.0f;
+    public static final float FUSION_QUENCH_HEAT_RISE_PER_SECOND = 1.0f / FUSION_QUENCH_SECONDS;
+    public static final float FUSION_COOL_RATE_PER_SECOND = 0.20f;
+    public static final float FUSION_QUENCH_DAMAGE = 350.0f;
+
+    // Assemblatore Unità T5 (5x5) e Colosso Plasma T5
+    public static final float UNIT_ASSEMBLER_T5_POWER_KW = 5000.0f;
+    public static final float UNIT_ASSEMBLER_T5_CRAFT_TIME = 360.0f;
+    public static final int UNIT_ASSEMBLER_T5_HEALTH = 1600;
+    public static final float PLASMA_COLOSSUS_T5_HEALTH = 14000.0f;
+    public static final float PLASMA_COLOSSUS_T5_ARMOR = 22.0f;
+    public static final float PLASMA_COLOSSUS_T5_SPEED = 0.45f;
+
+    // Costi di Ricerca Tech Tree Tier 5 (M5)
+    public static final int TECH_COST_T5_BASE = 220;
+    public static final int TECH_COST_T5_ADVANCED = 300;
+    public static final int TECH_COST_T5_FUSION = 400;
+    public static final int TECH_COST_T5_ASSEMBLER = 350;
+
     public static float kWToPower(float kW) {
         return kW / POWER_UNIT_KW_RATIO;
     }

@@ -21,7 +21,6 @@ import mindustry.world.blocks.production.BeamDrill;
 import mindustry.world.blocks.production.GenericCrafter;
 import mindustry.world.blocks.production.Pump;
 import mindustry.world.blocks.production.Separator;
-import mindustry.world.blocks.storage.CoreBlock;
 import mindustry.world.consumers.ConsumeItemFilter;
 import mindustry.world.consumers.ConsumeLiquidFilter;
 import quintessence.Balance;
@@ -422,6 +421,7 @@ public final class QuintessenceBlocks {
 
         QuintessenceTier3Blocks.load();
         QuintessenceTier4Blocks.load();
+        QuintessenceTier5Blocks.load();
     }
 }
 

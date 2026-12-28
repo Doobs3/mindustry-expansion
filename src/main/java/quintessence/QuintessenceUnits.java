@@ -2,15 +2,17 @@ package quintessence;
 
 import mindustry.content.Fx;
 import mindustry.entities.bullet.BasicBulletType;
+import mindustry.entities.bullet.LaserBulletType;
 import mindustry.gen.MechUnit;
 import mindustry.gen.UnitEntity;
 import mindustry.gen.UnitWaterMove;
+import mindustry.graphics.Pal;
 import mindustry.type.UnitType;
 import mindustry.type.Weapon;
 
 /**
- * Registrazione delle unità custom di Milestone M4 (Droni Cargo T4, Chiatta Cisterna,
- * Unità Hazmat schermata e Blindato Balistico T4).
+ * Registrazione delle unità custom di Milestone M4 e M5 (Droni Cargo T4, Chiatta Cisterna,
+ * Unità Hazmat schermata, Blindato Balistico T4 e Colosso Plasma T5).
  */
 public final class QuintessenceUnits {
     private QuintessenceUnits() {
@@ -20,6 +22,7 @@ public final class QuintessenceUnits {
     public static UnitType tankerBarge;
     public static UnitType hazmatUnit;
     public static UnitType ballisticTankT4;
+    public static UnitType plasmaColossusT5;
 
     public static void load() {
         cargoDroneT4 = new UnitType("cargo-drone-t4") {{
@@ -85,6 +88,28 @@ public final class QuintessenceUnits {
                     width = 10f;
                     height = 16f;
                     hitEffect = Fx.blastExplosion;
+                }};
+            }});
+        }};
+
+        plasmaColossusT5 = new UnitType("plasma-colossus-t5") {{
+            constructor = MechUnit::create;
+            flying = false;
+            speed = Balance.PLASMA_COLOSSUS_T5_SPEED;
+            hitSize = 36f;
+            health = Balance.PLASMA_COLOSSUS_T5_HEALTH;
+            armor = Balance.PLASMA_COLOSSUS_T5_ARMOR;
+            weapons.add(new Weapon("quintessence-directed-beam") {{
+                reload = 75f;
+                x = 0f;
+                y = 10f;
+                mirror = false;
+                bullet = new LaserBulletType(360f) {{
+                    length = 280f;
+                    width = 24f;
+                    lifetime = 26f;
+                    colors = new arc.graphics.Color[]{Pal.lancerLaser.cpy().a(0.45f), Pal.lancerLaser, arc.graphics.Color.white};
+                    hitEffect = Fx.hitLancer;
                 }};
             }});
         }};

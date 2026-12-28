@@ -98,5 +98,14 @@ class TechTreeIntegrityTest {
         assertEquals(50, Balance.TECH_COST_BIOPLASTIC_CELL_HARDENED);
         assertEquals(50, Balance.TECH_COST_BIOGAS_CELL_HARDENED);
     }
+
+    @Test
+    @DisplayName("Verifica costanti costi di ricerca Tier 5 (M5)")
+    void testResearchCostConstantsTier5() {
+        assertTrue(Balance.TECH_COST_T5_BASE > Balance.TECH_COST_T4_NUCLEAR);
+        assertTrue(Balance.TECH_COST_T5_ADVANCED > Balance.TECH_COST_T5_BASE);
+        assertTrue(Balance.TECH_COST_T5_FUSION > Balance.TECH_COST_T5_ASSEMBLER);
+        assertTrue(Balance.TECH_COST_T5_ASSEMBLER > Balance.TECH_COST_T5_ADVANCED);
+    }
 }
 

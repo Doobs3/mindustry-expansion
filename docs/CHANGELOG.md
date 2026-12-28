@@ -7,6 +7,11 @@ Una voce dice cosa cambia per chi usa, non quali file sono stati toccati: quelli
 ## [Non rilasciato]
 
 ### Aggiunto
+- **Milestone M5 (Tier 5 — Lega di Sopratensione, Reattore a Fusione e Macromoduli Endgame):**
+  - Item `surge-alloy` (`copper + silicon + lead + titanium`) e impianto `surge-smelter` (3x3, ~3.5 MW).
+  - Cascata macromoduli 2x2 T4→T5 nelle baie produttive 4x4 esistenti (`superconducting-coil` in `clean-room`, `colossal-chassis` in `mechanical-workshop`, `directed-beam-projector` in `ordnance-yard`) con ingresso payload 2x2 dedicato e consumo elettrico dinamico T4/T5 (~3.2–4.0 MW).
+  - Reattore a Fusione Magnetica `fusion-reactor` (5x5, ~20 MW): innesco fisico (priming) con 2x `superconducting-coil` su nastro 2x2, esercizio a idrogeno + criofluid a circuito chiuso (`hot-cryofluid`), spegnimento pulito senza danni se manca idrogeno e quench termomagnetico con scatto immediato dei sezionatori collegati (`GridBreakerBlock`) e distruzione bobine se cessa il criofluid a plasma attivo.
+  - Assemblatore `unit-assembler-t5` (5x5, ~5 MW) a due fattori (`colossal-chassis + directed-beam-projector`) per l'unità endgame `plasma-colossus-t5`, albero tecnologico T5 completo, sprite placeholder e localizzazioni IT/EN.
 - **Milestone M4 (Tier 4 — Macromoduli 2x2, baie 4x4, droni cargo, nucleare, criogenia e offshore):**
   - Infrastruttura offshore T3 (`offshore-bio-farm` con fotolisi/biomassa algale/bio-filtrazione, `offshore-oil-rig` 4x4 a resa 2.5x, `coastal-oil-terminal` 3x3 e unità `tanker-barge` 800 L).
   - Chimica, metallurgia e criogenia T4: sintesi acido, cracking bitume, lisciviazione bauxite 2.5x con trattamento scorie (`slag-neutralizer`, `slag-bio-filter`), `bio-filter-cell` (riciclo 80%), purificazione titanio, sinterizzazione carburo, mixer/chiller criogenico a circuito chiuso e trivelle `impact-drill` / `blast-drill`.

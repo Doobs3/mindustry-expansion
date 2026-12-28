@@ -8,14 +8,14 @@ Elenca sia le cartelle principali sia i sottomoduli applicativi, così è chiaro
 | Cartella | Cosa ci va |
 |---|---|
 | `src/main/java/quintessence/` | Entrypoint (`QuintessenceMod`), bilanciamento (`Balance`), item (`QuintessenceItems`), liquidi (`QuintessenceLiquids`), unità (`QuintessenceUnits`), report smoke (`ContentReport`) |
-| `src/main/java/quintessence/content/` | Registrazione pianeta Athanor (`QuintessencePlanets`) e albero tecnologico (`QuintessenceTechTree`, `QuintessenceTier3TechTree`, `QuintessenceTier4TechTree`) |
+| `src/main/java/quintessence/content/` | Registrazione pianeta Athanor (`QuintessencePlanets`) e albero tecnologico (`QuintessenceTechTree`, `QuintessenceTier3TechTree`, `QuintessenceTier4TechTree`, `QuintessenceTier5TechTree`) |
 | `src/main/java/quintessence/maps/planet/` | Biomi (`AthanorBiome`) e generatore procedurale settori (`AthanorPlanetGenerator`) |
-| `src/main/java/quintessence/world/` | Blocchi (`QuintessenceBlocks`, `QuintessenceTier3Blocks`, `QuintessenceTier4Blocks`), ambiente/giacimenti (`QuintessenceEnvironment`) e logica purezza (`Purity`) |
+| `src/main/java/quintessence/world/` | Blocchi (`QuintessenceBlocks`, `QuintessenceTier3Blocks`, `QuintessenceTier4Blocks`, `QuintessenceTier5Blocks`), ambiente/giacimenti (`QuintessenceEnvironment`) e logica purezza (`Purity`) |
 | `src/main/java/quintessence/world/blocks/` | Blocchi custom (`environment/`, `liquid/`, `logistics/`, `nuclear/`, `payload/`, `power/`, `production/`, `storage/`) |
 | `src/main/java/quintessence/world/liquid/` | Modelli puri di pressione idraulica discreta a hop e sfiato serbatoi |
 | `src/main/java/quintessence/world/logistics/` | Modello puro rete logistica Droni Cargo T4 (`CargoDroneModel`) |
-| `src/main/java/quintessence/world/power/` | Modelli puri e controller di rete elettrica dinamica, cogenerazione a vapore e sicurezza nucleare/fallout (`NuclearSafetyModel`) |
-| `src/main/java/quintessence/world/production/` | Modelli puri di frazionamento petrolio, bio-reattori modulari, efficienza T3/T4, offshore e baie 4x4 |
+| `src/main/java/quintessence/world/power/` | Modelli puri e controller di rete elettrica dinamica, cogenerazione a vapore, sicurezza nucleare/fallout (`NuclearSafetyModel`) e reattore a fusione (`FusionReactorModel`) |
+| `src/main/java/quintessence/world/production/` | Modelli puri di frazionamento petrolio, bio-reattori modulari, efficienza T3/T4/T5 (`Tier5ProcessModel`), offshore e baie 4x4 |
 | `src/test/java/quintessence/` | Test unitari Java (JUnit) |
 | `assets/bundles/` | Localizzazioni IT/EN della mod |
 | `assets/sprites/` | Sprite della mod (blocchi, item, icone) |

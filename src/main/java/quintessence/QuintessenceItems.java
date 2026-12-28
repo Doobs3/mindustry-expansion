@@ -11,6 +11,7 @@ public final class QuintessenceItems {
     public static Item algalBiomass;
     public static Item titaniumOre, uraniumOre, titanium, carbide, siliconWafer;
     public static Item fissileFuelRods, radioactiveWaste, depletedUranium, chemicalSlag;
+    public static Item surgeAlloy;
 
     public static void load() {
         ironOre = new Item("iron-ore", Color.valueOf("989aa4")) {{
@@ -95,6 +96,11 @@ public final class QuintessenceItems {
         chemicalSlag = new Item("chemical-slag", Color.valueOf("8d6e63")) {{
             cost = Balance.CHEMICAL_SLAG_COST;
             buildable = false;
+        }};
+
+        surgeAlloy = new Item("surge-alloy", Color.valueOf("f3e979")) {{
+            cost = Balance.SURGE_ALLOY_COST;
+            charge = Balance.SURGE_ALLOY_CHARGE;
         }};
     }
 }

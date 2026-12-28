@@ -11,18 +11,29 @@ import static org.junit.jupiter.api.Assertions.*;
 class FabricationBayModelTest {
 
     @Test
-    @DisplayName("Catalogo ricette baie 4x4 assegna i 5 macromoduli T4 e wafer di silicio (§4.3)")
+    @DisplayName("Catalogo ricette baie 4x4 assegna macromoduli T4, wafer di silicio e cascata T5 (§4.3)")
     void testBayRecipesAndValidation() {
-        assertEquals(2, FabricationBayModel.recipesForBay(BayType.MECHANICAL_WORKSHOP).size());
-        assertEquals(2, FabricationBayModel.recipesForBay(BayType.CLEAN_ROOM).size());
-        assertEquals(2, FabricationBayModel.recipesForBay(BayType.ORDNANCE_YARD).size());
+        assertEquals(3, FabricationBayModel.recipesForBay(BayType.MECHANICAL_WORKSHOP).size());
+        assertEquals(3, FabricationBayModel.recipesForBay(BayType.CLEAN_ROOM).size());
+        assertEquals(3, FabricationBayModel.recipesForBay(BayType.ORDNANCE_YARD).size());
         assertTrue(FabricationBayModel.recipesForBay(null).isEmpty());
 
         assertTrue(FabricationBayModel.isValidSelection(BayType.MECHANICAL_WORKSHOP, BayRecipeId.HEAVY_MECH_FRAME));
+        assertTrue(FabricationBayModel.isValidSelection(BayType.MECHANICAL_WORKSHOP, BayRecipeId.COLOSSAL_CHASSIS));
+        assertTrue(FabricationBayModel.isValidSelection(BayType.CLEAN_ROOM, BayRecipeId.SUPERCONDUCTING_COIL));
+        assertTrue(FabricationBayModel.isValidSelection(BayType.ORDNANCE_YARD, BayRecipeId.DIRECTED_BEAM_PROJECTOR));
         assertFalse(FabricationBayModel.isValidSelection(BayType.CLEAN_ROOM, BayRecipeId.HEAVY_MECH_FRAME));
         assertFalse(FabricationBayModel.isValidSelection(BayType.ORDNANCE_YARD, BayRecipeId.SILICON_WAFER));
+        assertFalse(FabricationBayModel.isValidSelection(BayType.CLEAN_ROOM, BayRecipeId.COLOSSAL_CHASSIS));
         assertFalse(BayRecipeId.SILICON_WAFER.outputsMacromodule);
         assertTrue(BayRecipeId.AVIONICS_GUIDANCE.outputsMacromodule);
+
+        assertEquals("avionics-guidance-module", BayRecipeId.SUPERCONDUCTING_COIL.requiredPayloadInputId);
+        assertEquals("heavy-mech-frame", BayRecipeId.COLOSSAL_CHASSIS.requiredPayloadInputId);
+        assertEquals("superconducting-coil", BayRecipeId.DIRECTED_BEAM_PROJECTOR.requiredPayloadInputId);
+        assertTrue(FabricationBayModel.isTier5Recipe(BayRecipeId.SUPERCONDUCTING_COIL));
+        assertFalse(FabricationBayModel.isTier5Recipe(BayRecipeId.AVIONICS_GUIDANCE));
+        assertFalse(FabricationBayModel.isTier5Recipe(null));
     }
 
     @Test

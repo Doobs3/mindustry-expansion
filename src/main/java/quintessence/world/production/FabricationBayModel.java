@@ -23,7 +23,10 @@ public final class FabricationBayModel {
         SILICON_WAFER(BayType.CLEAN_ROOM, "silicon-wafer", false, null),
         AVIONICS_GUIDANCE(BayType.CLEAN_ROOM, "avionics-guidance-module", true, null),
         KINETIC_TURRET(BayType.ORDNANCE_YARD, "kinetic-turret-module", true, null),
-        SATURATION_LAUNCHER(BayType.ORDNANCE_YARD, "saturation-launcher-module", true, null);
+        SATURATION_LAUNCHER(BayType.ORDNANCE_YARD, "saturation-launcher-module", true, null),
+        SUPERCONDUCTING_COIL(BayType.CLEAN_ROOM, "superconducting-coil", true, "avionics-guidance-module"),
+        COLOSSAL_CHASSIS(BayType.MECHANICAL_WORKSHOP, "colossal-chassis", true, "heavy-mech-frame"),
+        DIRECTED_BEAM_PROJECTOR(BayType.ORDNANCE_YARD, "directed-beam-projector", true, "superconducting-coil");
 
         public final BayType bayType;
         public final String outputId;
@@ -38,17 +41,33 @@ public final class FabricationBayModel {
         }
     }
 
+    public static boolean isTier5Recipe(BayRecipeId recipe) {
+        return recipe != null && recipe.requiredPayloadInputId != null;
+    }
+
     public static List<BayRecipeId> recipesForBay(BayType bayType) {
         if (bayType == null) {
             return Collections.emptyList();
         }
         switch (bayType) {
             case MECHANICAL_WORKSHOP:
-                return Arrays.asList(BayRecipeId.HEAVY_MECH_FRAME, BayRecipeId.VECTORED_PROPULSION);
+                return Arrays.asList(
+                    BayRecipeId.HEAVY_MECH_FRAME,
+                    BayRecipeId.VECTORED_PROPULSION,
+                    BayRecipeId.COLOSSAL_CHASSIS
+                );
             case CLEAN_ROOM:
-                return Arrays.asList(BayRecipeId.SILICON_WAFER, BayRecipeId.AVIONICS_GUIDANCE);
+                return Arrays.asList(
+                    BayRecipeId.SILICON_WAFER,
+                    BayRecipeId.AVIONICS_GUIDANCE,
+                    BayRecipeId.SUPERCONDUCTING_COIL
+                );
             case ORDNANCE_YARD:
-                return Arrays.asList(BayRecipeId.KINETIC_TURRET, BayRecipeId.SATURATION_LAUNCHER);
+                return Arrays.asList(
+                    BayRecipeId.KINETIC_TURRET,
+                    BayRecipeId.SATURATION_LAUNCHER,
+                    BayRecipeId.DIRECTED_BEAM_PROJECTOR
+                );
             default:
                 return Collections.emptyList();
         }
